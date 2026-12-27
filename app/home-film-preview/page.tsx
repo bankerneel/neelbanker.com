@@ -45,7 +45,7 @@ const services = [
 
 // Only facts already stated on /about and /resume.
 const receipts = [
-  { label: 'Now', title: 'Principal blockchain architect', detail: 'Tech Alchemy · 2024 – present', tone: 'tone-butter' },
+  { label: 'Now', title: 'Blockchain Architect', detail: 'Tech Alchemy · 2024 – present', tone: 'tone-butter' },
   { label: 'Before', title: 'Team lead → engineering lead', detail: 'SoluLab · 2019 – 2024 · grew the team 10 → 50+', tone: 'tone-sage' },
   { label: 'Recognition', title: 'Best Team Lead of the Year', detail: 'SoluLab · 2021 and 2022, back to back', tone: 'tone-rose' },
   { label: 'On stage', title: 'GDG Ahmedabad · ICAI CoE', detail: 'Talks on NFTs, blockchain fundamentals, Docker', tone: 'tone-sky' },
