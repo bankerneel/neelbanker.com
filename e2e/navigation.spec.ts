@@ -47,9 +47,9 @@ test.describe('mobile menu', () => {
 })
 
 test.describe('theme', () => {
-  test.use({ colorScheme: 'light' })
+  test.use({ colorScheme: 'dark' })
 
-  test('follows the OS, and the toggle overrides it across reloads', async ({ page }) => {
+  test('is light by default even on a dark system, and the toggle is remembered', async ({ page }) => {
     await gotoHydrated(page, '/writing')
     const html = page.locator('html')
     await expect(html).toHaveAttribute('data-theme', 'light')
