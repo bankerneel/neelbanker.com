@@ -397,8 +397,11 @@
   /* ---------- after the dive ---------- */
   // Product stories. The bars are illustrative and never read local files.
   var threads=$('#threads'),diskButtons=$$('#steps button'),confirmed=false,manualStep=null;
+  // Dawn to dusk, like the sky in Who Ate My Tokens.
+  var sky='f7d5bd f6e2c8 dfe8dd bfdde6 a9d3e6 9fcde3 a6cfdf b9d3d2 d3d3b8 ecd29e efc98a f0b873 f2a263 ef9660 e6825a d66d5c c45d61 ad5a70 9d5a79 8f5a80 84598a'.split(' ');
   for(var thread=0;thread<21;thread++){
     var bar=document.createElement('i');
+    bar.style.background='#'+sky[thread];
     bar.style.setProperty('--usage',(thread===13?100:12+thread*19%61)+'%');
     $('#bars').appendChild(bar);
   }
@@ -412,7 +415,7 @@
     var step=Math.min(3,Math.floor(p*4)),f=calm.matches?1:p*4-step;
     var lines=['$ '+'clean'.slice(0,Math.floor(seg(f,.05,.58)*5)),
       '$ clean\n'+['+ package manager','+ package manager','+ package manager'].slice(0,Math.ceil(f*3)).join('\n'),
-      confirmed?'Clean Code Shit\nCleared.':'Clean Code Shit\nClear the caches? ','Clean Code Shit'];
+      confirmed?'cleancodeshit\nCleared.':'cleancodeshit\nProceed? [y/N] ','You pick the slices.'];
     var widths=[[32,18,26,0],[30,24,17,16],[26,30,22,22],[32,12,9,0]][step];
     var clear=step===0?ease(seg(f,.63,.84)):step===2&&confirmed?1:0;
     $$('#disk i').forEach(function(el,i){
@@ -423,6 +426,7 @@
     diskButtons.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===step));});
     $$('#reasons p').forEach(function(el,i){el.hidden=i!==step;});
     $('#machine').classList.toggle('app',step===3);
+    $('#ring').style.setProperty('--turn',(step===3?ease(seg(f,.02,.5)):0)+'turn');
     set($('#cmd'),'text',lines[step]);
     $('#confirmDisk').hidden=step!==2||confirmed;
   }
@@ -625,7 +629,7 @@
     $('.invitation').textContent=t==='light'?'You saw the city by day. It has a night shift too.':'The lights are on. Want to see it by day?';
     $('.destination').textContent=t==='light'?'See it at night':'See it in daylight';
     skyline();
-    root.dataset.theme = t; $('#theme').setAttribute('aria-label', t === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'); $('#theme span').textContent = t === 'dark' ? 'Light' : 'Dark'; var tint = $('meta[name=theme-color]'); if (tint) tint.content = t === 'dark' ? '#0b0c11' : '#ffffff'; $('#shot').src = (root.dataset.base || '') + (t === 'dark' ? 'img/now-dark.webp' : 'img/now-light.webp'); minis.forEach(function (m) { m.draw(); }); wake(); }
+    root.dataset.theme = t; $('#theme').setAttribute('aria-label', t === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'); $('#theme span').textContent = t === 'dark' ? 'Light' : 'Dark'; var tint = $('meta[name=theme-color]'); if (tint) tint.content = t === 'dark' ? '#0b0c11' : '#ffffff'; $$('[data-shot]').forEach(function (s) { s.src = (root.dataset.base || '') + 'img/' + s.dataset.shot + (t === 'dark' ? '-dark.webp' : '-light.webp'); }); minis.forEach(function (m) { m.draw(); }); wake(); }
   $('#theme').addEventListener('click', function () {
     delete tweens.iris;$('#iris').style.display='none';var t = root.dataset.theme === 'dark' ? 'light' : 'dark', b = this.getBoundingClientRect(), i = $('#iris'); log.add('Switched to '+t+' mode');saveTheme(t);
     if (calm.matches||trip) { theme(t); return; } i.style.left = b.left + b.width / 2 + 'px'; i.style.top = b.top + b.height / 2 + 'px'; i.style.background = t === 'dark' ? '#0b0c11' : '#ffffff'; var R = Math.hypot(window.innerWidth, window.innerHeight) / 10, done = false; i.style.display = 'block';

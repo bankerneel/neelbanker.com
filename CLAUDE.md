@@ -13,7 +13,7 @@ Current setup highlights:
 - Contact form validation is shared in `lib/contact-schema.ts` and the UI highlights invalid fields before submit
 - Cal.com React embed for booking on `/work-with-me`
 - Root and article OG image routes live in `app/opengraph-image.tsx` and `app/writing/[slug]/opengraph-image.tsx`
-- SVG-only favicon lives at `public/favicon.svg`
+- The site icon (N with a full stop) lives at `public/favicon.svg`, for the homepage too
 - Husky pre-commit hook runs `npm run lint` and `npm run typecheck`
 - Standalone pages include in-page navigation CTAs to avoid dead-end flows
 
