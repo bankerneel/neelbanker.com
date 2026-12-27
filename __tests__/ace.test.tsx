@@ -99,7 +99,7 @@ it('keeps text contrast above 4.5 in both palettes', () => {
       }
     }
     for (const [a, b] of [['ink', 'bg'], ['ink', 'a'], ['acc', 'accT'], ['c', 'cT'], ['y', 'yT'], ['team', 'team-t'],
-    ['white', 'blue'], ['black', 'paper'], ['black', 'pink'], ['black', 'gold'], ['black', 'mint'],
+    ['on-blue', 'blue'], ['black', 'paper'], ['black', 'pink'], ['black', 'gold'], ['black', 'mint'],
     ['black', '#ff795f'], ['white', '#004d3c'], ['white', 'black'], ['black', '#91a5ff'], ['pink', 'black']]) {
       const x = luminance(vars[a] ?? a), y = luminance(vars[b] ?? b)
       expect((Math.max(x, y) + .05) / (Math.min(x, y) + .05), theme + ' ' + a + ' ' + b).toBeGreaterThanOrEqual(4.5)
