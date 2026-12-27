@@ -52,13 +52,13 @@
       p(0, 'Decision', .05, .18, .39, C.mint, C.ink, 2026, 'fork'); p(0, 'Reason', .56, .18, .39, C.pink, C.ink, 2026, 'talk'); p(0, 'Record', .305, .59, .38, C.white, C.blue, 2026, 'rec');
       p(1, 'Atlas', .05, .16, .43, C.red, C.ink, 2024, 'shake'); p(1, 'Ember', .52, .16, .43, C.yellow, C.ink, 2024, 'layers');
       p(1, 'Herald', .05, .635, .28, C.pink, C.ink, 2026, 'gate'); p(1, 'Enclave', .36, .635, .28, C.mint, C.ink, 2025, 'closed'); p(1, 'Beacon', .67, .635, .28, C.blue, C.white, 2025, 'match');
-      geo_solu = p(2, 'DocTrace', .15, .195, .70, C.mint, C.green, 2023, 'versions');
+      geo_solu = p(2, 'DocTrace', .165, .24, .67, C.mint, C.green, 2023, 'versions');
       p(3, 'Keystone', .07, .15, .4, C.blue, C.white, 2025, 'hash'); p(3, 'Sentinel', .53, .15, .4, C.ink, C.white, 2025, 'holes');
       p(3, 'Who Ate My Tokens', .07, .575, .4, C.yellow, C.ink, 2026, 'bars'); geo_ccs = p(3, 'Clean Code Shit', .53, .575, .4, C.red, C.ink, 2026, 'child');
       // Walk clockwise around the plot below its printed name.
       for(var i=0;i<40;i++){
         var edge=Math.floor(i/10),u=i%10/10;
-        var b=p(2,'',[u,1,1-u,0][edge]*.90+.022,[0,u,1,1-u][edge]*.815+.116,.054,'#49ba96',C.green,2022,'plain');
+        var b=p(2,'',[u,1,1-u,0][edge]*.90+.022,[0,u,1,1-u][edge]*.775+.156,.054,'#49ba96',C.green,2022,'plain');
         b.small=true;b.z1=S*(.038+.005*(i%3));delete b.yr;
       }
       return L;
@@ -356,10 +356,10 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
       var w = Math.hypot(m[0], m[1]) * W; if (w < 1.5) return; ctx.save(); M(m); if (clip) clip();
       box(i===5&&st.ground?st.before:theme.g[i],0,0,W,H);
       if(i===5&&st.ground){
-        var plot=geo.tiles[st.plot],rad=st.wipe*Math.max(W,H);
-        box(st.ground,plot.x+plot.w/2-rad,plot.y+plot.w/2-rad,rad*2,rad*2);
-        if(phone)box(st.ground,0,0,W,st.caption||Math.min(H*.46,258));
-        else box(st.ground,0,0,Math.round(W*.39),H);
+        // The new era slides out from its caption, so no loose shape ever sits behind the city.
+        var from=phone?st.caption||Math.min(H*.46,258):Math.round(W*.39);
+        if(phone)box(st.ground,0,0,W,lerp(from,H,st.wipe));
+        else box(st.ground,0,0,lerp(from,W,st.wipe),H);
       } st.mats[i] = m;
       var c = childOf(i, st), nx = next(i, st), more = c && w * c.w / W > 1.5;
       function kid(mm) { if (!more) return; var cm = mul(mm, T(c.x, c.y, c.w / W)); drawLevel(nx, cm, st, clipFor(nx, cm, st)); }

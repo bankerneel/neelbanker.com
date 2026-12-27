@@ -337,8 +337,8 @@ html:not(.js) #ledger,html:not(.js) #choices{display:none}
 }
 #total{color:#ffda29;font-variant-numeric:tabular-nums}
 html:not(.js) #total{color:inherit}
-#skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-#skills button{font-weight:700;font-size:15px;border:2px solid var(--layer);background:transparent;color:white;padding:6px 10px;cursor:pointer}
+#skills{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+#skills button{font-weight:700;font-size:15px;border:2px solid var(--layer);background:transparent;color:white;padding:6px 6px;cursor:pointer}
 #skills button.lit{color:#101116;background:var(--layer)}
 #skills button[aria-pressed=true]{text-decoration:underline}
 #matches{font-size:14px;min-height:2.8em;margin-top:6px}
@@ -410,4 +410,8 @@ html:not(.js) .count{display:none}
 @media(max-width:899px){
  .js #tower .dv-tx p{margin-top:6px;font-size:14px;line-height:1.25}
  #tower #total{font-size:22px}
+}
+@media(min-width:900px){
+ /* Room for the last line's descenders, which otherwise count as overflow and show a scrollbar. */
+ .js .lv .dv-tx{padding-bottom:8px}
 }

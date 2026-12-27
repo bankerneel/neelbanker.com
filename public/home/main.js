@@ -161,7 +161,7 @@
     if(era>=0&&era<=4){
       var dark=th==='dark',colors=[dark?'#002e25':'#005541','#11131b',dark?'#132998':'#1738e6',dark?'#090a10':'#f7f7f0',dark?'#1b1702':'#ffd42a'];
       s.ground=colors[era];s.before=colors[era-1]||world.themes[th].g[5];s.fore=era>=3&&!dark?'#101116':'#ffffff';
-      s.plot=[2,1,0,3,2][era];s.wipe=calm.matches?1:ease(seg(s.p,0,.19));
+      s.wipe=calm.matches?1:ease(seg(s.p,0,.19));
       if(phone&&s.career>4.73&&s.career<6.23){
         var bottom=54+($('#hashirai .dv-tx').offsetHeight||H*.47);
         s.ledgerBottom=lerp(H*(H<680?.44:.32),bottom+4,ease(seg(s.career,4.73,5))*(1-ease(seg(s.career,6,6.23))));
