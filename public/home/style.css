@@ -211,15 +211,15 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
 #entries{margin:8px 0}
 #entries li{position:relative;border-top:1px solid;padding:5px 82px 5px 0;overflow-wrap:anywhere}
 #entries code{display:block;font:400 13px JbmS,monospace}
-#ledger button,#choices button{background:var(--hc);color:var(--hg);border:0;padding:6px;font-size:13px;font-weight:700;cursor:pointer}
+#ledger button,:is(#choices,#cable) button{background:var(--hc);color:var(--hg);border:0;padding:6px;font-size:13px;font-weight:700;cursor:pointer}
 #entries button{position:absolute;right:0;top:5px}
 #entries .dv-broken{background:#8e1710;color:white}
 #repair{margin-top:4px}
 .js #hashirai h2{font-size:clamp(28px,3.1vw,48px)}
 #notice{font-size:13px!important}
-#choices button{background:#101116;color:white;margin-right:5px}
-#choices{margin-top:12px}
-#choices p{font-size:15px}
+:is(#choices,#cable) button{background:#101116;color:white;margin-right:5px}
+:is(#choices,#cable){margin-top:12px}
+:is(#choices,#cable) p{font-size:15px}
 #hint{background:none;padding:0;border:0;margin-top:10px;opacity:0;cursor:pointer;transition:opacity .15s}
 .dv-start #hint,#hint.dv-end,#hint:focus{opacity:1}
 .dv-start .dv-stop{background:var(--acc);position:relative}
@@ -247,7 +247,7 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
 @media(max-width:899px) and (max-height:750px){.js #code{max-height:calc(var(--vh) - 348px)}}
 @media(min-width:900px){.js .dv-tx{max-height:calc(var(--vh) - 110px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){.dv-start .dv-stop:before,.dv-start .dv-stop:after{animation:none}}
-html:not(.js) #ledger,html:not(.js) #choices{display:none}
+html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
 #entries button{width:73px;height:25px;padding:0;line-height:25px;top:5px;right:0}
 #entries li{min-height:36px}
 #entries code{white-space:pre}
@@ -425,3 +425,76 @@ html:not(.js) .count{display:none}
 .links{display:flex;gap:14px 28px;flex-wrap:wrap}
 @media(max-width:900px){.cs{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}}
 @media(max-width:760px){.me{width:88px;height:88px}.hi{gap:16px}}
+
+#cases .cs[style*="height"]{overflow:hidden;grid-auto-rows:max-content}
+.js #tag{max-width:min(330px,calc(var(--vw) - 16px))}
+.dv-studies{margin-top:12px;line-height:1.25;font-size:16px}
+.dv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;margin-top:8px}
+.dv-grid a{border-top:1px solid;display:flex;justify-content:space-between;align-items:center;min-height:32px;color:inherit;text-decoration:none;font-weight:700;font-size:clamp(13px,1.04vw,16px);overflow-wrap:anywhere;transition:padding .2s}
+.dv-grid a:after{content:"";width:.42em;height:.42em;border:solid currentColor;border-width:.13em .13em 0 0;transform:rotate(45deg);opacity:0;flex:none}
+.dv-grid a:is(:hover,:focus-visible,.dv-current){background:var(--hc);color:var(--hg);padding-inline:6px}
+.dv-grid a:is(:hover,:focus-visible,.dv-current):after{opacity:1}
+.dv-detail{min-height:2.6em;margin-top:8px;font-size:14px}
+.dv-studies-open,.dv-sheet button{border:0;background:var(--hc);color:var(--hg);padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.dv-sheet{--hg:var(--bg);--hc:var(--ink);background:var(--hg);color:var(--hc);border:0;margin:auto auto 0;padding:20px;width:100%;max-width:100%;max-height:92svh}
+.dv-sheet::backdrop{background:#101116aa}
+.dv-sheet button{display:block;margin-left:auto}
+.dv-sheet .dv-grid a{min-height:44px;font-size:15px}
+html:has(.dv-sheet[open]){overflow:hidden}
+@media(min-width:900px){
+ .js #tower .dv-tx{width:calc(var(--vw)*.346);max-width:480px;font-size:clamp(14px,1.16vw,17px);line-height:1.34}
+ .js #tower h2{font-size:clamp(30px,3vw,48px)}
+ .js #tower p{margin-top:10px}
+}
+@media(max-width:899px){
+ #tower .dv-studies{display:none}
+ .dv-studies-open{display:inline-block;margin-top:6px}
+ #tower .count{display:inline-block;margin-right:14px}
+ .js #tower .dv-tx{max-height:calc(var(--vh)*.48)}
+ .js header nav{margin-right:108px}
+}
+@media(max-width:395px){.js header nav a:nth-child(3){display:none}.js header nav a:first-child{display:block}}
+@media(max-width:374px){.js header nav{margin-right:58px}}
+html:not(.js) .return{display:none}
+.return{margin-top:48px}
+.return button{cursor:pointer;font-weight:700;border:0}
+#night{position:relative;isolation:isolate;width:100%;height:170px;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;padding:0 clamp(20px,4vw,60px);background:#101116;color:white;line-height:1.12}
+#night :is(canvas,img){position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#night span{position:relative;z-index:1}
+.invitation{white-space:normal;min-width:0;font-size:clamp(22px,2.25vw,36px);max-width:14em;letter-spacing:-.025em;text-wrap:balance;background:#101116;padding:6px 10px}
+.destination{background:#ffda29;color:#101116;font-size:clamp(24px,2.7vw,44px);padding:12px 18px;letter-spacing:-.03em;white-space:nowrap}
+#night:is(:hover,:focus-visible) .destination{background:#fff}
+#top{color:inherit;background:none;padding:12px 0;font-size:18px;text-decoration:underline;text-underline-offset:5px;margin-top:8px}
+#top:hover,#top:focus-visible{color:var(--acc)}
+@media(max-width:700px){
+ #night{height:120px;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 12px}
+ .invitation{font-size:clamp(16px,4.5vw,20px);width:80%;max-width:16em;padding:3px 6px}
+ .destination{font-size:clamp(21px,6vw,26px);padding:6px}
+}
+#journey{position:fixed;inset:0;z-index:48;width:100%;height:100%;touch-action:none}
+
+/* Reserve scrolling distance only where the stage can stay pinned. */
+@supports (position:sticky){.js #dive{height:var(--distance)}}
+.hi,.hi p{min-width:0}
+.hi p{flex:1 1 0}
+.dv-sheet:not([open]){display:none}
+/* Without script the original links form the flat SoluLab plot. */
+html:not(.js) #cases .cs{gap:6px;padding:12px;background:#004d3c;color:#101116}
+html:not(.js) #cases .cs:before{content:"SoluLab";grid-column:1/-1;color:#70f1bf;font-size:24px;font-weight:700}
+html:not(.js) #cases .cs:after{content:"";grid-column:1/-1;height:clamp(24px,6vw,74px);background:linear-gradient(#004d3c,#004d3c) center/100% 8% no-repeat,repeating-linear-gradient(to right,#70f1bf 0 7.5%,transparent 7.5% 8.33333%)}
+html:not(.js) #cases li{padding:0;border:none;background:#f6b4ed;overflow-wrap:anywhere}
+html:not(.js) #cases li[data-kind=chain]{color:white;background:#193fff}
+html:not(.js) #cases li[data-kind=finance]{background:#ffda29}
+html:not(.js) #cases li[data-kind=asset]{background:#ff5438}
+html:not(.js) #cases li[data-kind=doc]{background:#70f1bf;grid-column:span 2;grid-row:span 2}
+html:not(.js) #cases li[data-kind=doc] b{font-size:32px}
+html:not(.js) #cases li[data-kind=doc] b:after{content:"";display:block;width:50px;height:40px;border:4px solid;margin:24px auto 10px;box-shadow:-6px -6px #70f1bf,-10px -10px,-16px -16px #70f1bf,-20px -20px}
+html:not(.js) #cases .cs a{padding:12px}
+html:not(.js) #cases .cs{position:relative}
+html:not(.js) #cases .cs li:first-child:before{content:"40+";position:absolute;right:12px;top:12px;color:#70f1bf;font-size:24px;font-weight:700}
+@media(min-width:901px){html:not(.js) #cases .cs li:nth-child(14){grid-column:span 2}}
+.dv-studies-open,.dv-sheet button{height:38px;width:auto;line-height:22px}
+#cable button{height:36px;width:auto}
+
+#top{width:auto;min-height:56px;height:auto}
+.js #talk noscript{display:none}

@@ -22,6 +22,10 @@ Core routes now feel substantially more consistent, lighter, and more editorial 
   - The previous homepage (the film, burning paper, pinned eras) moved to `/home-film-preview` (noindex). Its
     e2e specs point there.
   - New `e2e/home-zoom.spec.ts`.
+  - Fourth round (2026-12-27, from Neel's second review): light by default on every page, a labelled theme button, his
+    full range named from the first screen, all 16 SoluLab case studies in the city and as links, Project Enclave in
+    place of Keystone Bridge, ways to work with him, his photo, and an ending that zooms back to the top by day or night.
+    The Playwright specs for it have not been run yet (no browser in the workspace that built it).
 
 - **Folded Scrap brand refresh (2026-11-20):** A hand-cut N on butter paper now appears in the favicon, app icons, nav, footer, and both social cards. The [brand evidence](design/brand-refresh/README.md) includes the 16 px colour comparison and both site themes.
 

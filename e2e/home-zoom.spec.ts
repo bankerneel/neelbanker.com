@@ -37,3 +37,24 @@ for (const width of [320, 390, 1024]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   })
 }
+
+test('the end offers the other theme, saves it and lands at the top', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.locator('#night').scrollIntoViewIfNeeded()
+  await page.getByRole('button', { name: /see it at night/i }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator('#night')).toContainText('See it in daylight')
+})
+
+test('back to top lands on the first screen in the same theme', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#top').scrollIntoViewIfNeeded()
+  await page.locator('#top').click()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+  await expect(page.locator('#journey')).toBeHidden()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+})

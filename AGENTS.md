@@ -343,6 +343,11 @@ JetBrains Mono, flat poster colours, hard squares) and none of the Dream Bazaar 
   `city.js` the 3D city (three.js r162, vendored), `record.js` the visitor's hash-chained record (memory only).
 - Every scene is a pure function of scroll plus interaction. No clocks, no scroll hijacking.
 - Never put two faces of different colours on the same plane in `city.js`: real GPUs show it as stripes.
+- The 16 SoluLab case studies live twice: `lib/solulab-case-studies.ts` (for `/projects`) and `#cases` in
+  `public/home/index.html` (the city and the case study panel read that list). Change both; a unit test compares them.
+  They have no known dates, so never show a year for them. `40+` is all his SoluLab projects, `16` the published ones.
+- The end of the page zooms back out to the top (`paintTrip` in `main.js`); "See it at night" also saves the theme.
+  `window.__page.night(p)` draws any moment of it.
 - Dive classes start with `dv-`; never share a class between the dive and the sections below it.
 - `next.config.ts` rewrites `/` to `/home/index.html`. Don't add `app/page.tsx` back without removing the rewrite.
 
