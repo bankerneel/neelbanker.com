@@ -41,8 +41,9 @@ test.describe('mobile menu', () => {
     await page.getByRole('button', { name: 'Menu' }).click()
     await menu.getByRole('link', { name: 'About' }).click()
     // generous: in dev, /about may compile on first visit while other workers run
+    // /about has its own root layout, so this is a full page load without this menu
     await expect(page).toHaveURL(/\/about$/, { timeout: 20_000 })
-    await expect(menu).toBeHidden()
+    await expect(menu).toHaveCount(0)
   })
 })
 

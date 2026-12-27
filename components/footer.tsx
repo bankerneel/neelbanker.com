@@ -21,7 +21,7 @@ const elsewhere = [
 
 const ticker = ['Proof of work', 'Blockchain architecture', 'AI × Web3', 'Engineering leadership', 'Staying power']
 
-// Where each finale shape flies in from (app/motion.css `sd-assemble`).
+// Where each finale shape flies in from (app/(bazaar)/motion.css `sd-assemble`).
 const from = (ax: string, ay: string, ar: string) => ({ '--ax': ax, '--ay': ay, '--ar': ar }) as CSSProperties
 
 const tones = ['tone-sage', 'tone-butter', 'tone-sky', 'tone-rose', 'tone-lilac']

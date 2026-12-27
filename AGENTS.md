@@ -1,6 +1,6 @@
 # Agent Rules — neelbanker.com
 
-Personal brand website for **Neel Banker** (Senior Blockchain Architect, Ahmedabad).
+Personal brand website for **Neel Banker** (technical architect, Ahmedabad).
 Current stack: Next.js 16 App Router · Tailwind v4 · shadcn/ui · MDX · Resend · Cal.com embed · Vercel.
 
 ---
@@ -15,12 +15,12 @@ Current stack: Next.js 16 App Router · Tailwind v4 · shadcn/ui · MDX · Resen
 - OG images use **Node.js runtime** (not Edge) — `getAllArticleMeta` requires `fs`
 - Root layout currently uses `suppressHydrationWarning` on `<html>` and `<body>` to reduce noise from browser extensions that mutate the DOM before hydration
 - Root OG image is `app/opengraph-image.tsx`
-- Writing detail pages exist at `app/writing/[slug]/page.tsx` and article OG images at `app/writing/[slug]/opengraph-image.tsx`
+- Writing detail pages exist at `app/(bazaar)/writing/[slug]/page.tsx` and article OG images at `app/(bazaar)/writing/[slug]/opengraph-image.tsx`
 
 ## Critical: Tailwind v4
 
 - **No `tailwind.config.ts`** — this project uses CSS-first config
-- All theme tokens are in `app/globals.css` under `@theme inline { ... }`
+- All theme tokens are in `app/(bazaar)/globals.css` under `@theme inline { ... }`
 - Plugins use `@plugin "..."` directive (e.g. `@plugin "@tailwindcss/typography"`)
 - Do NOT create `tailwind.config.ts` or reference `plugins:` array
 
@@ -84,7 +84,7 @@ Current stack: Next.js 16 App Router · Tailwind v4 · shadcn/ui · MDX · Resen
 
 Selected 2026-09-26 by Neel and his wife from the 17 prototypes in `/design-lab`: Maximalism × Dream Collage —
 overlapping torn scraps, polaroids, pattern swatches and ticket-stub chips on a dream-sky gradient, no grid,
-handwritten accents. The live system is `app/globals.css` + `components/bazaar/`; the frozen prototype is
+handwritten accents. The live system is `app/(bazaar)/globals.css` + `components/bazaar/`; the frozen prototype is
 `app/design-lab/dream-bazaar/page.tsx` (reference only — do not import from `app/design-lab/` into live pages).
 
 Migration status: every page is on the new system (completed 2026-09-27 on `dev`; see `ROADMAP.md` §0).
@@ -93,7 +93,7 @@ Migration status: every page is on the new system (completed 2026-09-27 on `dev`
 
 - Default is light for everyone, whatever the OS says (Neel, 2026-12-27). The nav toggle
   (`components/theme-toggle.tsx`) overrides it and persists the choice in `localStorage['nb-theme']`.
-- A `next/script` (`strategy="beforeInteractive"`, id `theme-init`) in `app/layout.tsx` sets `data-theme` on `<html>`
+- A `next/script` (`strategy="beforeInteractive"`, id `theme-init`) in `app/(bazaar)/layout.tsx` sets `data-theme` on `<html>`
   **before first paint**. Pages that call `notFound()` are rendered without it having run (dev and prod), so
   `ThemeToggle` re-applies the theme on mount when `data-theme` is unset — keep that fallback. `dark:` utilities
   key off `[data-theme="dark"]`, not a `.dark` class.
@@ -172,7 +172,7 @@ Migration status: every page is on the new system (completed 2026-09-27 on `dev`
 ### Page header pattern
 
 `.hand` kicker in `dm-accent-ink`, rotated −2° → h1 in Archivo 900 uppercase with a `clamp()` size and an
-outlined last word → standfirst on a torn `Scrap`. See `app/writing/[slug]/page.tsx`. Replaces the old
+outlined last word → standfirst on a torn `Scrap`. See `app/(bazaar)/writing/[slug]/page.tsx`. Replaces the old
 mono-label + h1 pattern.
 
 ### Long-form (MDX)
@@ -198,7 +198,7 @@ mono-label + h1 pattern.
 
 ### Motion
 
-`app/globals.css` and `app/motion.css` have `prefers-reduced-motion: reduce` guards; new `@keyframes` must respect
+`app/(bazaar)/globals.css` and `app/(bazaar)/motion.css` have `prefers-reduced-motion: reduce` guards; new `@keyframes` must respect
 them. framer-motion was removed — don't reintroduce it. The old `FadeUp` / `components/scroll-reveal.tsx` is gone
 (2026-09-27): it hid content until hydration. Use the film's vocabulary below instead.
 
@@ -214,7 +214,7 @@ them. framer-motion was removed — don't reintroduce it. The old `FadeUp` / `co
 - Lists that React re-renders (filtered grids) use `sd-scroll` entrances — pure CSS, nothing for JS to mark —
   never `data-reveal` / `data-sd`.
 
-**The homepage film** (`app/motion.css`, imported from `app/layout.tsx` — an `@import` inside `globals.css` is
+**The homepage film** (`app/(bazaar)/motion.css`, imported from `app/(bazaar)/layout.tsx` — an `@import` inside `globals.css` is
 silently dropped by Turbopack in dev):
 - Act 0, hook (CSS only, ~1.3s): paper strips rip off the headline, *what's* writes on, NEXT. floods with ink,
   arch rises, sun drops, polaroids are dealt and their counters roll up, the hero dollies out. The hero
@@ -267,7 +267,7 @@ real content stays in the HTML.
   its scrap count after sustained slow frames. Reduced motion leaves the reserved box empty. Never raise it
   above the copy or start it before the hook.
 - **Pinned sub hero** (`components/hero-systems/sub-hero-slot.tsx`, `sub-hero-gate.tsx`, `sub-hero.tsx`,
-  `engine.ts`, `app/hero-systems.css`): a server-rendered 340svh slot on desktop and 220svh on phones owns the
+  `engine.ts`, `app/(bazaar)/hero-systems.css`): a server-rendered 340svh slot on desktop and 220svh on phones owns the
   heading, canvas, readout, chip and all three real links, so none of that markup or data is duplicated in a
   client bundle. Both tracks have vh fallbacks and `touch-action: pan-y`. A tiny gate dynamic imports the engine
   once the reserved box is within 300px of the viewport and the main thread is idle after first paint, and the
@@ -280,7 +280,7 @@ real content stays in the HTML.
   one still web3 frame. The blockchain readout may read the Ethereum head from the browser once every 12 s with
   a 3 s timeout, and stays labelled simulated on failure. Never call that RPC from a shell.
 - **Glyph Drift on the 404 only** (`components/particles/slot.tsx`, `components/particles/glyph-drift/`,
-  `app/particles-404.css`): a transparent, full width slot above the destination links, with no border, tone
+  `app/(bazaar)/particles-404.css`): a transparent, full width slot above the destination links, with no border, tone
   or shadow, so the sky and the arch show through. The only visible 404 is the particle glyphs. A visually
   hidden `h1` says Page not found for assistive tech, and the handwritten line stays. three.js and the scene
   are dynamic imported after the slot comes within 200px of the viewport, the main thread is idle after first
@@ -334,12 +334,33 @@ canvas scenes. Lighthouse 13.6 after the fixes is 100 for accessibility, best pr
 404 and an article in both presets. Performance is 100 everywhere except home mobile at 95. The 404 is
 audited at `/page-not-found-preview` because a real 404 status always fails the SEO status audit.
 
+### The new design ("Zoom"), page by page
+
+Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at a time, each after his OK.
+
+- **Two root layouts.** `app/(site)/` holds pages in the new design, `app/(bazaar)/` the ones still in Dream Bazaar. There
+  is no `app/layout.tsx`. Each group brings its own stylesheet, so neither can leak into the other, and links between them
+  are full page loads. To move a page: move its folder from one group to the other and rebuild it there.
+- **One source for the shared parts.** `public/site/site.css` holds fonts, colours for day and night, type, buttons, header,
+  footer, section and list styles. The static homepage links it, `app/(site)/layout.tsx` imports it. Change these things
+  there only. `public/home/style.css` holds only what the homepage alone needs.
+- Header and footer links: `lib/site-links.ts`, drawn by `components/site/site-shell.tsx`. The homepage repeats the footer
+  in its HTML; a unit test compares the two.
+- Titles, icons and social tags for every Next.js page: `lib/site-metadata.ts`. Theme before first paint: `lib/theme-script.ts`.
+- The theme button is a word in the header (`#theme`), never a floating box. On Next.js pages it turns the page over like a
+  card with View Transitions and falls back to a plain switch.
+- Every page works without JavaScript and with reduced motion: write the full text in the server HTML first, then let a
+  client part take over. Each page gets one idea of its own (home zooms, About turns a card), in the same colours and type.
+- Unmatched addresses go through `app/(bazaar)/[...missing]/page.tsx`, because a global 404 needs a single root layout.
+- Facts about Neel used by `/about` live in `lib/about.ts`. His title is Technical Architect at Hashirai and Blockchain
+  Architect at Tech Alchemy, never "Principal". The gold medal is shown without a rank.
+
 ### Homepage
 
 **The homepage at `/` is the Zoom page in `public/home/` (2026-12-27).** It has its own look (Host Grotesk and
 JetBrains Mono, flat poster colours, hard squares) and none of the Dream Bazaar rules apply to it.
 
-- `index.html` holds all text in reading order; `main.js` maps scroll to a state, `world.js` draws the 2D levels,
+- Edit `public/home/` directly: it is the source. `index.html` holds all text in reading order; `main.js` maps scroll to a state, `world.js` draws the 2D levels,
   `city.js` the 3D city (three.js r162, vendored), `record.js` the visitor's hash-chained record (memory only).
 - Every scene is a pure function of scroll plus interaction. No clocks, no scroll hijacking.
 - Never put two faces of different colours on the same plane in `city.js`: real GPUs show it as stripes.
@@ -363,7 +384,7 @@ The rest of this section describes the previous homepage, kept at `/home-film-pr
   Both engines load on demand and are described in Motion above.
 - The old dark hero, its lazy desktop constellation and `hero-logos` were removed in the redesign.
 - Favicon source is `public/favicon.svg` for every page, `public/home/` included; do not reintroduce `app/favicon.ico`.
-- OG images (`app/opengraph-image.tsx`, `app/writing/[slug]/opengraph-image.tsx`) share `lib/og.tsx`: the light
+- OG images (`app/opengraph-image.tsx`, `app/(bazaar)/writing/[slug]/opengraph-image.tsx`) share `lib/og.tsx`: the light
   palette mirrored as hex (Satori can't read CSS variables — keep it in sync with `:root`), and Archivo 900 +
   Caveat fetched from Google Fonts subset to the drawn text, with a default-font fallback if the fetch fails.
   Avoid glyphs the fonts lack (e.g. ✦) — Satori has no fallback font configured.
@@ -381,7 +402,7 @@ The rest of this section describes the previous homepage, kept at `/home-film-pr
 - Do not remove or bypass the Husky pre-commit lint hook without a strong reason
 - Do not remove or bypass the Husky pre-commit typecheck without a strong reason
 - Do not document content under `content/articles`; the live article directory is `content/writing`
-- Do not describe the brand colours as lime/cyan/orange or dark-only — that was the pre-2026-09 system; the palette is the muted Dream Bazaar set in `app/globals.css`
+- Do not describe the brand colours as lime/cyan/orange or dark-only — that was the pre-2026-09 system; the palette is the muted Dream Bazaar set in `app/(bazaar)/globals.css`
 - Do not hard-code hex colours in components — use `--dm-*` tokens via `tone-*` classes or `dm-*` utilities
 - Do not put `box-shadow`, borders or focus rings on a `clip-path` element — use `Scrap` (shadow layer) and style its wrapper
 - Do not add `app/favicon.ico` back unless you explicitly want Next.js to auto-inject an `.ico` favicon again

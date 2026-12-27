@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { useTheme } from '@/lib/use-theme'
 import { cn } from '@/lib/utils'
 
-// The inline script in app/layout.tsx owns the initial theme; this button only
+// The inline script in lib/theme-script.ts owns the initial theme; this button only
 // flips the data-theme attribute and remembers the choice.
 
 function storedTheme() {

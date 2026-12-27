@@ -228,4 +228,4 @@ If you add new article/resource/project cards or list components, follow these c
 - `ArticleCard` is a **full-width row** component. Never place it inside a multi-column grid (`sm:grid-cols-2`). Wrap a list of `ArticleCard`s in a plain `<div>` with no grid classes.
 - `ResourceCard` and `ProjectCard` are grid-safe (designed for `sm:grid-cols-2`).
 - All interactive elements (buttons, form inputs) must have visible focus indicators: `focus-visible:ring-2 focus-visible:ring-primary`. Never use `focus:ring-0`.
-- New animations must be wrapped in `@media (prefers-reduced-motion: no-preference)` or guarded by the reduce block in `app/globals.css`.
+- New animations must be wrapped in `@media (prefers-reduced-motion: no-preference)` or guarded by the reduce block in `app/(bazaar)/globals.css`.

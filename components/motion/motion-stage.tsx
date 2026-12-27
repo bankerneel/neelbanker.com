@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 
 /**
- * The homepage film's only JavaScript (app/motion.css does the rest):
+ * The homepage film's only JavaScript (app/(bazaar)/motion.css does the rest):
  * - marks [data-reveal] / [data-sd] elements as shown when they scroll in
  *   (time-based reveals, and the fallback where scroll timelines are missing);
  * - pauses the hero's ambient loops while it is off-screen;

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { gotoHydrated } from './helpers'
 
-// The homepage film (app/motion.css + components/motion/motion-stage.tsx).
+// The homepage film (app/(bazaar)/motion.css + components/motion/motion-stage.tsx).
 
 test('the page is split into bands with shaped edges', async ({ page }) => {
   await page.goto('/home-film-preview')
@@ -91,9 +91,9 @@ for (const route of ['/writing/cross-chain-credential-verification', '/resume'])
 }
 
 test('the inner pages play the light version of the film', async ({ page }) => {
-  test.setTimeout(120_000) // seven routes, each compiled on demand by the dev server
+  test.setTimeout(120_000) // six routes, each compiled on demand by the dev server
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  for (const route of ['/about', '/projects', '/work-with-me', '/writing', '/resources', '/speaking', '/newsletter']) {
+  for (const route of ['/projects', '/work-with-me', '/writing', '/resources', '/speaking', '/newsletter']) {
     await gotoHydrated(page, route)
     await expect(page.locator('header.intro-motion'), route).toHaveCount(1)
     await expect(page.locator('.film-progress'), route).toHaveCount(1)

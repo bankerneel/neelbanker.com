@@ -8,7 +8,7 @@ import { chipLink, pick, tilts } from '@/components/bazaar/styles'
  * then whatever the page pins to its wall (children). Decorative furniture
  * (arch, sun) is optional and desktop-only.
  *
- * `motion` plays a short CSS entrance (app/motion.css): the arch rises, the
+ * `motion` plays a short CSS entrance (app/(bazaar)/motion.css): the arch rises, the
  * sun drops, the kicker pops, the h1 slams in (transform only — it can be the
  * LCP element), and the wall settles. Leave it off on reading pages (articles,
  * the resume). A list in the wall can add `hook-deal-any` to be dealt in.

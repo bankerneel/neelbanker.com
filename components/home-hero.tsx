@@ -18,7 +18,7 @@ const depth = (px: string, d: string) => ({ '--px': px, '--depth': d }) as CSSPr
 /**
  * The homepage "wall" — the approved Dream Bazaar prototype
  * (app/design-lab/dream-bazaar) on real content. Static server component.
- * The opening hook is CSS only (app/motion.css): paper strips rip off the
+ * The opening hook is CSS only (app/(bazaar)/motion.css): paper strips rip off the
  * headline, shapes rise/drop/swing in, the polaroids are dealt. The hero
  * paragraph is the LCP element, so it only ever moves, never fades.
  */
