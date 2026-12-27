@@ -7,9 +7,10 @@
   --hero:clamp(50px,min(7.25vw,11.5vh),154px)
 }
 /* Night: every ground is close to black, all text is off-white, and colour stays on the cards and small accents. */
-[data-theme=dark] #ace-track{--c:#0f162b;--cT:#f5f4ee;--y:#161510;--yT:#f5f4ee;--team:#0e1220;--team-t:#f5f4ee;--shade:#2b3252;--paper:#f5f4ee;--blue:#2f41a0;--blue-rim:#7485d8;--gold:#f0d050;--on-blue:#f5f4ee}
+[data-theme=dark] #ace-track{--c:#0f162b;--cT:#f5f4ee;--y:#15161d;--yT:#f5f4ee;--team:#0e1220;--team-t:#f5f4ee;--shade:#2b3252;--paper:#f5f4ee;--blue:#2f41a0;--blue-rim:#7485d8;--gold:#f0d050;--on-blue:#f5f4ee}
 [data-theme=dark] .ac-blue svg{fill:var(--on-blue)}
 [data-theme=dark] .ac-main{--edge:#18225c}
+[data-theme=dark] #ace-track .ac-suit-0{--face:var(--paper)}
 [data-theme=dark] #architect{--on:#91a5ff}
 [data-theme=dark] #builder{--on:var(--gold)}
 [data-theme=dark] #ace-track .ac-options button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--black)}
