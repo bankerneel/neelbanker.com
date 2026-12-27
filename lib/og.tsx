@@ -1,10 +1,10 @@
 /**
  * Shared pieces for the Dream Bazaar OG images (app/opengraph-image.tsx,
- * app/writing/[slug]/opengraph-image.tsx). Satori renders inline styles only
+ * app/(bazaar)/writing/[slug]/opengraph-image.tsx). Satori renders inline styles only
  * and can't read our CSS custom properties or next/font files, so the light
  * palette is mirrored here as hex and fonts are fetched from Google Fonts,
  * subset to the exact text drawn. Keep these hexes in sync with the light
- * :root tokens in app/globals.css.
+ * :root tokens in app/(bazaar)/globals.css.
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 
-// The inline script in app/layout.tsx sets data-theme on <html> before paint;
+// The inline script in lib/theme-script.ts sets data-theme on <html> before paint;
 // the nav toggle flips it. This hook only reads that attribute, so server and
 // client markup always match (the server snapshot is null).
 

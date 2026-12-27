@@ -1,6 +1,6 @@
 /**
  * A hand-lettered word with an underline that draws itself as it scrolls in
- * (app/motion.css: `.scribble`, `.sd-draw`). Its colour follows `.hand-ink`,
+ * (app/(bazaar)/motion.css: `.scribble`, `.sd-draw`). Its colour follows `.hand-ink`,
  * so it reads on paper and on coloured bands alike.
  */
 export function Scribbled({ children }: { children: string }) {

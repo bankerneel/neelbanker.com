@@ -7,16 +7,16 @@ import { gotoHydrated } from './helpers'
 // catch this — measure element boxes instead. Decorative (aria-hidden)
 // pieces, the marquee tape, and content inside scroll boxes (code, tables)
 // are allowed to extend.
-// Layout is measured at rest: the homepage film (app/motion.css) moves things
+// Layout is measured at rest: the homepage film (app/(bazaar)/motion.css) moves things
 // through off-screen positions on purpose, so motion is switched off here and
 // checked separately below.
-const ROUTES = ['/home-film-preview', '/about', '/writing', '/writing/cross-chain-credential-verification', '/projects', '/work-with-me', '/resume']
+const ROUTES = ['/home-film-preview', '/writing', '/writing/cross-chain-credential-verification', '/projects', '/work-with-me', '/resume']
 const WIDTHS = [320, 375, 768, 1024]
 
 
 for (const width of WIDTHS) {
   test(`no horizontal overflow at ${width}px`, async ({ page }) => {
-    test.setTimeout(120_000) // seven routes per width
+    test.setTimeout(120_000) // six routes per width
     await page.setViewportSize({ width, height: 900 })
     // test.use({ reducedMotion }) is not applied by this setup; emulate directly
     await page.emulateMedia({ reducedMotion: 'reduce' })

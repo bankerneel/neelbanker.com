@@ -12,7 +12,7 @@ import type { Locator, Page } from '@playwright/test'
 export async function gotoHydrated(page: Page, url: string) {
   const response = await page.goto(url)
   await page.waitForFunction(() => {
-    const button = document.querySelector('body > header button')
+    const button = document.querySelector('header button')
     return !!button && Object.keys(button).some((key) => key.startsWith('__reactProps'))
   })
   return response

@@ -152,8 +152,8 @@ Detailed authoring instructions live in [docs/content-authoring.md](/home/dexter
 - Client-safe date helpers live in `lib/utils-date.ts`.
 - Contact form validation is shared between client and server via `lib/contact-schema.ts`.
 - OG image generation stays on the Node.js runtime.
-- Root OG image lives at `app/opengraph-image.tsx`; article OG images live at `app/writing/[slug]/opengraph-image.tsx`.
-- Tailwind v4 is CSS-first in `app/globals.css`; there is no `tailwind.config.ts`.
+- Root OG image lives at `app/opengraph-image.tsx`; article OG images live at `app/(bazaar)/writing/[slug]/opengraph-image.tsx`.
+- Tailwind v4 is CSS-first in `app/(bazaar)/globals.css`; there is no `tailwind.config.ts`.
 - The booking widget on `/work-with-me` uses `@calcom/embed-react` via `components/cal-booking-embed.tsx`.
 - The site uses `public/favicon.svg` as the favicon source; `app/favicon.ico` is intentionally absent.
 - Standalone pages and article pages include in-page navigation CTAs so users do not rely only on browser back buttons.
@@ -179,7 +179,7 @@ Every inner page opens with an `<section className="border-b border-border">` co
 
 ### Motion preferences
 
-`app/globals.css` includes `@media (prefers-reduced-motion: reduce)` that freezes all animations. The homepage marquee pauses. Any new `@keyframes` must be guarded by this rule.
+`app/(bazaar)/globals.css` includes `@media (prefers-reduced-motion: reduce)` that freezes all animations. The homepage marquee pauses. Any new `@keyframes` must be guarded by this rule.
 
 ### ArticleCard layout
 

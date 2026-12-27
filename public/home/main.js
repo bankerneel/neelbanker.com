@@ -588,7 +588,7 @@
     if(!journey)return;
     var f=journey;journey=null;delete tweens.returning;
     land(f);overlay.hidden=true;draw();
-    $('.dv-me').focus({preventScroll:true});
+    $('.site-me').focus({preventScroll:true});
     $('#announce').textContent='Back at the top, in '+f.to;
   }
   function back(change){

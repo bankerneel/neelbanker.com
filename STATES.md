@@ -30,6 +30,11 @@ Core routes now feel substantially more consistent, lighter, and more editorial 
     the ring of the Clean Code Shit 2.0 app), with pictures copied from the two repositories, and the quoted function
     now points at Clean Code Shit v1.5.0, lines 2025 to 2038.
     The theme button is a word in the header now and scrolls away with it (Neel's phone review).
+- **About page in the new design (2026-12-27, into `dev`):** `/about` is one playing card that turns: the ace, the architect
+  (a seesaw of trade-offs), the builder (a hand of seven skills), the team lead (a deal of fifty). Plain facts below, with
+  accurate titles and Hashirai. It is the first page of `app/(site)/`; the old pages moved to `app/(bazaar)/` unchanged.
+  Header, footer, colours and type now come from `public/site/site.css` for the homepage and the new pages alike.
+  The Playwright specs, `e2e/about.spec.ts` included, have not been run yet (no browser in the workspace that built it).
 - **Site icon (2026-12-27):** the N with a yellow full stop, picked by Neel, replaces the Folded Scrap on every page.
 
 - **Folded Scrap brand refresh (2026-11-20, its mark replaced on 2026-12-27):** A hand-cut N on butter paper now appears in the favicon, app icons, nav, footer, and both social cards. The [brand evidence](design/brand-refresh/README.md) includes the 16 px colour comparison and both site themes.
