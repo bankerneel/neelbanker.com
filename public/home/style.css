@@ -411,7 +411,5 @@ html:not(.js) .count{display:none}
  .js #tower .dv-tx p{margin-top:6px;font-size:14px;line-height:1.25}
  #tower #total{font-size:22px}
 }
-@media(min-width:900px){
- /* Room for the last line's descenders, which otherwise count as overflow and show a scrollbar. */
- .js .lv .dv-tx{padding-bottom:8px}
-}
+/* Room for the last line's descenders, which otherwise count as overflow and show a scrollbar. */
+.js .lv .dv-tx{padding-bottom:8px}

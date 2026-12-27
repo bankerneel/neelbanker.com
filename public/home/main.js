@@ -211,7 +211,7 @@
   function size() {
     var old=D, preserve=W && D>0 && D<TOTAL;
     stage.style.height='100svh';
-    var strip = $('.dv-strip'); phone = window.innerWidth < 900; W = window.innerWidth - (phone ? 0 : (strip && strip.offsetWidth) || 150); H = (stage.clientHeight||window.innerHeight) - (phone ? (strip && strip.offsetHeight) || 62 : 0); dpr = Math.min(2, window.devicePixelRatio || 1,4096/W,4096/H,Math.sqrt(15000000/(W*H)));
+    var strip = $('.dv-strip'); phone = window.innerWidth < 900; W = (root.clientWidth || window.innerWidth) - (phone ? 0 : (strip && strip.offsetWidth) || 150); H = (stage.clientHeight||window.innerHeight) - (phone ? (strip && strip.offsetHeight) || 62 : 0); dpr = Math.min(2, window.devicePixelRatio || 1,4096/W,4096/H,Math.sqrt(15000000/(W*H)));
     ruler.setAttribute('aria-orientation',phone?'horizontal':'vertical');root.style.setProperty('--vw', W + 'px'); root.style.setProperty('--vh', H + 'px'); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; world.layout(W, H, phone); minis.forEach(function (m) { m.size(); }); if(preserve && dive.offsetHeight)window.scrollTo(0,toY(old));onscroll(); wake();
   }
 
