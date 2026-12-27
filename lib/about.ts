@@ -89,6 +89,13 @@ export const HAND = [
   },
 ] as const
 
+/** Neel's own story, in the exact words he approved for the public page. Add nothing here without his yes. */
+export const STORY = [
+  'I learned C and C++ before 11th, while learning Photoshop and CorelDRAW.',
+  'When others chose public blockchains, I chose private ones.',
+  'I forked EOSIO and ran a DPoS chain on AWS.',
+] as const
+
 export const HIRING = [
   { rule: 'Good engineering first.', why: 'Clean code that someone can test and debug.' },
   { rule: 'Honesty about cost.', why: 'I want to hear when blockchain is the wrong tool.' },

@@ -6,7 +6,16 @@
   --title:clamp(40px,min(5.7vw,9.1vh),112px);
   --hero:clamp(50px,min(7.25vw,11.5vh),154px)
 }
-[data-theme=dark] #ace-track{--team:#26101f;--team-t:#f9d3f3;--shade:#43486b;--paper:#f5f4ee}
+/* Night: every ground is close to black, all text is off-white, and colour stays on the cards and small accents. */
+[data-theme=dark] #ace-track{--c:#0f162b;--cT:#f5f4ee;--y:#161510;--yT:#f5f4ee;--team:#0e1220;--team-t:#f5f4ee;--shade:#2b3252;--paper:#f5f4ee}
+[data-theme=dark] #architect{--on:#91a5ff}
+[data-theme=dark] #builder{--on:var(--gold)}
+[data-theme=dark] #ace-track .ac-options button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--black)}
+[data-theme=dark] #architect.ac-live~.ac-nav{--on:#91a5ff}
+[data-theme=dark] #builder.ac-live~.ac-nav{--on:var(--gold)}
+[data-theme=dark] #lead.ac-live~.ac-nav{--on:var(--pink)}
+[data-theme=dark] .ac-nav button[aria-current]{background:var(--on,var(--letter));border-color:var(--on,var(--letter));color:var(--black)}
+[data-theme=dark] .ac-count{color:var(--pink)}
 #ace-track :focus-visible{outline-color:currentColor}
 #ace-track .site-head{padding:0 var(--pad);height:var(--head);position:relative;z-index:4}
 .ac-stage{position:relative}

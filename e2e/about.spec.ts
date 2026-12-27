@@ -15,7 +15,7 @@ test('says who Neel is today, with accurate titles', async ({ page }) => {
 test('keeps every side readable without motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/about')
-  for (const name of ['The architect', 'The builder', 'The team lead', 'Just the facts']) {
+  for (const name of ['The architect', 'The builder', 'The team lead', 'How I got here', 'Just the facts']) {
     await expect(page.getByRole('heading', { name })).toBeVisible()
   }
 })

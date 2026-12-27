@@ -65,7 +65,7 @@ export function AceStage({ header }: { header: ReactNode }) {
           <h1>I can build any part of it<i aria-hidden="true" /></h1>
           <p>I’m Neel Banker, a technical architect in Ahmedabad, India. Currently working at Hashirai, where I build audit systems that record what AI agents did and why.</p>
           <p><strong>With AI beside me, I work across frontend, backend, mobile, DevOps, desktop apps and blockchain.</strong></p>
-          <p className="ac-note">Hukum ka Ekka is Hindi for the trump ace, the card that can answer any suit. That’s how I like to work.</p>
+          <p className="ac-note">An ace can play high or low. I work the same way: the whole system one hour, one line of code the next.</p>
           <div className="ac-actions"><a href="#architect" className="btn" data-next>Turn the card</a><a href="#facts" className="btn btn-o">Just the facts</a></div>
         </div>
         <Still><div className="ac-blue"><AceArt /></div></Still>
