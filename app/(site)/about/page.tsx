@@ -70,10 +70,10 @@ export default function AboutPage() {
             <ul>
               {AWARDS.map((award) => (
                 <li key={award.name + award.year}>
-                  <p className="fact-dates">{award.year || 'MTech'}</p>
+                  <p className="fact-dates">{award.year || award.from}</p>
                   <div>
                     <h4>{award.name}</h4>
-                    <p>{award.from}</p>
+                    {award.year && <p>{award.from}</p>}
                   </div>
                 </li>
               ))}

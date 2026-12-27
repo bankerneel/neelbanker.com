@@ -1,25 +1,26 @@
 #ace-track{
   --blue:#193fff;--gold:#ffda29;--black:#101116;--pink:#f6b4ed;--mint:#70f1bf;
   --team:var(--pink);--team-t:var(--black);--shade:var(--black);--paper:white;
-  --pad:clamp(24px,4vw,76px);--head:68px;--gap:clamp(12px,1.8vh,24px);
+  --pad:clamp(20px,5vw,72px);--head:68px;--gap:clamp(12px,1.8vh,24px);
   --body:clamp(16px,min(1.46vw,2.32vh),24px);
   --title:clamp(40px,min(5.7vw,9.1vh),112px);
   --hero:clamp(50px,min(7.25vw,11.5vh),154px)
 }
 [data-theme=dark] #ace-track{--team:#26101f;--team-t:#f9d3f3;--shade:#43486b;--paper:#f5f4ee}
 #ace-track :focus-visible{outline-color:currentColor}
-#ace-track .site-head{padding-block:0;height:var(--head);position:relative;z-index:4}
+#ace-track .site-head{padding:0 var(--pad);height:var(--head);position:relative;z-index:4}
 .ac-stage{position:relative}
 .ac-copy{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:6vw var(--pad);font-size:var(--body);line-height:1.33}
 .ac-copy>div:first-child,.ac-answers>div{display:grid;gap:var(--gap);align-content:start;min-width:0}
 .ac-copy h1,.ac-copy h2{font-weight:800;letter-spacing:-.05em;line-height:.95;font-size:var(--title)}
-.ac-copy h1{font-size:var(--hero);text-wrap:balance}
+.ac-copy h1{font-size:var(--hero);text-wrap:balance;margin-bottom:.08em}
 .ac-copy h1 i{display:inline-block;width:.15em;height:.15em;background:var(--acc);margin-left:.05em}
 .ac-copy h3{font-size:1.38em;line-height:1.06}
-.ac-copy p{max-width:51ch}
+.ac-copy p{max-width:51ch;text-wrap:pretty}
 .ac-copy .more{width:fit-content;display:flex;align-items:center;min-height:44px}
 .ac-note{font-size:max(14px,.83em)}
 .ac-actions,.ac-options{display:flex;gap:10px;flex-wrap:wrap}
+.ac-actions{margin-top:.3em}
 .ac-actions a{font-size:max(14px,.9em)}
 #architect{background:var(--c);color:var(--cT)}
 #builder{background:var(--y);color:var(--yT)}
@@ -83,6 +84,7 @@
 #ace-track.ac-pin .ac-copy.ac-live{pointer-events:auto}
 .ac-pin .ac-still{display:none}
 .ac-pin .ac-count{display:block;position:absolute;top:var(--head);right:var(--pad);font-size:min(8vw,12vh);line-height:.96;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.ac-count:after{content:"engineers";display:block;font-size:20px;line-height:1.6;letter-spacing:-.02em;text-align:right}}
 .ac-pin .ac-nav{display:flex;position:absolute;bottom:0;left:var(--pad);align-items:end;gap:6px;z-index:3;--focus:var(--letter)}
 .ac-nav button{background:var(--nav);color:var(--letter);padding:10px 14px 14px;font-size:15px;border-bottom:0}
 .ac-nav button[aria-current]{background:var(--letter);color:var(--nav);border-color:var(--letter);padding-bottom:26px}
@@ -138,7 +140,7 @@
 .ac-person i{width:54%;height:19%;top:52%;left:23%;border-radius:150px 150px 0 0}
 .ac-person i:after{content:"";width:58%;aspect-ratio:1;left:21%;bottom:125%;border-radius:50%}
 .ac-person .ac-back{display:grid;place-items:center;font-size:47px;font-weight:800;background:var(--gold);color:var(--black);--rim:var(--gold)}
-.ac-person b{font-size:27px;letter-spacing:-.07em}
+.ac-person b{font-size:24px;letter-spacing:-.05em}
 .ac-person b+span,.ac-person.ac-flip b{display:none}
 .ac-person.ac-flip span{display:block}
 @media(min-width:900px) and (max-height:740px){
@@ -190,3 +192,4 @@
   .ac-block b{font-size:84px}
   .ac-main text[y="375"]{font-size:25px;transform:translateY(-30px)}
 }
+#builder .ac-options button{text-align:center}

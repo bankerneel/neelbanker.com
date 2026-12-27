@@ -119,7 +119,7 @@ export const JOBS = [
 export const AWARDS = [
   { name: 'Best Team Lead of the Year', from: 'SoluLab', year: '2021' },
   { name: 'Best Team Lead of the Year', from: 'SoluLab', year: '2022' },
-  { name: 'Gold medal, MTech in IT', from: 'Rai University', year: '' },
+  { name: 'Gold medal, MTech in Information Technology', from: 'Rai University', year: '' },
 ] as const
 
 export const EDUCATION = [
