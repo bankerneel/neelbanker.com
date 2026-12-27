@@ -1,6 +1,7 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
-import './hero-systems.css'
+import '../hero-systems.css'
 import { SubHeroSlot } from '@/components/hero-systems/sub-hero-slot'
 import { TechMarquee } from '@/components/hero-systems/tech-marquee'
 import { getAllArticleMeta, getAllProjectMeta, getAllResourceMeta } from '@/lib/mdx'
@@ -14,6 +15,10 @@ import { Scrap } from '@/components/bazaar/scrap'
 import { Band } from '@/components/bazaar/band'
 import { chipLink, focusRing, pick, tilts } from '@/components/bazaar/styles'
 import { cn } from '@/lib/utils'
+
+// The Dream Bazaar homepage film. The Zoom page (public/home/) is the homepage now; this route keeps
+// the film and its scenes reviewable and under test. Never indexed.
+export const metadata: Metadata = { title: 'Homepage film', robots: { index: false, follow: false } }
 
 const services = [
   {
@@ -56,7 +61,7 @@ const sectionTitle = 'text-[clamp(2rem,6vw,4rem)] font-black uppercase leading-n
 const noteTilts = ['-rotate-[2.4deg]', 'rotate-[1.6deg]', '-rotate-[1.2deg]']
 const noteTones = ['tone-butter', 'tone-lilac', 'tone-rose']
 
-export default function HomePage() {
+export default function HomeFilmPreview() {
   const articles = getAllArticleMeta().slice(0, 3)
   const projects = getAllProjectMeta()
   const featuredResource = getAllResourceMeta()[0]

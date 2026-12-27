@@ -5,7 +5,7 @@ test.describe('desktop nav', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
   test('links navigate and mark the current page', async ({ page }) => {
-    await gotoHydrated(page, '/')
+    await gotoHydrated(page, '/writing')
     const nav = page.getByRole('navigation', { name: 'Main navigation' })
     await nav.getByRole('link', { name: 'Projects' }).click()
     await expect(page).toHaveURL(/\/projects$/, { timeout: 20_000 })
@@ -28,7 +28,7 @@ test.describe('mobile menu', () => {
   test.use({ viewport: { width: 375, height: 812 } })
 
   test('opens, navigates, and closes with Escape', async ({ page }) => {
-    await gotoHydrated(page, '/')
+    await gotoHydrated(page, '/writing')
     const toggle = page.getByRole('button', { name: 'Menu' })
     await toggle.click()
     await expect(page.getByRole('button', { name: /Close/ })).toHaveAttribute('aria-expanded', 'true')
@@ -50,7 +50,7 @@ test.describe('theme', () => {
   test.use({ colorScheme: 'light' })
 
   test('follows the OS, and the toggle overrides it across reloads', async ({ page }) => {
-    await gotoHydrated(page, '/')
+    await gotoHydrated(page, '/writing')
     const html = page.locator('html')
     await expect(html).toHaveAttribute('data-theme', 'light')
 

@@ -1,6 +1,6 @@
 # States
 
-Last updated: 2026-11-22
+Last updated: 2026-12-27
 
 ## File Purpose
 
@@ -14,6 +14,14 @@ The main site surfaces have gone through a broad UX/content refinement pass.
 Core routes now feel substantially more consistent, lighter, and more editorial than the earlier baseline.
 
 ## Completed
+
+- **Zoom homepage (2026-12-27, into `dev`, not on `main`):** `/` is now one continuous zoom. Scrolling in shows
+  Neel's work down to one line of Clean Code Shit; scrolling on pulls the camera back out through his career,
+  2019 to today, in a 3D city that is built as time runs. It is a self-contained static page in `public/home/`,
+  served at `/` by a rewrite in `next.config.ts`. The other pages keep Dream Bazaar for now.
+  - The previous homepage (the film, burning paper, pinned eras) moved to `/home-film-preview` (noindex). Its
+    e2e specs point there.
+  - New `e2e/home-zoom.spec.ts`.
 
 - **Folded Scrap brand refresh (2026-11-20):** A hand-cut N on butter paper now appears in the favicon, app icons, nav, footer, and both social cards. The [brand evidence](design/brand-refresh/README.md) includes the 16 px colour comparison and both site themes.
 

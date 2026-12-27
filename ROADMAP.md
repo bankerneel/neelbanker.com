@@ -8,6 +8,11 @@
 
 ## Now
 
+- **Zoom redesign (2026-12-27):** Neel picked the Zoom direction for the whole site. The homepage is on `dev`.
+  Next, one page at a time after his OK on each: `/about`, `/projects`, `/work-with-me`, `/writing`, and the rest.
+  `main` stays on Dream Bazaar until he approves. Open before release: confirm the SoluLab team size, a new
+  Open Graph image and site title, and a decision on the newsletter form the old homepage carried.
+
 - **Folded Scrap brand refresh (2026-11-20):** Implementation and local review captured in [brand evidence](design/brand-refresh/README.md). PR targets `main` for Neel's review and merge.
 
 - **Homepage hero systems and 404 Glyph Drift (2026-11-22):** PR 21 is open into `dev` and now carries the

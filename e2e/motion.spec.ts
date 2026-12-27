@@ -4,7 +4,7 @@ import { gotoHydrated } from './helpers'
 // The homepage film (app/motion.css + components/motion/motion-stage.tsx).
 
 test('the page is split into bands with shaped edges', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/home-film-preview')
   const bands = page.locator('[data-band]')
   await expect(bands).toHaveCount(4)
   expect(await page.locator('[data-band] > .band-edge').count()).toBeGreaterThanOrEqual(4)
@@ -12,7 +12,7 @@ test('the page is split into bands with shaped edges', async ({ page }) => {
 
 test('the opening hook ends with the headline uncovered', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   // every paper strip has ripped away and is hidden once the hook finishes
   await expect
     .poll(() => page.$$eval('.hook-strip', (els) => els.every((el) => getComputedStyle(el).visibility === 'hidden')), { timeout: 5000 })
@@ -22,7 +22,7 @@ test('the opening hook ends with the headline uncovered', async ({ page }) => {
 
 test('reduced motion shows every final frame at once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   const state = await page.evaluate(() => ({
     running: document.getAnimations().filter((a) => a.playState === 'running').length,
     strips: [...document.querySelectorAll('.hook-strip')].every((el) => getComputedStyle(el).display === 'none'),
@@ -40,7 +40,7 @@ test('reduced motion shows every final frame at once', async ({ page }) => {
 test('revealed sections are never left invisible after scrolling through', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 1280, height: 800 })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   await page.evaluate(async () => {
     const total = document.documentElement.scrollHeight
     for (let y = 0; y <= total; y += 400) {
@@ -55,19 +55,19 @@ test('revealed sections are never left invisible after scrolling through', async
 
 test('the living sky starts after load, and never under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   const webgl = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl'))
   test.skip(!webgl, 'no WebGL in this browser')
   await expect(page.locator('canvas.sky-canvas')).toHaveCount(1, { timeout: 10_000 })
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   await page.waitForTimeout(3000)
   await expect(page.locator('canvas.sky-canvas')).toHaveCount(0)
 })
 
 test('stat counters keep their real values for screen readers', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/home-film-preview')
   const stats = page.getByRole('list', { name: 'At a glance' })
   await expect(stats).toContainText('7+')
   await expect(stats).toContainText('50+')

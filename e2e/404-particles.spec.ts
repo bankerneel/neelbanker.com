@@ -112,7 +112,7 @@ test('three.js is fetched on the 404 route and on no other route', async ({ page
   await expect.poll(async () => (await threeChunks(lostPending)).length).toBeGreaterThan(0)
 
   const otherPending = watchJs(page)
-  for (const route of ['/', '/about', '/writing', '/resume', '/projects', '/speaking']) {
+  for (const route of ['/home-film-preview', '/about', '/writing', '/resume', '/projects', '/speaking']) {
     await gotoHydrated(page, route)
   }
   await page.waitForTimeout(300)

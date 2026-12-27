@@ -17,6 +17,11 @@
 
 ## Technical
 
+- The homepage is static on purpose: a scroll-driven canvas and WebGL page with classic scripts would fight
+  React hydration and inherit Tailwind's reset. `public/home/` also ships to Neel as a zip that opens from
+  `file://`, so keep it free of modules, fetches and image textures. Asset paths in `index.html` are absolute
+  (`/home/...`) because the page is served at `/`. It shares only `localStorage['nb-theme']` with the site.
+
 - Next.js 16 async request APIs must be respected.
 - Tailwind v4 is CSS-first; do not create `tailwind.config.ts`.
 - `lib/mdx.ts` is server-only because it uses `fs`.
