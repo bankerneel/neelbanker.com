@@ -83,6 +83,8 @@
 #ace-track.ac-pin .ac-copy:not(.ac-live) *{visibility:hidden}
 #ace-track.ac-pin .ac-copy.ac-live{pointer-events:auto}
 .ac-pin .ac-still{display:none}
+/* Focus lands here from a link to a side. The whole screen has just changed, so it needs no box. */
+.ac-copy:focus-visible{outline:none!important}
 .ac-pin .ac-count{display:block;position:absolute;top:var(--head);right:var(--pad);font-size:min(8vw,12vh);line-height:.96;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 @media(min-width:900px){.ac-count:after{content:"engineers";display:block;font-size:20px;line-height:1.6;letter-spacing:-.02em;text-align:right}}
 .ac-pin .ac-nav{display:flex;position:absolute;bottom:0;left:var(--pad);align-items:end;gap:6px;z-index:3;--focus:var(--letter)}
