@@ -435,7 +435,7 @@
 @utility brand-mark {
   display: block;
   flex-shrink: 0;
-  background: url('/favicon.svg') center / contain no-repeat;
+  background: url('/favicon.svg?v=2') center / contain no-repeat;
 }
 
 @utility page-wrap {

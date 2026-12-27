@@ -99,8 +99,8 @@ it('keeps text contrast above 4.5 in both palettes', () => {
       }
     }
     for (const [a, b] of [['ink', 'bg'], ['ink', 'a'], ['acc', 'accT'], ['c', 'cT'], ['y', 'yT'], ['team', 'team-t'],
-    ['white', 'blue'], ['black', 'paper'], ['black', 'pink'], ['black', 'gold'], ['black', 'mint'],
-    ['black', '#ff795f'], ['white', '#004d3c'], ['white', 'black']]) {
+    ['on-blue', 'blue'], ['black', 'paper'], ['black', 'pink'], ['black', 'gold'], ['black', 'mint'],
+    ['black', '#ff795f'], ['white', '#004d3c'], ['white', 'black'], ['black', '#91a5ff'], ['pink', 'black']]) {
       const x = luminance(vars[a] ?? a), y = luminance(vars[b] ?? b)
       expect((Math.max(x, y) + .05) / (Math.min(x, y) + .05), theme + ' ' + a + ' ' + b).toBeGreaterThanOrEqual(4.5)
     }
@@ -124,7 +124,7 @@ it('ships all four chapters and every sentence without JavaScript', () => {
     'I can build any part of it',
     'I’m Neel Banker, a technical architect in Ahmedabad, India. Currently working at Hashirai, where I build audit systems that record what AI agents did and why.',
     'With AI beside me, I work across frontend, backend, mobile, DevOps, desktop apps and blockchain.',
-    'Hukum ka Ekka is Hindi for the trump ace, the card that can answer any suit. That’s how I like to work.',
+    'An ace can play high or low. I work the same way: the whole system one hour, one line of code the next.',
     'Turn the card', 'Just the facts', 'The architect',
     'Every good decision gives something up. I say what it is before we build.',
     'The builder', 'Blockchain is one card in my hand. Pick any of the seven and see something I built with it.',

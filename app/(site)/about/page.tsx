@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { AceStage } from '@/components/site/ace/ace-stage'
 import { SiteFooter, SiteHeader } from '@/components/site/site-shell'
 import { TurnOver } from '@/components/site/theme-button'
-import { AWARDS, EDUCATION, JOBS } from '@/lib/about'
+import { AWARDS, EDUCATION, JOBS, STORY } from '@/lib/about'
 import { TALKS } from '@/lib/talks'
 import './about.css'
 
@@ -42,6 +42,15 @@ export default function AboutPage() {
       <main>
         {/* The card: four sides of ordinary text. The client part pins them and turns the card between them. */}
         <AceStage header={<SiteHeader current="/about" />} />
+
+        <section id="story" className="s a story">
+          <h2>How I got here</h2>
+          <ol>
+            {STORY.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+        </section>
 
         <section id="facts" className="s a facts">
           <div className="facts-head">

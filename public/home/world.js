@@ -13,7 +13,7 @@
   var C = { white: '#ffffff', ink: '#101116', yellow: '#ffda29', red: '#ff5438', green: '#004d3c', mint: '#70f1bf', blue: '#193fff', pink: '#f6b4ed' };
   var THEMES = {
     light: { g: [C.white, C.yellow, C.red, C.green, C.ink, C.pink], t: [C.ink, C.ink, C.ink, C.white, C.white, C.ink], box: C.white, boxT: C.ink, gate: C.ink, gateT: C.white, line: C.ink, own: C.white, ownT: C.ink, people: C.ink },
-    dark: { g: ['#0b0c11', '#1b1702', '#2a0c06', '#011d17', '#000000', '#26101f'], t: ['#f5f4ee', '#ffda29', '#ffb3a3', '#d9fff0', '#ffffff', '#f9d3f3'], box: '#ffe9e4', boxT: C.ink, gate: C.red, gateT: C.ink, line: '#ff9e8c', own: '#e9e8e2', ownT: C.ink, people: '#ffe3fa' }
+    dark: { g: ['#0b0c11', '#1b1702', '#2a0c06', '#011d17', '#000000', '#0e1220'], t: ['#f5f4ee', '#ffda29', '#ffb3a3', '#d9fff0', '#ffffff', '#f5f4ee'], box: '#ffe9e4', boxT: C.ink, gate: C.red, gateT: C.ink, line: '#ff9e8c', own: '#e9e8e2', ownT: C.ink, people: '#ffe3fa' }
   };
 
   var cases=Array.from(document.querySelectorAll('#cases .cs a'),function(a){

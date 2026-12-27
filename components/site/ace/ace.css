@@ -1,12 +1,24 @@
 #ace-track{
-  --blue:#193fff;--gold:#ffda29;--black:#101116;--pink:#f6b4ed;--mint:#70f1bf;
+  --blue:#193fff;--blue-rim:#91a5ff;--on-blue:white;--gold:#ffda29;--black:#101116;--pink:#f6b4ed;--mint:#70f1bf;
   --team:var(--pink);--team-t:var(--black);--shade:var(--black);--paper:white;
   --pad:clamp(20px,5vw,72px);--head:68px;--gap:clamp(12px,1.8vh,24px);
   --body:clamp(16px,min(1.46vw,2.32vh),24px);
   --title:clamp(40px,min(5.7vw,9.1vh),112px);
   --hero:clamp(50px,min(7.25vw,11.5vh),154px)
 }
-[data-theme=dark] #ace-track{--team:#26101f;--team-t:#f9d3f3;--shade:#43486b;--paper:#f5f4ee}
+/* Night: every ground is close to black, all text is off-white, and colour stays on the cards and small accents. */
+[data-theme=dark] #ace-track{--c:#0f162b;--cT:#f5f4ee;--y:#15161d;--yT:#f5f4ee;--team:#0e1220;--team-t:#f5f4ee;--shade:#2b3252;--paper:#f5f4ee;--blue:#2f41a0;--blue-rim:#7485d8;--gold:#f0d050;--on-blue:#f5f4ee}
+[data-theme=dark] .ac-blue svg{fill:var(--on-blue)}
+[data-theme=dark] .ac-main{--edge:#18225c}
+[data-theme=dark] #ace-track .ac-suit-0{--face:var(--paper)}
+[data-theme=dark] #architect{--on:#91a5ff}
+[data-theme=dark] #builder{--on:var(--gold)}
+[data-theme=dark] #ace-track .ac-options button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--black)}
+[data-theme=dark] #architect.ac-live~.ac-nav{--on:#91a5ff}
+[data-theme=dark] #builder.ac-live~.ac-nav{--on:var(--gold)}
+[data-theme=dark] #lead.ac-live~.ac-nav{--on:var(--pink)}
+[data-theme=dark] .ac-nav button[aria-current]{background:var(--on,var(--letter));border-color:var(--on,var(--letter));color:var(--black)}
+[data-theme=dark] .ac-count{color:var(--pink)}
 #ace-track :focus-visible{outline-color:currentColor}
 #ace-track .site-head{padding:0 var(--pad);height:var(--head);position:relative;z-index:4}
 .ac-stage{position:relative}
@@ -106,7 +118,7 @@
 .ac-top,.ac-bottom{height:var(--depth);top:calc(50% - var(--depth)/2);transform:rotateX(90deg) translateZ(200px)}
 .ac-bottom{transform:rotateX(-90deg) translateZ(200px)}
 [data-theme=dark] .ac-object .ac-face{outline:2px solid var(--rim);outline-offset:-2px}
-.ac-blue{--face:var(--blue);--rim:#91a5ff}
+.ac-blue{--face:var(--blue);--rim:var(--blue-rim)}
 .ac-plan{--face:#10143b;--rim:#98b8ff}
 .ac-main{--edge:#080e56;pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none}
 .ac-main:active{cursor:grabbing}
@@ -129,12 +141,12 @@
 .ac-suit-2{--face:var(--pink);color:var(--black);--spot:var(--blue);--rim:var(--pink)}
 .ac-suit-3{--face:var(--black);color:white;--spot:var(--mint);--rim:white}
 .ac-suit-4{--face:var(--mint);color:var(--black);--rim:var(--mint)}
-.ac-suit-5{--face:var(--blue);color:white;--spot:var(--gold);--rim:#91a5ff}
+.ac-suit-5{--face:var(--blue);color:var(--on-blue);--spot:var(--gold);--rim:var(--blue-rim)}
 .ac-suit-6{--face:#ff795f;color:var(--black);--spot:var(--black);--rim:#ff795f}
 .ac-dark,[data-theme=dark] .ac-light{display:none}
 [data-theme=dark] .ac-dark{display:inline}
 .ac-object.ac-person{width:70px;height:100px;left:-35px;top:-50px;--depth:.5px}
-.ac-person{--face:var(--blue);--rim:#91a5ff;color:white}
+.ac-person{--face:var(--blue);--rim:var(--blue-rim);color:var(--on-blue)}
 .ac-role-1{--face:var(--paper);--rim:white;color:var(--black)}
 .ac-role-2{--face:var(--black);--rim:var(--paper);color:var(--mint)}
 .ac-role-3{--face:#004d3c;--rim:var(--mint)}
