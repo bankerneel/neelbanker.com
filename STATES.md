@@ -26,8 +26,13 @@ Core routes now feel substantially more consistent, lighter, and more editorial 
     full range named from the first screen, all 16 SoluLab case studies in the city and as links, Project Enclave in
     place of Keystone Bridge, ways to work with him, his photo, and an ending that zooms back to the top by day or night.
     The Playwright specs for it have not been run yet (no browser in the workspace that built it).
+  - Approved by Neel on 2026-12-27. Fifth round: both tools follow their own redesigns (Who Ate My Tokens' striped sky,
+    the ring of the Clean Code Shit 2.0 app), with pictures copied from the two repositories, and the quoted function
+    now points at Clean Code Shit v1.5.0, lines 2025 to 2038.
+    The theme button is a word in the header now and scrolls away with it (Neel's phone review).
+- **Site icon (2026-12-27):** the N with a yellow full stop, picked by Neel, replaces the Folded Scrap on every page.
 
-- **Folded Scrap brand refresh (2026-11-20):** A hand-cut N on butter paper now appears in the favicon, app icons, nav, footer, and both social cards. The [brand evidence](design/brand-refresh/README.md) includes the 16 px colour comparison and both site themes.
+- **Folded Scrap brand refresh (2026-11-20, its mark replaced on 2026-12-27):** A hand-cut N on butter paper now appears in the favicon, app icons, nav, footer, and both social cards. The [brand evidence](design/brand-refresh/README.md) includes the 16 px colour comparison and both site themes.
 
 - **Homepage hero systems and 404 Glyph Drift (2026-11-22, PR 21 into `dev`, head `1f5feb7`):**
   - Burning paper loads through a tiny client slot at `components/hero-systems/hero-burn-slot.tsx`. The engine

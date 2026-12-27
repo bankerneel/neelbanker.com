@@ -362,7 +362,7 @@ The rest of this section describes the previous homepage, kept at `/home-film-pr
 - It also carries the burning paper slot behind the copy and the pinned three era slot before the marquee.
   Both engines load on demand and are described in Motion above.
 - The old dark hero, its lazy desktop constellation and `hero-logos` were removed in the redesign.
-- Favicon source is `public/favicon.svg`; do not reintroduce `app/favicon.ico`.
+- Favicon source is `public/favicon.svg` for every page, `public/home/` included; do not reintroduce `app/favicon.ico`.
 - OG images (`app/opengraph-image.tsx`, `app/writing/[slug]/opengraph-image.tsx`) share `lib/og.tsx`: the light
   palette mirrored as hex (Satori can't read CSS variables — keep it in sync with `:root`), and Archivo 900 +
   Caveat fetched from Google Fonts subset to the drawn text, with a default-font fallback if the fetch fails.

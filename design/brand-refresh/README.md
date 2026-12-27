@@ -1,5 +1,7 @@
 # Folded Scrap brand refresh
 
+> Replaced on 2026-12-27 by the N with a full stop. Kept as a record.
+
 The editable [SVG](../../public/favicon.svg) uses the heavier hand-cut N, a folded corner, a torn lower edge, and an offset shadow. The butter face gives the N 9.42:1 contrast, compared with 6.92:1 on sky and 6.03:1 on lilac. Its silhouette remains visible at 16 px on both tab backgrounds.
 
 ## Favicon and app icons

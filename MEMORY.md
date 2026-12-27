@@ -7,7 +7,7 @@
 
 ## Product / Brand
 
-- The Folded Scrap mark uses a fixed butter face (`#f2dca8`) with a heavy hand-cut N, a folded corner, a torn edge, and a hard shadow. At 16 px the letter had higher contrast on butter than on sky or lilac. `public/favicon.svg` is the editable source for the site and social lockups. The 512 px app icon adds a paper background and maskable padding.
+- The site icon is a white N with a yellow full stop on blue (`#193fff`, `#ffda29`), picked by Neel on 2026-12-27. The full stop is the one the homepage zooms into. `public/favicon.svg` is the only editable source: every page, the nav, the footer and the social cards use it. The 512 px icon has extra room so a round mask doesn't cut it.
 - Personal brand site for Neel Banker.
 - **2026-09: the whole site is being redesigned in Dream Bazaar (Direction P)** — muted pastel collage on a
   dream-sky gradient, light + dark. The old dark + lime editorial look and Syne/JetBrains Mono are retired;

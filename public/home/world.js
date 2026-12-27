@@ -59,7 +59,7 @@
       geo_solu = p(ID.solu,cases[0].n,.025,.15,.469,C.mint,C.green,2023,'versions');
       geo_solu.h=q*.267;geo_solu.study=0;geo_solu.order=0;
       p(3, 'Keystone', .07, .15, .4, C.blue, C.white, 2025, 'hash'); p(3, 'Sentinel', .53, .15, .4, C.ink, C.white, 2025, 'holes');
-      p(3, 'Who Ate My Tokens', .07, .575, .4, C.yellow, C.ink, 2026, 'bars'); geo_ccs = p(3, 'Clean Code Shit', .53, .575, .4, C.red, C.ink, 2026, 'child');
+      p(3, 'Who Ate My Tokens', .07, .575, .4, '#9fcde3', C.ink, 2026, 'sky'); geo_ccs = p(3, 'Clean Code Shit', .53, .575, .4, C.red, C.ink, 2026, 'ring');
       // Preserve the original project slots. The two-cell lot fits the longest name.
       for(var i=0;i<24;i++){
         var b=p(ID.solu,'',.025+(i%12)*.0805,.85+Math.floor(i/12)*.074,.064,C.mint,C.green,null,'plain');
@@ -72,7 +72,8 @@
         if(cell===0||cell===4)cell+=2;
         var tile=p(ID.solu,item.n,.025+cell%4*.24025,.15+Math.floor(cell/4)*.1395,
           wide?.469:.22875,co,co===C.blue?C.white:C.ink,null,'lot');
-        tile.h=q*.1275;tile.z1=S*(.061+.004*(j%4));
+        // Lower toward the front, so no block hides the gap behind it.
+        tile.h=q*.1275;tile.z1=S*(.077-.004*Math.floor(cell/4));
         tile.study=tile.order=study;tile.line=item.line;
         cell+=wide?2:1;
       });
@@ -117,14 +118,27 @@
       versions: function (c, l) { path(c, l, [[.12, .76], [.12, .28], [.66, .28]]); path(c, l, [[.24, .82], [.24, .36], [.76, .36]]); path(c, l, [[.36, .44], [.86, .44], [.86, .88], [.36, .88]], true); [.56, .66, .76].forEach(function (y, i) { path(c, l * .8, [[.46, y], [i === 2 ? .62 : .76, y]]); }); },
       hash: function (c, l) { path(c, l, [[.1, .42], [.52, .42], [.52, .84], [.1, .84]], true); path(c, l, [[.72, .54], [.9, .54], [.9, .72], [.72, .72]], true); path(c, l, [[.52, .63], [.72, .63]]); },
       holes: function (c, l) { [[.34, .5], [.66, .5], [.34, .78]].forEach(function (p) { dot(C.mint, p[0], p[1], .1); path(C.ink, l, [[p[0] - .05, p[1]], [p[0] - .01, p[1] + .04], [p[0] + .055, p[1] - .04]]); }); dot(C.red, .66, .78, .1); },
-      child: function(c,l){
-        path(c,l,[[.28,.48],[.32,.89],[.68,.89],[.72,.48]]);
-        path(c,l,[[.19,.405],[.81,.405]]);
-        path(c,l,[[.41,.4],[.41,.32],[.59,.32],[.59,.4]]);
-        path(c,l,[[.39,.65],[.47,.73],[.61,.56]]);
+      // Clean Code Shit: a ring of caches around one white button.
+      ring: function(){
+        var a=-TAU/4;
+        dot('#111216',.5,.62,.345);
+        [['#338ced',.2],['#00a888',.23],['#e76624',.18],['#6d6bdc',.18],['#e24d8b',.09],['#0aa521',.12]].forEach(function(s){
+          var e=a+s[1]*TAU;
+          ctx.strokeStyle=s[0];ctx.lineWidth=.13;
+          ctx.beginPath();ctx.arc(.5,.62,.255,a+.05,e-.03);ctx.stroke();
+          a=e;
+        });
+        dot('#ffffff',.5,.62,.155);box('#c9ccd3',.494,.465,.012,.31);
       },
       lot: function(c,l){box(c,.41,.41,.18,.18);},
-      bars: function (c, l) { [[.72, .54], [.42, .68], [.56, .82]].forEach(function (b) { dot(c, .16, b[1], .05); ctx.fillStyle = c; ctx.fillRect(.27, b[1] - .05, b[0] - .12, .1); }); }
+      // Who Ate My Tokens: the 5-hour window as a striped sky. It fills the whole roof.
+      sky: function () {
+        ['#f7d5bd','#9fcde3','#b9d3d2','#ecd29e','#f2a263','#c45d61','#7d466a','#1e2349'].forEach(function(s,i){box(s,i/8,0,i<7?.13:.125,1);});
+        dot('#fff6dd',.42,.4,.17);dot('#ffdf94',.42,.4,.125);
+        [['#3f7284',.62,.55,.64],['#17304a',.68,.7,.62]].forEach(function(h){
+          ctx.fillStyle=h[0];ctx.beginPath();ctx.moveTo(0,h[1]);ctx.quadraticCurveTo(.3,h[2],.55,h[1]);ctx.quadraticCurveTo(.8,h[1]+.05,1,h[3]);ctx.lineTo(1,1);ctx.lineTo(0,1);ctx.closePath();ctx.fill();
+        });
+      }
     };
     function col(c) { return theme[c] || c; }
 
@@ -150,7 +164,7 @@
       if(doc){
         var side=b.h*(show?.82:1);
         ctx.save();ctx.translate(cx-side*.5,b.y+b.h*(show?.235:-.08));ctx.scale(side,side);ICON.versions(t,.043);ctx.restore();
-      }else if(!show)box(t,cx-b.h*.09,b.y+b.h*.41,b.h*.18,b.h*.18);
+      }
     }
     function tileFace(b, st) {
       box(col(b.c), b.x, b.y, b.w, b.h);
@@ -166,6 +180,11 @@
           ctx.strokeStyle=C.white;ctx.lineWidth=b.h*.06;
           ctx.strokeRect(b.x+ctx.lineWidth/2,b.y+ctx.lineWidth/2,b.w-ctx.lineWidth,b.h-ctx.lineWidth);
         }
+        return;
+      }
+      if(b.art==='sky'){
+        ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.w,b.w);ICON.sky();ctx.restore();
+        if(b.w*scale>=86){text('Who Ate',b.x+b.w/2,b.y+b.w*.82,b.w*.13,C.white,'center',700);text('My Tokens',b.x+b.w/2,b.y+b.w*.955,b.w*.13,C.white,'center',700);}
         return;
       }
       if(!b.base && b.w*scale<86){
@@ -184,12 +203,11 @@
         if(b.index===ID.solu)text('40+',b.x+b.w*.95,b.y+b.w*.115,b.w*.092,t,'right');
         return;
       }
-      if (b.art === 'child') {
+      if (b.art === 'ring') {
         if(b.w*scale>=112)text(b.n,b.x+b.w/2,b.y+b.w*.18,b.w*.108,t,'center',700,b.w*.9);
-        ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.w,b.w);ICON.child(t,.045);ctx.restore();return;
+        ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.w,b.w);ICON.ring(t,.045);ctx.restore();return;
       }
-      if (b.n === 'Who Ate My Tokens') { text('Who Ate', b.x + b.w / 2, b.y + b.w * .19, b.w * .15, t, 'center', 700); text('My Tokens', b.x + b.w / 2, b.y + b.w * .36, b.w * .15, t, 'center', 700); }
-      else text(b.n, b.x + b.w / 2, b.y + b.w * .22, b.w * .155, t, 'center', 700, b.w * .88);
+      text(b.n, b.x + b.w / 2, b.y + b.w * .22, b.w * .155, t, 'center', 700, b.w * .88);
       ctx.save(); ctx.translate(b.x, b.y); ctx.scale(b.w, b.w); ICON[b.art](t, .042); ctx.restore();
     }
     function shade(hex, k) { var n = parseInt(hex.slice(1), 16), f = function (v) { return Math.round(clamp(v * k, 0, 255)); }; return 'rgb(' + f(n >> 16) + ',' + f(n >> 8 & 255) + ',' + f(n & 255) + ')'; }
@@ -337,7 +355,7 @@
         ctx.scale(256/b.w,256/b.h);ctx.translate(-b.x,-b.y);
         lotLabel(b,show?Infinity:0);
       }else{
-        ctx.scale(256,256);ctx.translate(0,-.12);
+        ctx.scale(256,256);if(b.art!=='sky')ctx.translate(0,-.12);
         ICON[b.art](b.t,.042);
       }
       ctx.restore();ctx=keep;
