@@ -498,3 +498,8 @@ html:not(.js) #cases .cs li:first-child:before{content:"40+";position:absolute;r
 
 #top{width:auto;min-height:56px;height:auto}
 .js #talk noscript{display:none}
+
+.dv-grid a:after{margin-right:3px}
+.js #tower .dv-tx{overflow-x:hidden}
+.wr+p{margin-top:28px}
+[data-theme=dark] :is(#choices,#cable) button{background:var(--ink);color:var(--bg)}

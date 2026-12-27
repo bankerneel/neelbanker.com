@@ -529,11 +529,13 @@
   }
   ['pointerenter','pointerleave','focus','blur'].forEach(function(e){$('#night').addEventListener(e,skyline);});
   function departure(change){
-    var from=root.dataset.theme,r=$('.big i').getBoundingClientRect();
+    var from=root.dataset.theme,r=$('.big i').getBoundingClientRect(),small=0;
+    /* The full stop is above the screen when this is pressed from the bottom: start from the button then. */
+    if(r.width&&(r.bottom<0||r.top>innerHeight)){small=28;r=(change?$('#night .destination'):$('#top')).getBoundingClientRect();}
     overlay.width=Math.round(innerWidth*dpr);overlay.height=Math.round(innerHeight*dpr);
     overlay.hidden=false;
     return {scroll:window.scrollY,depth:D,from:from,to:change?(from==='light'?'dark':'light'):from,w:innerWidth,h:innerHeight,
-      start:r.width?r.width:28,cx:r.width?r.left+r.width/2:innerWidth*.64,cy:r.width?r.top+r.width/2:innerHeight*.25};
+      start:small||r.width||28,cx:r.width?r.left+r.width/2:innerWidth*.64,cy:r.width?r.top+r.width/2:innerHeight*.25};
   }
   function land(f){
     if(f.landed)return;
