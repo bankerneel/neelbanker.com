@@ -91,8 +91,8 @@ Migration status: every page is on the new system (completed 2026-09-27 on `dev`
 
 ### Theme: light + dark
 
-- Default follows the visitor's OS (`prefers-color-scheme`). The nav toggle (`components/theme-toggle.tsx`)
-  overrides it and persists the choice in `localStorage['nb-theme']`.
+- Default is light for everyone, whatever the OS says (Neel, 2026-12-27). The nav toggle
+  (`components/theme-toggle.tsx`) overrides it and persists the choice in `localStorage['nb-theme']`.
 - A `next/script` (`strategy="beforeInteractive"`, id `theme-init`) in `app/layout.tsx` sets `data-theme` on `<html>`
   **before first paint**. Pages that call `notFound()` are rendered without it having run (dev and prod), so
   `ThemeToggle` re-applies the theme on mount when `data-theme` is unset — keep that fallback. `dark:` utilities

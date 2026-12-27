@@ -4,14 +4,14 @@ import { Backdrop, loadOgFonts, NameTag, OG_SIZE, P, Ticket } from '@/lib/og'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 export const runtime = 'nodejs'
-export const alt = 'Neel Banker — system architect for high-stakes systems'
+export const alt = 'Neel Banker, technical architect. Software that asks first'
 
-const HEADLINE = 'System architect for high-stakes systems.'
-const KICKER = 'blockchain, AI × Web3, leadership'
+const HEADLINE = 'Technical architect. Software that asks first.'
+const KICKER = 'currently at Hashirai'
 const TICKETS = [
-  { label: 'Blockchain architecture', fill: P.sage, rotate: -2 },
-  { label: 'AI × Web3', fill: P.sky, rotate: 1.5 },
-  { label: 'Engineering leadership', fill: P.rose, rotate: -1 },
+  { label: 'AI agents', fill: P.sage, rotate: -2 },
+  { label: 'Full stack and DevOps', fill: P.sky, rotate: 1.5 },
+  { label: 'Blockchain', fill: P.rose, rotate: -1 },
 ]
 
 export default async function OGImage() {

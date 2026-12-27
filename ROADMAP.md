@@ -36,7 +36,7 @@ Bazaar** was selected by Neel and his wife.
   preview deployments (a draft PR is fine for the link). **Don't merge `dev` → `main` until
   every page below is done**, so production never shows a half-migrated site. Unrelated hotfixes during the
   redesign must branch from `main`, not `dev`.
-- **Light/dark ships.** Default follows the OS; the nav toggle overrides and is remembered.
+- **Light/dark ships.** Light by default for everyone (Neel, 2026-12-27); the nav toggle overrides and is remembered.
 - **Fonts site-wide: Archivo + Caveat** (replaced Syne + JetBrains Mono).
 
 | Page | Status / notes |

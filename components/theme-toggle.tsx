@@ -18,26 +18,14 @@ function storedTheme() {
 export function ThemeToggle({ className }: { className?: string }) {
   const dark = useTheme() === 'dark'
 
-  // Keep following the OS until the visitor makes an explicit choice.
+  // Safety net: a page that calls notFound() is rendered without the head
+  // script having run (checked in dev and prod), so apply the theme here if
+  // nothing set it. Light unless the visitor chose dark. Normal pages never
+  // reach this branch.
   useEffect(() => {
-    const query = matchMedia('(prefers-color-scheme: dark)')
-
-    // Safety net: a page that calls notFound() is rendered without the
-    // head script having run (checked in dev and prod), so apply the theme
-    // here if nothing set it. Normal pages never reach this branch.
     if (!document.documentElement.dataset.theme) {
-      const stored = storedTheme()
-      document.documentElement.dataset.theme =
-        stored === 'light' || stored === 'dark' ? stored : query.matches ? 'dark' : 'light'
+      document.documentElement.dataset.theme = storedTheme() === 'dark' ? 'dark' : 'light'
     }
-
-    const onSystemChange = (event: MediaQueryListEvent) => {
-      const stored = storedTheme()
-      if (stored === 'light' || stored === 'dark') return
-      document.documentElement.dataset.theme = event.matches ? 'dark' : 'light'
-    }
-    query.addEventListener('change', onSystemChange)
-    return () => query.removeEventListener('change', onSystemChange)
   }, [])
 
   function toggle() {

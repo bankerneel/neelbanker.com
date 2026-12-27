@@ -22,10 +22,10 @@ const caveat = Caveat({
 })
 
 // Runs before first paint so the page never flashes the wrong theme.
-// A stored choice (from the nav toggle) wins; otherwise follow the OS.
+// Light for everyone who hasn't chosen, whatever their system setting. A stored choice wins.
 // beforeInteractive = Next injects it into <head> itself, outside React's
 // render (a raw <script> in the layout trips React 19's script-tag warning).
-const themeScript = `(function(){try{var t=localStorage.getItem('nb-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()`
+const themeScript = `(function(){var t=null;try{t=localStorage.getItem('nb-theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})()`
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://neelbanker.com'),

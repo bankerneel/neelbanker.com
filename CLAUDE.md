@@ -18,7 +18,7 @@ Current setup highlights:
 - Standalone pages include in-page navigation CTAs to avoid dead-end flows
 
 Design conventions — **Dream Bazaar** (live since 2026-09-26; full rules in AGENTS.md "Design"):
-- Light + dark: follows the OS, nav toggle overrides (`localStorage['nb-theme']`); `data-theme` on `<html>` is set before paint
+- Light + dark: light by default whatever the OS says, nav toggle overrides (`localStorage['nb-theme']`); `data-theme` on `<html>` is set before paint
 - Colours are `--dm-*` tokens; filled surfaces use `tone-*` classes; the only coloured text is `text-dm-accent-ink`
 - Torn paper = `components/bazaar/scrap.tsx` (never shadow/border/ring a `clip-path` element directly)
 - Headlines Archivo 900 uppercase; Caveat (`.hand`) for short accents only; reading surfaces stay unrotated

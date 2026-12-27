@@ -20,8 +20,8 @@ test('loads none of the site-wide styles or React chunks', async ({ page }) => {
   expect(next).toEqual([])
 })
 
-test('the theme carries over to the other pages', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+test('is light by default even on a dark system, and the choice carries over', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await page.locator('#theme').click()
