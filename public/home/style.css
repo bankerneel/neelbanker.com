@@ -127,7 +127,7 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
 }
 @media(max-width:899px){
  .js .dv-stage{height:calc(var(--vh) + 62px)}
- .js header{padding:12px 16px;gap:8px}
+ .js header{padding:12px 16px;gap:16px}
  .js header .dv-me{font-size:18px}
  .js header nav{gap:14px}
  .js header nav a{font-size:14px}
