@@ -10,7 +10,7 @@ import { gotoHydrated } from './helpers'
 // Layout is measured at rest: the homepage film (app/motion.css) moves things
 // through off-screen positions on purpose, so motion is switched off here and
 // checked separately below.
-const ROUTES = ['/', '/about', '/writing', '/writing/cross-chain-credential-verification', '/projects', '/work-with-me', '/resume']
+const ROUTES = ['/home-film-preview', '/about', '/writing', '/writing/cross-chain-credential-verification', '/projects', '/work-with-me', '/resume']
 const WIDTHS = [320, 375, 768, 1024]
 
 
@@ -41,7 +41,7 @@ for (const width of WIDTHS) {
 // With motion on, animated pieces may travel past the edge, but <main> and the
 // footer clip them: the page itself must never scroll sideways.
 test.describe('motion never widens the page', () => {
-  const MOVING = ['/', '/about', '/projects', '/work-with-me', '/writing', '/resources', '/speaking', '/newsletter']
+  const MOVING = ['/home-film-preview', '/about', '/projects', '/work-with-me', '/writing', '/resources', '/speaking', '/newsletter']
   for (const route of MOVING)
   for (const width of [320, 1280]) {
     test(`${route} at ${width}px`, async ({ page }) => {

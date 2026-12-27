@@ -336,6 +336,19 @@ audited at `/page-not-found-preview` because a real 404 status always fails the 
 
 ### Homepage
 
+**The homepage at `/` is the Zoom page in `public/home/` (2026-12-27).** It has its own look (Host Grotesk and
+JetBrains Mono, flat poster colours, hard squares) and none of the Dream Bazaar rules apply to it.
+
+- `index.html` holds all text in reading order; `main.js` maps scroll to a state, `world.js` draws the 2D levels,
+  `city.js` the 3D city (three.js r162, vendored), `record.js` the visitor's hash-chained record (memory only).
+- Every scene is a pure function of scroll plus interaction. No clocks, no scroll hijacking.
+- Never put two faces of different colours on the same plane in `city.js`: real GPUs show it as stripes.
+- Dive classes start with `dv-`; never share a class between the dive and the sections below it.
+- `next.config.ts` rewrites `/` to `/home/index.html`. Don't add `app/page.tsx` back without removing the rewrite.
+
+The rest of this section describes the previous homepage, kept at `/home-film-preview`:
+
+
 - The hero (`components/home-hero.tsx`) is the approved lab prototype on real content: "Building / *what's* /
   Next." (solid / Caveat / outlined), copy scrap, stat polaroids, a straight subscribe strip, and the tech stack
   as a tilted "ticker tape" marquee (the marquee is a kept user preference; it stops under reduced motion).

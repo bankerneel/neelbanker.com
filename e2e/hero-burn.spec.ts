@@ -36,7 +36,7 @@ test('hero burn canvas mounts only after the opening hook', async ({ page }) => 
     observer.observe(document, { childList: true, subtree: true })
   })
 
-  await page.goto('/')
+  await page.goto('/home-film-preview')
   await expect(page.locator(HOST)).toHaveCount(1)
   await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 8000 })
 
@@ -49,7 +49,7 @@ test('hero burn canvas mounts only after the opening hook', async ({ page }) => 
 
 test('hero burn pauses offscreen and when the document is hidden', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
 
   const host = page.locator(HOST)
   await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 8000 })
@@ -99,7 +99,7 @@ test('hero burn pauses offscreen and when the document is hidden', async ({ page
 test('the hero canvas caps its pixel ratio and shrinks with the hero box', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 1440, height: 900 })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 8000 })
   await page.waitForTimeout(300)
 
@@ -130,7 +130,7 @@ test('the hero canvas caps its pixel ratio and shrinks with the hero box', async
 
 test('hero burn is absent under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   await page.waitForTimeout(2000)
 
   await expect(page.locator(CANVAS)).toHaveCount(0)

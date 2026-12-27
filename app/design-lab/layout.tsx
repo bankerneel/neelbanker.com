@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Instrument_Serif, JetBrains_Mono, Playfair_Display, Syne } from 'next/font/google'
+import { Instrument_Serif, Playfair_Display, Syne } from 'next/font/google'
+import localFont from 'next/font/local'
 import { DIRECTIONS } from '@/app/design-lab/_content'
 import './lab.css'
 
@@ -13,10 +14,13 @@ const syne = Syne({
   subsets: ['latin'],
 })
 
-const jetbrainsMono = JetBrains_Mono({
+// Self-hosted: Google's CSS for this family failed to resolve in a Vercel build.
+// Same variable latin file Google serves, SIL OFL (licence beside it).
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
   variable: '--font-jetbrains',
-  subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: '400 500',
+  adjustFontFallback: false,
 })
 
 const instrument = Instrument_Serif({

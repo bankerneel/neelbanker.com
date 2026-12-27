@@ -25,7 +25,7 @@ async function scrollToProgress(page: Page, p: number) {
 test('the hero pins at the nav height and reads as a three era story', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 1280, height: 800 })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   await expect(page.locator('[data-sub-hero]')).toHaveAttribute('data-motion', 'full')
 
   const state = await page.evaluate(() => {
@@ -62,7 +62,7 @@ for (const [p, era, href] of [
   test(`the era at ${p * 100} percent shows the matching readout and chip`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.setViewportSize({ width: 1280, height: 800 })
-    await gotoHydrated(page, '/')
+    await gotoHydrated(page, '/home-film-preview')
     await scrollToProgress(page, p)
 
     const chip = page.locator('#eraLink')
@@ -76,7 +76,7 @@ for (const [p, era, href] of [
 test('the phone uses a shorter pinned track and keeps touch scrolling', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 390, height: 844 })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   const state = await page.evaluate(() => {
     const wrap = document.querySelector('[data-sub-hero]') as HTMLElement
     const stage = wrap.querySelector('.sub-stage') as HTMLElement
@@ -94,7 +94,7 @@ test('the phone uses a shorter pinned track and keeps touch scrolling', async ({
 test('reduced motion drops the pin and lists all three links in the open', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 1280, height: 800 })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   await expect(page.locator('[data-sub-hero]')).toHaveAttribute('data-motion', 'reduced')
 
   const state = await page.evaluate(() => {
@@ -127,7 +127,7 @@ test('reduced motion drops the pin and lists all three links in the open', async
 test('a real scroll leaves the film progress and the hero pull-back intact', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 1280, height: 800 })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   const supported = await page.evaluate(() => CSS.supports('animation-timeline: scroll(root)'))
   test.skip(!supported, 'this browser has no scroll-driven animations')
 
@@ -151,7 +151,7 @@ test('a real scroll leaves the film progress and the hero pull-back intact', asy
 test('the era chip stays inside a 390px phone', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 390, height: 844 })
-  await gotoHydrated(page, '/')
+  await gotoHydrated(page, '/home-film-preview')
   await scrollToProgress(page, 0.1)
 
   const chip = page.locator('#eraLink')
@@ -165,7 +165,7 @@ test('the era chip stays inside a 390px phone', async ({ page }) => {
 test('all three links are in the HTML with JavaScript off', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
-  await page.goto('/')
+  await page.goto('/home-film-preview')
   const links = page.locator('.sub-sr-links a')
   await expect(links).toHaveCount(3)
   for (const href of HREFS) await expect(page.locator(`.sub-sr-links a[href="${href}"]`)).toHaveCount(1)
