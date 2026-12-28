@@ -82,7 +82,7 @@ export function drawing(p:Pick<Place,'name'|'company'|'street'|'floors'|'sign'|'
   const foot=feet[p.name]??111
   // A crane stands on its deck. Everything else is bolted to the roof on two short posts.
   const lift=shape==='site'?0:8
-  const object=p.sign?{scale,posts:lift>0,x:middle.x-60*scale,y:middle.y-lift-foot*scale,top:middle.y-lift-foot*scale+4*scale,center:middle.y-lift-(foot-72)*scale}:undefined
+  const object=p.sign?{scale,posts:lift>0,x:middle.x-60*scale,y:middle.y-lift-foot*scale,top:middle.y-lift-foot*scale+4*scale,center:middle.y-lift-(['Ignite','Atlas'].includes(p.name)?36:18)*scale}:undefined
   const floors:Box[][]=[]
   const inset=shape==='wallets'?18:shape==='ai'?6:10
   for(let row=0;row<p.floors;row++){
