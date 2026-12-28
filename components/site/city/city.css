@@ -1,11 +1,11 @@
 .ct-city,.rm-house {
-  --ct-gold:#ffda29; --ct-blue:#193fff; --ct-dark:#101116; --ct-paper:white;
+  --ct-loose:#101116; --ct-gold:#ffda29; --ct-blue:#193fff; --ct-dark:#101116; --ct-paper:white;
   --ct-left:#e3e7f1; --ct-right:#fff4ce; --ct-green:#d4f7ea; --ct-road:#fff;
   --ct-shade:#10111638; --ct-line:#101116; --ct-light:#70f1bf;
   --ct-pad:clamp(16px,4vw,76px);
 }
 [data-theme=dark] :is(.ct-city,.rm-house) {
-  --ct-gold:#f0d050; --ct-blue:#2f41a0; --ct-paper:#171a24;
+  --ct-loose:#a6b0c8; --ct-gold:#f0d050; --ct-blue:#2f41a0; --ct-paper:#171a24;
   --ct-left:#171a24; --ct-right:#1d1c20; --ct-green:#111e1c; --ct-road:#101219;
   --ct-shade:#0009; --ct-line:#929bad; --ct-light:#f0d050;
 }
