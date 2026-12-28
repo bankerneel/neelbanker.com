@@ -1,11 +1,11 @@
 .ln-intro{padding:3vw var(--ln-pad) 40px;display:grid;align-items:center;gap:28px}
-.ln-word{font-size:clamp(64px,23vw,192px);width:max-content;position:relative}
-.ln-intro .big{font-size:inherit;letter-spacing:-.075em;margin:0}
+.ln-word{font-size:clamp(60px,22vw,172px);width:max-content;position:relative}
+.ln-intro .big{font-size:inherit;letter-spacing:-.022em;margin:0}
 .ln-intro p{font-size:clamp(21px,2.15vw,34px);line-height:1.23;letter-spacing:-.025em;max-width:48ch}
 .ln-intro small{display:block;margin-top:16px;font-size:17px}
 @media(min-width:900px){
  .ln-intro{grid-template-columns:1.24fr 1fr;gap:4vw}
- .ln-word{font-size:min(14vw,232px)}
+ .ln-word{font-size:min(12.8vw,212px)}
 }
 .ln-find:not([hidden]){display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;padding:8px var(--ln-pad);background:var(--bg);border-block:2px solid;font-size:16px;flex-wrap:wrap}
 .ln-find input{border:2px solid;background:var(--a);padding:8px 10px;min-width:0;width:155px;flex:1;height:44px;border-radius:0}
@@ -60,7 +60,7 @@
  .ln-entry:is(:hover,:focus-within) .ln-picture{transform:var(--ln-near)!important}
  .ln-entry:is(:hover,:focus-within,.ln-return) .ln-picture{transition:transform .5s cubic-bezier(.3,0,.15,1)}
 }
-.ln-loupe{position:absolute;inset:0;width:3.1em;height:1.02em;overflow:visible;pointer-events:none}
+.ln-loupe{position:absolute;inset:0;width:3.45em;height:1.02em;overflow:visible;pointer-events:none}
 .ln-benches{padding:5vw var(--ln-pad);border-top:2px solid}
 .ln-benches h2{font-size:clamp(42px,6vw,92px);text-wrap:balance}
 .ln-benches h3{font-size:clamp(25px,3vw,38px);margin:60px 0 34px;text-wrap:balance}

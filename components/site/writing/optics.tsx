@@ -4,14 +4,14 @@ import { Lens } from './lens'
 
 export function Loupe({articles}:{articles:ArticleMeta[]}){
   const run=articles.map(a=>reading(a).sentence).join('  ').replaceAll('`','')
-  return <svg className="ln-loupe" aria-hidden="true" viewBox="0 0 310 102">
+  return <svg className="ln-loupe" aria-hidden="true" viewBox="0 0 345 102">
     <defs>
       <clipPath id="ln-glass"><circle r="46"/></clipPath>
       <clipPath id="ln-letters">
-        <text transform="translate(-300 -108)" fontSize="200" y="172" letterSpacing="-15" fontFamily="HostS" fontWeight="800">Writing</text>
+        <text transform="translate(-482.6 -108.7)" fontSize="164.7" y="141.6" letterSpacing="-3.62" fontFamily="HostS" fontWeight="800">Writing</text>
       </clipPath>
     </defs>
-    <g className="ln-hand" transform="translate(247 58)" stroke="var(--ln-rim)" strokeWidth="5">
+    <g className="ln-hand" transform="translate(300 66) scale(.85)" stroke="var(--ln-rim)" strokeWidth="5">
       <g transform="translate(4 5)" fill="var(--ln-rim)">
         <circle r="49"/><path d="M35-28L84-57" strokeWidth="19" strokeLinecap="round"/>
       </g>

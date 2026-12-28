@@ -127,32 +127,32 @@ function loupe(root:HTMLElement,calm:MediaQueryList,signal:AbortSignal){
   const hand=intro.querySelector<SVGGElement>('.ln-hand')!
   const letters=intro.querySelector<SVGTextElement>('#ln-letters text')!
   const touch=matchMedia('(pointer: coarse)')
-  let x=247,y=58,tx=x,ty=y,frame=0
+  let x=300,y=66,tx=x,ty=y,frame=0
   function move(){
     x+=(tx-x)*.17
     y+=(ty-y)*.17
     const done=Math.abs(tx-x)+Math.abs(ty-y)<.08
     if(done){x=tx;y=ty}
-    hand.setAttribute('transform',`translate(${x} ${y})`)
-    letters.setAttribute('transform',`translate(${-2*x} ${-2*y})`)
+    hand.setAttribute('transform',`translate(${x} ${y}) scale(.85)`)
+    letters.setAttribute('transform',`translate(${-1.647*(x-7)} ${-1.647*y})`)
     frame=done?0:requestAnimationFrame(move)
   }
-  function aim(a=247,b=58){
+  function aim(a=300,b=66){
     if(calm.matches) return
-    tx=Math.min(250,Math.max(48,a))
-    ty=Math.min(63,Math.max(36,b))
+    tx=Math.min(300,Math.max(48,a))
+    ty=Math.min(68,Math.max(36,b))
     frame ||= requestAnimationFrame(move)
   }
   intro.addEventListener('pointermove',e=>{
     if(touch.matches||calm.matches) return
     const rect=hand.ownerSVGElement!.getBoundingClientRect()
-    aim(310*(e.clientX-rect.left)/rect.width,102*(e.clientY-rect.top)/rect.height)
+    aim(345*(e.clientX-rect.left)/rect.width,102*(e.clientY-rect.top)/rect.height)
   },{signal})
   intro.addEventListener('pointerleave',()=>aim(),{signal})
   window.addEventListener('scroll',()=>{
-    if(touch.matches && scrollY<450) aim(247-scrollY*.7)
+    if(touch.matches && scrollY<450) aim(300-scrollY*.8)
   },{signal,passive:true})
   function stop(){cancelAnimationFrame(frame);frame=0}
   signal.addEventListener('abort',stop)
-  calm.addEventListener('change',()=>{stop();x=tx=247;y=ty=58;move()},{signal})
+  calm.addEventListener('change',()=>{stop();x=tx=300;y=ty=66;move()},{signal})
 }
