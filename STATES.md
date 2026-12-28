@@ -10,7 +10,7 @@ Last updated: 2026-12-28
 
 ## Status
 
-- Writing now uses Zoom for the archive and 18 articles, with section search and illustrated lenses. Browser review is pending.
+- Writing now uses Zoom for the archive and 18 articles, with section search and illustrated lenses. Reviewed in Chrome from phone to 1920 wide, light and dark. Not yet checked: Safari, real phones, reduced motion in a browser. The short texts in `content/writing-zooms.md` wait for Neel's read.
 
 - Projects draws each of its 38 buildings as one upright picture on a flat, receding ground, newest street at the top, checked in Chrome at 1920, 1440, 1280, 1024 and phone width in both themes. Safari, real phones and reduced motion are still unchecked.
 
