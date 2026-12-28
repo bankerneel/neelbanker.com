@@ -30,7 +30,7 @@ Current stack: Next.js 16 App Router · Tailwind v4 · shadcn/ui · MDX · Resen
 - Pure client-safe utils live in `lib/utils-date.ts`
 - Shared client-safe contact validation lives in `lib/contact-schema.ts`
 - Components that filter/display articles must import `parseDate` from `lib/utils-date.ts`, not `lib/mdx.ts`
-- Cal.com embed code belongs in a dedicated client component (`components/cal-booking-embed.tsx`), not directly in a server route
+- Cal.com embed code belongs in a dedicated client component (`components/site/work/calendar.tsx`), not directly in a server route
 
 ## Content
 
@@ -167,7 +167,7 @@ Migration status: every page is on the new system (completed 2026-09-27 on `dev`
   `text-dm-ink-soft` directly on a coloured band.
 - Measured contrast on bands: lowest is dark blueprint 4.77:1; night 12.2 / 15.6, butter 9.4 / 7.5.
 - Used on `/` (night: selected work, panel: notebook, butter: themes + hiring, sky: how I work), `/about`
-  (experience, recognition, capabilities), `/work-with-me` (recruiters).
+  (experience, recognition, capabilities).
 
 ### Page header pattern
 
@@ -203,7 +203,7 @@ them. framer-motion was removed — don't reintroduce it. The old `FadeUp` / `co
 (2026-09-27): it hid content until hydration. Use the film's vocabulary below instead.
 
 **Where motion goes (Neel's do / don't, 2026-09-27):**
-- **Do** — `/` (the full film) and a lighter set on `/about`, `/work-with-me`, `/writing`, `/resources`,
+- **Do** — `/` (the full film) and a lighter set on `/about`, `/writing`, `/resources`,
   `/speaking`, `/newsletter`: `PageIntro motion` (arch rises, sun drops, kicker pops, h1 slams in, wall settles,
   `hook-deal-any` lists are dealt), `FilmProgress`, title `sd-slam` + `Scribbled` underlines, night bands with
   `spotlight`, `rv-*` / `sd-*` card entrances, the living sky (`data-sky-window` sections), `<MotionStage />`.
@@ -381,6 +381,11 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
 - `app/(site)/writing` serves the static archive, section search index and articles. Keep the native radios and full server HTML working without scripts.
 - Add sentences and short parts in `content/writing-zooms.md` and register each drawing in `components/site/writing/scenes/index.tsx`. Search and reading share `articleSections` IDs. Test zooms, place keeping and scenes.
 - Colour follows the topic through `data-topic` and `--ln-tone` (mint, yellow, coral). Both themes colour the same parts: label, filter, lens, tape measure, dial and headings. Dark adds a glow behind each lens.
+
+### Work with me in Zoom
+
+- The server page reads `lib/work.ts`. Keep the dial, service links and sheet in the same order. Scroll drives `components/site/work/pose.ts` and reduced motion selects whole stops.
+- Preserve `#recruiters`, `#book` and `#enquire`. Keep badge input local, load Cal near the calendar and validate the sheet with `lib/contact-schema.ts`.
 
 ### Homepage
 
