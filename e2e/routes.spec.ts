@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { gotoHydrated } from './helpers'
 
 // Every public route: loads, has one visible h1, throws no uncaught errors,
 // and requests nothing from our own origin that 4xx/5xx's.
@@ -46,4 +47,27 @@ test('unknown URLs and missing articles return the 404 page', async ({ page }) =
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Page not found')
     await expect(page).toHaveTitle(/Page not found/)
   }
+})
+
+test('resume follows history and marker selection from one line', async ({ page }) => {
+  await gotoHydrated(page, '/resume#line')
+  await expect(page.locator('.rs[data-ready]')).toHaveAttribute('data-zoom', 'line')
+  await page.locator('[data-pen=leading]').click()
+  await expect(page).toHaveURL(/#page$/)
+  await expect(page.locator('[data-hit]').first()).toBeVisible()
+  await page.locator('[data-mode=everything]').click()
+  await page.goBack()
+  await expect(page.locator('.rs')).toHaveAttribute('data-zoom', 'page')
+  await page.goForward()
+  await expect(page.locator('.rs')).toHaveAttribute('data-zoom', 'everything')
+})
+
+test('resume is readable with scripting disabled', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
+  await page.goto('/resume')
+  await expect(page.locator('.rs-jobs')).toBeVisible()
+  await expect(page.locator('.rs-sheet section').last()).toBeHidden()
+  await page.locator('a[href="#everything"]').click()
+  await expect(page.locator('.rs-sheet section').last()).toBeVisible()
+  await page.close()
 })

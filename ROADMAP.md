@@ -8,6 +8,8 @@
 
 ## Now
 
+- Review the Zoom resume on phones and desktop, including keyboard navigation and print preview on A4 and Letter.
+
 - Review Writing in both themes, including mobile width, zoom restoration, Back, reduced motion, print and scripts disabled.
 
 
@@ -16,7 +18,7 @@
 - **Zoom redesign (2026-12-27):** Neel picked the Zoom direction for the whole site and approved the homepage,
   which is on `dev`. Next, one page at a time after his OK on each, in this order: `/about` (career deal and closing hand rebuilt
   2026-12-28, approved by Neel), `/projects` (on `dev`, Neel reviewing), `/writing` (implemented, awaiting review),
-  `/work-with-me` (implemented, review the dial and badge on phones and desktop), `/resume`, `/speaking`, `/resources`, `/newsletter`, then the 404.
+  `/work-with-me` (implemented, review the dial and badge on phones and desktop), `/resume` (implemented, awaiting browser review), `/speaking`, `/resources`, `/newsletter`, then the 404.
   `main` stays on Dream Bazaar until he approves. Open before release: confirm the SoluLab team size, a new
   Open Graph image and site title, and a decision on the newsletter form the old homepage carried.
 

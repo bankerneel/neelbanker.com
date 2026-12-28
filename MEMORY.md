@@ -7,6 +7,8 @@
 
 ## Product / Brand
 
+- The resume shares one document across zooms. Preserve Projects codenames and the short print layout for both shorter views. Regenerate both sources with `npm run resume:tex`.
+
 - On Work with me, scroll sets the distance and the dial navigates to service anchors. The badge company stays separate from the enquiry and is never persisted.
 
 - Writing pairs one nested SVG with the sentence, optional short parts and full article. Preserve section IDs, the native radio fallback and the quiet reading column.
