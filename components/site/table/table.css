@@ -54,6 +54,7 @@
 .job-green .team-print{display:none;max-width:180px}
 @media(min-width:1000px){
   .job-green .team-print{display:block;position:absolute;right:3%;width:20%;align-self:center}
+  .job-green .face>div:nth-child(2)>strong{max-width:62%}
 }
 .job .face{padding:clamp(14px,1.3vw,24px);display:grid;align-content:center;gap:6px}
 .job h4{display:flex;flex-direction:column-reverse;gap:6px}
