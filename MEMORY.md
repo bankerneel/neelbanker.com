@@ -5,6 +5,10 @@
 - Use this file for durable project memory, not turn-by-turn status updates.
 - Use `STATES.md` for current progress and `ROADMAP.md` for prioritized next work.
 
+## Speaking
+
+- Camera distance follows the server programme. Keep recording links direct and load no YouTube assets on Speaking.
+
 ## Product / Brand
 
 - The resume shares one document across zooms. Preserve Projects codenames and the short print layout for both shorter views. Regenerate both sources with `npm run resume:tex`.

@@ -10,13 +10,13 @@ import { gotoHydrated } from './helpers'
 // Layout is measured at rest: the homepage film (app/(bazaar)/motion.css) moves things
 // through off-screen positions on purpose, so motion is switched off here and
 // checked separately below.
-const ROUTES = ['/home-film-preview', '/writing', '/writing/cross-chain-credential-verification', '/projects', '/work-with-me', '/resume']
+const ROUTES = ['/home-film-preview', '/writing', '/writing/cross-chain-credential-verification', '/projects', '/work-with-me', '/resume', '/speaking']
 const WIDTHS = [320, 375, 768, 1024]
 
 
 for (const width of WIDTHS) {
   test(`no horizontal overflow at ${width}px`, async ({ page }) => {
-    test.setTimeout(120_000) // six routes per width
+    test.setTimeout(120_000) // seven routes per width
     await page.setViewportSize({ width, height: 900 })
     // test.use({ reducedMotion }) is not applied by this setup; emulate directly
     await page.emulateMedia({ reducedMotion: 'reduce' })
