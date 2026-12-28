@@ -52,8 +52,8 @@ test('the end offers the other theme, saves it and lands at the top', async ({ p
 
 test('back to top lands on the first screen in the same theme', async ({ page }) => {
   await page.goto('/')
-  await page.locator('#top').scrollIntoViewIfNeeded()
-  await page.locator('#top').click()
+  await page.getByRole('link', { name: 'Go to top' }).scrollIntoViewIfNeeded()
+  await page.getByRole('link', { name: 'Go to top' }).click()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
   await expect(page.locator('#journey')).toBeHidden()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')

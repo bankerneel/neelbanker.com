@@ -21,7 +21,7 @@
 .ln-page :is(label,button){cursor:pointer}
 .ln-page code{font: .88em JbmS,monospace}
 .ln-meta{font:600 14px/1.3 JbmS,monospace;letter-spacing:.02em;margin-bottom:14px;width:fit-content;padding:5px 10px;background:var(--ln-tone);color:var(--ln-ink)}
-.ln-mail{border-color:var(--ln-loose);margin:6vw var(--ln-pad);padding-block:24px;border-block:2px solid;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+.ln-mail{margin:6vw var(--ln-pad);padding-block:24px;border-block:2px solid;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
 .ln-mail a,.ln-next a,.ln-title a{display:inline-block;padding-block:10px;font-weight:700}
 .ln-lens{display:block;position:relative;aspect-ratio:1;width:100%;border-radius:50%;background:var(--ln-ink);box-shadow:inset 0 0 0 2px var(--ink),.3em .42em 0 var(--ln-tone),0 0 4.5em .4em var(--ln-glow)}
 .ln-lens svg{position:absolute;inset:5%;width:90%;border-radius:50%;overflow:hidden}
