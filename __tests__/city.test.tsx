@@ -135,7 +135,7 @@ it('stands every building on its own plot without touching a neighbour, a road o
   for(const s of sections){
     const spots=places.filter(p=>p.street===s.street).map(p=>{
       const d=drawing(p), {x,up}=stand(places,p,s.at)
-      return {name:p.name,left:x-d.w/2,right:x+d.w/2+d.depth,bottom:up,top:up-d.box.y}
+      return {name:p.name,left:x-(d.w+d.depth)/2,right:x+(d.w+d.depth)/2,bottom:up,top:up-d.box.y}
     })
     for(const a of spots){
       expect(a.left,a.name).toBeGreaterThan(s.at(0,0))

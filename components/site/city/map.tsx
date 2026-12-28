@@ -8,7 +8,7 @@ export function House({ place:p, here=false, spot }: {place:Place;here?:boolean;
   const Tag=here?'div':'a'
   return <Tag className="ct-house" id={p.slug} data-company={p.company} {...(here?{'aria-current':'page' as const}:destination(p))}
     aria-label={here?undefined:p.name}
-    style={{'--w':d.box.w,...(spot && {'--x':+(spot.x-d.w/2+d.box.x).toFixed(1),'--up':spot.up-3})} as CSSProperties}>
+    style={{'--w':d.box.w,...(spot && {'--x':+(spot.x-(d.w+d.depth)/2+d.box.x).toFixed(1),'--up':spot.up-3})} as CSSProperties}>
     <span className="ct-lot">
       <svg className="ct-plot" viewBox={`0 0 ${d.box.w} 24`} aria-hidden="true"><path d={`M4 21L${d.depth+4} 3H${d.box.w-3}L${d.w+3} 21Z`}/></svg>
       <span className="ct-front"><HouseDrawing place={p}/></span>

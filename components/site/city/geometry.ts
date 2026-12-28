@@ -132,7 +132,7 @@ const shares:Record<string,[number,number][]>={
 }
 export const districtShares=(street:string,count:number):[number,number][]=>count===1?[[0,1]]:shares[street]??shares.other
 
-/** The middle of a building's front wall and its distance above the bottom of the street's section. */
+/** The middle of a building and its distance above the bottom of the street's section. */
 export function stand(places:Place[], p:Place, at:(share:number,down:number)=>number){
   const row=places.filter(o=>o.street===p.street)
   if(p.street in bands){
