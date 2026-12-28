@@ -46,7 +46,7 @@ for doc in load_documents("./source_docs"):
 db.persist()
 ```
 
-I settled on **500-token chunks with a 50-token overlap**. Smaller chunks make retrieval more precise for specific facts; the overlap stops a key sentence being cut in half at a chunk boundary.
+I settled on **500-character chunks with a 50-character overlap**. Smaller chunks make retrieval more precise for specific facts; the overlap stops a key sentence being cut in half at a chunk boundary.
 
 This is the part to obsess over. **RAG quality is dominated by chunking, not by the model.** Chunks that are too large, no overlap, or sloppy document parsing produce worse answers than a smaller model fed good chunks. If I had to split tuning time, I'd spend 80% of it on ingestion.
 
