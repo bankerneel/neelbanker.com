@@ -144,8 +144,10 @@
 }
 @media(min-width:900px) and (max-width:1199px){
   .ct-front b{width:133%;transform:scaleX(.75)}
-  .ct-find:not([hidden]){font-size:13px;column-gap:8px;padding-inline:14px}
-  .ct-find button{padding-inline:5px}
+  .ct-find:not([hidden]){font-size:13px;column-gap:8px;padding-inline:14px;grid-template-columns:minmax(140px,1fr) auto auto}
+  .ct-find button{padding-inline:4px}
+  #ct-options div{gap:0}
+  .ct-find output{min-width:0;font-size:13px}
 }
 @media(max-width:899px){
   .ct-city,.rm-house{--ct-pad:16px}
