@@ -4,8 +4,18 @@ import { useEffect, useRef, useState } from 'react'
 import { useTheme } from '@/lib/use-theme'
 
 const colors = {
-  light: { 'cal-brand': '#193fff', 'cal-bg': '#ffffff', 'cal-bg-muted': '#f1f2fb' },
-  dark: { 'cal-brand': '#7f95ff', 'cal-bg': '#11141d', 'cal-bg-muted': '#1b2030' },
+  light: {
+    'cal-brand': '#193fff', 'cal-bg': '#ffffff', 'cal-bg-muted': '#f1f2fb',
+    'cal-bg-subtle': '#e6ebfc', 'cal-bg-emphasis': '#d5def8',
+    'cal-border': '#b9c4df', 'cal-border-subtle': '#dae1f3', 'cal-border-emphasis': '#8191bc',
+    'cal-text': '#232a40', 'cal-text-emphasis': '#101116',
+  },
+  dark: {
+    'cal-brand': '#7f95ff', 'cal-bg': '#11141d', 'cal-bg-muted': '#1b2030',
+    'cal-bg-subtle': '#242e45', 'cal-bg-emphasis': '#324164',
+    'cal-border': '#485779', 'cal-border-subtle': '#313b55', 'cal-border-emphasis': '#788ab1',
+    'cal-text': '#e0e7ff', 'cal-text-emphasis': '#f5f4ee',
+  },
 }
 
 export function Calendar() {

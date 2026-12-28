@@ -6,7 +6,8 @@
   overflow-wrap:anywhere;
 }
 [data-theme=dark] .wk-work {
-  --wk-blue:#2f41a0; --wk-yellow:#f0d050; --wk-mint:#65cfaa; --wk-coral:#ef8877;
+  --wk-dot:#333a55;
+  --rule:#727e94; --wk-blue:#2f41a0; --wk-yellow:#f0d050; --wk-mint:#65cfaa; --wk-coral:#ef8877;
   --wk-pink:#dc9dbc; --wk-sky:#88b6e3; --wk-rim:#929bad; --wk-metal:#262d42; --wk-stage:#101424;
 }
 .wk-work+footer {margin:32px 4vw}
@@ -27,6 +28,13 @@
 #review {--wk-tone:var(--wk-pink)}
 #cto {--wk-tone:var(--wk-sky)}
 .wk-stop {background:color-mix(in srgb,var(--wk-tone) 8%,var(--bg))}
+[data-theme=dark] #call {background:oklch(32% .066 77)}
+[data-theme=dark] #audit {background:oklch(30% .058 161)}
+[data-theme=dark] #review {background:oklch(30% .065 326)}
+[data-theme=dark] #cto {background:oklch(29% .065 256)}
+[data-theme=dark] .wk-hiring {background:oklch(31% .052 178)}
+[data-theme=dark] .wk-book {background:oklch(27% .05 275)}
+[data-theme=dark] .wk-enquire {background:oklch(30% .056 22)}
 .wk-stop strong {display:inline-block; background:var(--wk-tone); color:var(--wk-black); padding:4px 16px; margin-bottom:18px; border:2px solid; box-shadow:4px 4px var(--wk-black)}
 .wk-stop b {display:block; font-size:1.12em; font-weight:800}
 .wk-stop ul {margin:.4em 0 1.4em}
@@ -36,7 +44,7 @@
 .wk-stage {
   position:sticky; top:0; height:100vh; height:100svh; align-self:start; z-index:2;
   display:flex; flex-direction:column; justify-content:flex-end; background:var(--wk-stage); border-right:var(--wk-line);
-  background-image:radial-gradient(var(--rule) 1px,transparent 1px); background-size:20px 20px;
+  background-image:radial-gradient(var(--wk-dot,var(--rule)) 1px,transparent 1px); background-size:20px 20px;
 }
 .wk-plaque {position:absolute; top:14px; left:16px; padding:4px 12px; background:var(--wk-blue); color:white; font:600 17px JbmS,monospace; letter-spacing:.08em}
 .wk-controls {
@@ -60,7 +68,7 @@
 .wk-scale a:focus-visible {outline-offset:0; outline-color:var(--ink)}
 
 /* The camera and its faces share a single em coordinate system. Keep opacity off the 3D tree. */
-.wk-art {position:absolute; inset:44px 0 194px; container-type:size; pointer-events:none; overflow:clip}
+.wk-art {position:absolute; container-type:size; pointer-events:none; overflow:clip}
 .wk-model {position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:min(.16666cqw,.22727cqh); width:600em; height:440em; color:var(--wk-black)}
 .wk-camera,.wk-plate {position:absolute; transform-style:preserve-3d; width:0; height:0}
 .wk-table {position:absolute; width:358em; height:222em; left:-179em; top:-111em; transform:translateY(105.5em) rotateX(90deg); background:var(--wk-blue); border:4em solid; box-shadow:14em 12em var(--wk-black)}
@@ -169,10 +177,21 @@
   .wk-knob {height:58px}
   .wk-plaque {display:none}
 }
-@media(min-width:1000px) and (max-height:620px) {
-  .wk-controls {padding:4px 12px; gap:0 14px}
-  .wk-knob {height:74px}
-  .wk-art {bottom:148px}
+/* Reserve both pieces of chrome at their intrinsic heights, including wrapped labels. */
+@media(min-width:1000px) {
+  .wk-plaque {position:static; align-self:flex-start; margin:14px 16px 0}
+  .wk-art {position:relative; flex:1; min-height:0; margin:12px}
+  .wk-controls {flex:none}
+  .wk-stage[data-fit] .wk-model {font-size:1px}
+  .wk-stage:not([data-fit]) .wk-controls {position:static}
+}
+@media(min-width:1000px) and (max-height:840px) {
+  .wk-controls {padding:8px 12px; gap:0 14px}
+  .wk-knob {height:76px; grid-column:1; grid-row:1/3}
+  .wk-controls label,.wk-scale {grid-column:2}
+}
+@media(min-width:1210px) and (max-height:840px) {
+  .wk-scale {grid-template-columns:repeat(4,auto); gap:4px}
 }
 @media(prefers-reduced-motion:reduce) {
   .wk-pass {cursor:auto; touch-action:auto}

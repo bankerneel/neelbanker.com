@@ -1,5 +1,5 @@
 import { services } from '@/lib/work'
-import { camera, plate, pose } from './pose'
+import { camera, fitArt, plate, pose } from './pose'
 
 export function mountWork() {
   const stage = document.querySelector<HTMLElement>('.wk-stage')!
@@ -18,7 +18,7 @@ export function mountWork() {
   let anchors:number[] = []
   let frame = 0, selected = -1, turn = 0
   let visible = false, targetTurn = 0
-  let introSpace = 0
+  let width = 0, height = 0
   const art = stage.querySelector<HTMLElement>('.wk-model')!
   function visibility() {
     stage.toggleAttribute('data-live', visible && !document.hidden && !calm.matches)
@@ -36,13 +36,10 @@ export function mountWork() {
     const base = Math.floor(t)
     t = base + Math.min(1,Math.max(0,(t-base-.18)/.64))
     const stop = Math.round(t)
-    if (introSpace > 0 && !calm.matches) {
-      // Leave room for the bottom-sticky control panel while the intro is still visible.
-      const offset = Math.min(introSpace*.45,Math.max(0,anchors[0]-y))
-      const fraction = offset/introSpace
-      const intro = Math.min(1,fraction*2.5)
-      const fit = (1-fraction)*(1+.2*intro)
-      art.style.transform = `translate(-50%,-50%) translateY(${-offset/2}px) scale(${fit}) translate(${20*intro}em,${12*intro}em)`
+    if (height) {
+      const offset = Math.max(0,anchors[0]-y)
+      const {scale,shift} = fitArt(width,height,calm.matches && offset ? anchors[0] : offset)
+      art.style.transform = `translate(-50%,-50%) translateY(${shift}px) scale(${scale})`
     } else art.style.transform = ''
     if (visible && !document.hidden && !calm.matches && Math.abs(targetTurn-turn)>.01) {
       turn += (targetTurn-turn)*.12
@@ -69,7 +66,9 @@ export function mountWork() {
     if (!frame) frame = requestAnimationFrame(paint)
   }
   function measure() {
-    introSpace = window.innerWidth >= 1000 ? art.parentElement!.clientHeight : 0
+    width = art.parentElement!.clientWidth
+    height = window.innerWidth >= 1000 ? art.parentElement!.clientHeight : 0
+    stage.toggleAttribute('data-fit',height>0)
     anchors = sections.map(s => s.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(s).scrollMarginTop)||0))
     schedule()
   }
@@ -111,7 +110,7 @@ export function mountWork() {
     stage.setAttribute('data-rang','')
   },{signal,once:true})
   const resize = new ResizeObserver(measure)
-  for (const el of [stage,...sections,document.body]) resize.observe(el)
+  for (const el of [stage,art.parentElement!,...sections,document.body]) resize.observe(el)
   const view = new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; visibility() })
   view.observe(stage)
   window.addEventListener('scroll',schedule,{signal,passive:true})
@@ -120,6 +119,8 @@ export function mountWork() {
   calm.addEventListener('change',()=>{visibility();schedule()},{signal})
   measure()
   return () => {
+    stage.removeAttribute('data-fit')
+    art.style.transform = ''
     controller.abort()
     resize.disconnect()
     view.disconnect()
