@@ -63,6 +63,8 @@
 .ct-lot{display:block;position:relative}
 .ct-lot:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:80%;background:var(--ct-shade);transform:skewX(-14deg);transform-origin:bottom left}
 /* The transparent hinge includes every painted edge, even on a composited layer. */
+/* will-change keeps Chrome painting whole facades. Without it, two nested 3D turns make it skip parts near the window's edge. */
+.ct-sheet,.ct-front{will-change:transform}
 .ct-front{
   position:relative;display:block;overflow:clip;line-height:1;color:var(--paint);
   padding:calc(var(--sign) + var(--roof)) var(--side) 0 0;
