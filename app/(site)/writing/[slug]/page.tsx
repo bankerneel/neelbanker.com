@@ -45,7 +45,7 @@ export default async function Article({params}:Props){
   return <>
     <Travel/>
     <SiteHeader current="/writing"/>
-    <main className="ln-page ln-reader" data-slug={slug}>
+    <main className="ln-page ln-reader" data-slug={slug} data-topic={article.pillar}>
       <header className="ln-title">
         <div><a href="/writing">All writing</a>
           <p className="ln-meta">{article.draft && 'Draft · '}{topic} · {parseDate(article.date)}</p>
@@ -80,7 +80,7 @@ export default async function Article({params}:Props){
         {short && <div className="ln-short ln-end"><Closer text={'Read it '+full.toLowerCase()}/></div>}
       </article>
       <aside className="ln-next">
-        {[i-1,i+1].map(j=>all[j] && <div key={j}>
+        {[i-1,i+1].map(j=>all[j] && <div key={j} data-topic={all[j].pillar}>
           <Lens article={all[j]}/>
           <div><h2 className="ln-meta">{j<i?'Newer':'Earlier'}</h2>
             <a href={'/writing/'+all[j].slug}>{all[j].title}</a>

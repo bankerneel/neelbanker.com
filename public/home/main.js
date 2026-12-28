@@ -535,7 +535,7 @@
   function departure(change){
     var from=root.dataset.theme,r=$('.big i').getBoundingClientRect(),small=0;
     /* The full stop is above the screen when this is pressed from the bottom: start from the button then. */
-    if(r.width&&(r.bottom<0||r.top>innerHeight)){small=28;r=(change?$('#night .destination'):$('#top')).getBoundingClientRect();}
+    if(r.width&&(r.bottom<0||r.top>innerHeight)){small=28;r=(change?$('#night .destination'):$('footer a[href="#top"]')).getBoundingClientRect();}
     overlay.width=Math.round(innerWidth*dpr);overlay.height=Math.round(innerHeight*dpr);
     overlay.hidden=false;
     return {scroll:window.scrollY,depth:D,from:from,to:change?(from==='light'?'dark':'light'):from,w:innerWidth,h:innerHeight,
@@ -601,7 +601,7 @@
     });
   }
   $('#night').onclick=function(){back(true);};
-  $('#top').onclick=function(){back(false);};
+  $('footer a[href="#top"]').onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();back(false);};
   ['wheel','touchstart','pointerdown','keydown'].forEach(function(type){
     window.addEventListener(type,function(e){
       if(!journey&&!preview)return;

@@ -45,7 +45,7 @@ export function Benches({articles}:{articles:ArticleMeta[]}){
       <h3>{title}</h3>
       <ol>{items.map((slug,i)=>{
         const article=articles.find(a=>a.slug===slug)
-        return article && <li key={slug}><a href={'/writing/'+slug}>
+        return article && <li key={slug} data-topic={article.pillar}><a href={'/writing/'+slug}>
           <span className="ln-stand"><Lens article={article}/><b>{i+1}</b></span>
           <span>{article.title}</span>
         </a></li>

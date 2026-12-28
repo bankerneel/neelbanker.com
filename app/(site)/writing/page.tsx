@@ -28,7 +28,7 @@ export default function Writing(){
         <input type="search" aria-label="Find an article" placeholder="Find an article"/>
         <div role="group" aria-label="Filter by topic">
           {Object.entries({'':'Everything',...topics}).map(([value,name])=>
-            <button key={value} value={value} aria-pressed={!value}>{name}</button>)}
+            <button key={value} value={value} data-topic={value || undefined} aria-pressed={!value}>{name}</button>)}
         </div>
         <output aria-live="polite">{articles.length} of {articles.length} articles</output>
         <button className="ln-clear" hidden>Clear</button>
@@ -39,7 +39,7 @@ export default function Writing(){
         {articles.map(a=>{
           const {sentence,short,full}=reading(a)
           const href='/writing/'+a.slug
-          return <article className="ln-entry" key={a.slug} data-slug={a.slug} data-pillar={a.pillar} data-long={a.readingTime>4 || undefined}
+          return <article className="ln-entry" key={a.slug} data-slug={a.slug} data-pillar={a.pillar} data-topic={a.pillar} data-long={a.readingTime>4 || undefined}
             style={{'--ln-size':Math.min(400,148+42*a.readingTime)+'px'} as CSSProperties}>
             <a href={href} aria-hidden="true" tabIndex={-1}><Lens article={a}/></a>
             <div>
