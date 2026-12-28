@@ -117,7 +117,7 @@ export const JOBS = [
   },
   {
     company: 'SoluLab',
-    title: 'Blockchain developer', promotion: 'Blockchain Team Lead', fold: '2021-04',
+    title: 'Blockchain developer', promotion: 'Blockchain Team Lead / Senior Developer', fold: '2021-04',
     note: '40+ projects',
     start: '2019-07', end: '2024-05', color: 'green',
   },

@@ -40,7 +40,7 @@ Core routes now feel substantially more consistent, lighter, and more editorial 
   the cards, the count and the pressed buttons. The big blue is softer at night (`--blue` in `ace.css`); light keeps the bright one. The homepage's one plum scene changed to match. Icon links carry `?v=2`.
   Header, footer, colours and type now come from `public/site/site.css` for the homepage and the new pages alike.
   TypeScript, ESLint and Vitest pass. Offline canvas projections covered four widths in both themes.
-  Browser layout, motion, printing and live YouTube stills remain unverified.
+  Checked in Chromium at 1440 and 500 wide, light and dark, with the YouTube stills. Safari, real phones and printing remain unverified.
 - **Site icon (2026-12-27):** the N with a yellow full stop, picked by Neel, replaces the Folded Scrap on every page.
 
 - **Folded Scrap brand refresh (2026-11-20, its mark replaced on 2026-12-27):** A hand-cut N on butter paper now appears in the favicon, app icons, nav, footer, and both social cards. The [brand evidence](design/brand-refresh/README.md) includes the 16 px colour comparison and both site themes.

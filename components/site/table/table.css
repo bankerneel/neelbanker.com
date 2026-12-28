@@ -57,6 +57,7 @@
 }
 .job .face{padding:clamp(14px,1.3vw,24px);display:grid;align-content:center;gap:6px}
 .job h4{display:flex;flex-direction:column-reverse;gap:6px}
+.job-green h4{flex-direction:column}
 .job b{font-weight:800;font-size:clamp(30px,3.15vw,44px);letter-spacing:-.05em}
 .job strong{font-size:clamp(18px,1.45vw,26px);letter-spacing:-.02em}
 .job-blue .face{min-height:134px}
@@ -117,6 +118,9 @@
 .poster.chain{background:var(--pink)}
 .poster.ship{background:var(--blue)}
 .poster :is(svg,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* This still is a tall poster between black bars: show its title, not its middle. */
+.poster.chain{overflow:hidden}
+.poster.chain img{transform:scale(2.1);transform-origin:50% 6%}
 .poster i{position:absolute;bottom:0;left:0;width:42px;height:42px;background:var(--black);display:grid;place-items:center}
 .poster i:after{content:"";border:9px solid transparent;border-left:14px solid var(--on-blue);margin-left:11px}
 .contact .face{padding:clamp(16px,1.6vw,32px);display:flex;flex-direction:column;align-items:start;justify-content:center;gap:10px}
