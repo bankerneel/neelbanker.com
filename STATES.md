@@ -10,6 +10,8 @@ Last updated: 2026-12-28
 
 ## Status
 
+- Projects now uses enclosed standing planes, distinct building types, compact filtered phone streets, furnished rooms and full street navigation. Chrome review of the revised layout is pending.
+
 - The Projects map and 22 static stories now use Zoom. The map has 38 places including Hashirai and 15 external studies. Review the arrival, phone strip and room perspective in a browser before release.
 
 The main site surfaces have gone through a broad UX/content refinement pass.

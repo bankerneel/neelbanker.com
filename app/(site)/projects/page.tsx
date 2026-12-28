@@ -21,7 +21,7 @@ export default function Projects() {
       <div className="ct-intro">
         <h1 className="big">Projects<i/></h1>
         <p>{description}</p>
-        <small>Buildings called Project something are client work under a codename.</small>
+        <small>Tech Alchemy names are codenames, because that is client work.</small>
       </div>
       <FindBar/>
       <CityMap places={places}/>

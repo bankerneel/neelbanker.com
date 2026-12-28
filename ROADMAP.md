@@ -8,6 +8,8 @@
 
 ## Now
 
+- Recheck Projects with all 38 buildings standing, night colors, first paint and phone filtering. Verify the furniture meets the floor and Next door shows the full street.
+
 - Review the new Projects city and lift on phones and desktop in both themes, including keyboard navigation and reduced motion. The implementation is in place pending browser review.
 
 - **Zoom redesign (2026-12-27):** Neel picked the Zoom direction for the whole site and approved the homepage,

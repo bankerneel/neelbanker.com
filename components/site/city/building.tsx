@@ -22,7 +22,7 @@ function finish(name:string){
 function Street({place, neighbours}:{place:Place;neighbours:Place[]}){
   return <section className="rm-street">
     <h2>Next door</h2>
-    <div>{neighbours.map(p=><House key={p.slug} place={p}/>)}</div>
+    <div className="rm-block" role="region" aria-label="Buildings on this street" tabIndex={0}>{neighbours.map(p=><House here={p.slug===place.slug} key={p.slug} place={p}/>)}</div>
     <a className="btn" href={'/projects#'+place.slug}>Back to the map</a>
     <p>Have something like this to build? <a className="more" href="/work-with-me">Work with me</a></p>
   </section>
@@ -32,8 +32,6 @@ export async function Building(slug:string){
   const places=city()
   const place=places.find(p=>p.slug===slug)!
   const same=places.filter(p=>p.street===place.street)
-  const index=same.indexOf(place)
-  const neighbours=[same[(index+same.length-1)%same.length],same[(index+1)%same.length]]
   const project=getProjectBySlug(slug)
   const {name,description}=projectTitle(place, project.title)
   const company=companies[place.company]
@@ -50,7 +48,7 @@ export async function Building(slug:string){
       },
     })
     const n=sections.length-i-1
-    return {name,content,number:n?String(n):'Ground',id:'floor-'+n}
+    return {name,content,short:body.trim().split(/\s+/).length<60,number:n?String(n):'Ground',id:'floor-'+n}
   }))
   return <main className="rm-house" data-company={place.company}>
     <div className="rm-roof">
@@ -74,17 +72,40 @@ export async function Building(slug:string){
       <div className="rm-rooms">
         {rooms.map(r=><section className="rm-room" id={r.id} key={r.id} data-floor={r.number}>
           <div className="rm-back">
-            <div className="rm-story">
+            <div className="rm-story" data-short={r.short}>
               <h2>{r.name}</h2>
               {r.content}
             </div>
+            <div className="rm-setting" aria-hidden="true">
             <div className="rm-display" aria-hidden="true" data-finish={finish(r.name)}>
               <div><ObjectSign name={place.sign!}/></div>
+            </div>
+            <Furniture finish={finish(r.name)}/>
             </div>
           </div>
         </section>)}
       </div>
     </div>
-    <Street place={place} neighbours={neighbours}/>
+    <Street place={place} neighbours={same}/>
   </main>
+}
+
+function Furniture({finish}:{finish:string}){
+  return <svg className="rm-furniture" viewBox="0 0 320 110" fill="var(--wall)" stroke="var(--rim)" strokeWidth="4" strokeLinejoin="round">
+    {finish==='problem'?<>
+      <path d="M30 3H290V108H30Z"/>
+      <path fill="var(--paint)" d="M42 14H278V96H42ZM42 14L278 96M42 96L278 14"/>
+      <path d="M42 14L278 96M42 96L278 14" stroke="var(--wall)" strokeWidth="9"/>
+    </>:finish==='plan'?<>
+      <path d="M68 10H94L59 108H32ZM226 10H252L288 108H261ZM94 53H226V65H94Z"/>
+      <path fill="var(--metal)" d="M10 2H310V18H10Z"/>
+    </>:finish==='parts'?<>
+      <path d="M19 13H301V108H279V45H41V108H19Z"/>
+      <path fill="var(--metal)" d="M4 3H316V20H4ZM56 23H158V76H56ZM67 49H148M95 35H117M95 61H117"/>
+      <path stroke="var(--ink)" d="M194 58V91M222 58V91M250 58V91M186 52V64H202V52M214 52V64H230V52M242 52V64H258V52"/>
+    </>:finish==='whole'?<>
+      <path d="M70 7H250V98H70Z"/>
+      <path fill="var(--metal)" d="M44 2H276V15H44ZM44 95H276V108H44ZM127 36H193V69H127Z"/>
+    </>:<path d="M3 3H153V108H139V53H17V108H3ZM17 39H139V20H17Z"/>}
+  </svg>
 }

@@ -6,7 +6,7 @@ import ProjectPage, { generateStaticParams, generateMetadata } from '@/app/(site
 import { city, stories, quarter } from '@/lib/city'
 import { getProjectBySlug } from '@/lib/mdx'
 import { splitSections } from '@/lib/project-sections'
-import { matches, roomDepth, facadeHeight, streetHeight, tilt } from '@/components/site/city/geometry'
+import { matches, roomDepth, plane, facadeHeight, streetHeight, tilt } from '@/components/site/city/geometry'
 import sitemap from '@/app/sitemap'
 import { mountMap } from '@/components/site/city/map-engine'
 
@@ -34,6 +34,8 @@ it('ships a complete map and index with identical destinations before scripts ru
     expect(link.getAttribute('href')).toBe(place.href)
     const house=root.querySelectorAll('.ct-sheet a')[i]
     expect(house.getAttribute('href')).toBe(place.href)
+    expect(house.querySelector('.ct-front > .ct-wall > b')?.textContent).toBe(place.name)
+    expect(house.querySelector('.ct-front > .ct-roof')).toBeTruthy()
     expect(house.querySelectorAll('.ct-windows i')).toHaveLength(place.floors)
     if(place.sign) expect(house.querySelectorAll('[data-part]').length).toBeGreaterThanOrEqual(3)
     else expect(link.target).toBe('_blank')
@@ -46,12 +48,16 @@ it.each(files)('renders every floor of %s in order',async slug=>{
   expect(meta.alternates.canonical).toBe('/projects/'+slug)
   const root=document.createElement('div')
   root.innerHTML=renderToStaticMarkup(await ProjectPage({params}))
+  const current=places.find(p=>p.slug===slug)!
+  expect(root.querySelectorAll('.rm-block a')).toHaveLength(places.filter(p=>p.street===current.street).length-1)
+  expect(root.querySelector('.rm-block div[aria-current]')?.textContent).toContain('You are here')
   const project=getProjectBySlug(slug)
   const sections=splitSections(project.content)
   expect(sections.length).toBeGreaterThan(0)
   expect([...root.querySelectorAll('.rm-story h2')].map(el=>el.textContent)).toEqual(sections.map(s=>s.name))
   expect(root.querySelectorAll('.rm-directory a')).toHaveLength(sections.length)
   for(const room of root.querySelectorAll('.rm-room')){
+    expect(room.querySelector('.rm-setting .rm-furniture')).toBeTruthy()
     expect(room.querySelector('.rm-story p, .rm-story li, .rm-story pre, .rm-story table')).toBeTruthy()
     expect(root.querySelector(`.rm-directory a[href="#${room.id}"]`)).toBeTruthy()
   }
@@ -107,10 +113,18 @@ it.each([1440,1280,1200,1024,900,768,500,375,360,320])('fits names and raised fa
   const sheet=mobile?vw-(vw<=380?0:.04*vw)-6:vw*.93-6
   const size=mobile&&vw>380?18:16
   for(const p of places){
-    const rank=places.filter(other=>other.street===p.street && (p.company==='personal')===(other.company==='personal'))
-    const share=p.street===quarter?(p.sign? .16:.84/8):(p.company==='personal'?.39:.58)/rank.length
+    const rank=places.filter(other=>other.street===p.street && other.company===p.company)
+    const district=p.company==='hashirai'? .19:p.company==='personal'||p.street==='2026'? .39:.58
+    const slots=p.street==='2024'&&p.company==='personal'?2:rank.length
+    const share=p.street===quarter?(p.sign? .16:.84/8):district/slots
     const slot=mobile?(sheet-(vw<=380?8:14))/2:sheet*share
-    const face=mobile?slot-16:Math.min(slot-15,174)
+    const box=plane(p)
+    const streetCount=places.filter(other=>other.street===p.street).length
+    const streetSlot=mobile?150:vw*.98/(streetCount===16?8:streetCount)
+    const face=Math.min(slot-8,streetSlot-6,218)-box.side
+    expect(box.height).toBe(box.sign+box.roof+box.wall)
+    expect(box.wall+8).toBeLessThan(box.height)
+    expect(box.sign).toBe(p.sign?(p.street==='2026'?110:p.company==='solulab'?106:80):0)
     const capacity=(face-4-(mobile?4:0))*(mobile||vw>=1200?1:1.33)
     if(mobile) expect(slot).toBeGreaterThanOrEqual(150)
     const words=p.name.replace('.','. ').split(' ')
@@ -120,9 +134,9 @@ it.each([1440,1280,1200,1024,900,768,500,375,360,320])('fits names and raised fa
       if(width((line+' '+word).trim(),size)>capacity){lines++;line=word}
       else line=(line+' '+word).trim()
     }
-    expect(lines*size,p.name).toBeLessThanOrEqual(facadeHeight(p.floors)-14*p.floors-25)
+    expect(lines*size,p.name).toBeLessThanOrEqual(facadeHeight(p.floors)-19*p.floors-31)
     if(mobile) continue
-    const rise=facadeHeight(p.floors)+(p.company==='hashirai'?46:0)+(p.sign?(p.street==='2026'?95:p.street===quarter?110:72)+6:10)
+    const rise=box.height+9
     const space=(streetHeight-50-14)*(p.street===quarter&&!p.sign? .5:1)
     expect(rise,p.name).toBeLessThan(space*Math.cos(tilt(1)*Math.PI/180)*.95)
     expect(size/(1+streetHeight*2/16000)).toBeGreaterThan(14)

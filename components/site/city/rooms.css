@@ -67,8 +67,8 @@
   clip-path:polygon(0 100%,100% 100%,calc(100% - var(--inset)) calc(100% - var(--floor)),var(--inset) calc(100% - var(--floor)))
 }
 .rm-back{
-  position:relative;display:grid;grid-template-columns:minmax(0,65ch) minmax(0,1fr);
-  padding:130px 4%;gap:4%;align-items:center;min-height:80svh;font-size:18px
+  position:relative;display:grid;grid-template-columns:minmax(0,58ch) clamp(290px,30vw,370px);justify-content:space-evenly;
+  padding:0 3%;gap:4%;align-items:center;min-height:80svh;font-size:18px
 }
 .rm-back:before{
   background:var(--back);
@@ -91,10 +91,10 @@
 .rm-story :is(th,td){border:1px solid;padding:10px 14px}
 .rm-story th{background:var(--district)}
 .rm-display{
-  position:sticky;top:24vh;align-self:start;display:grid;place-items:center;
-  width:100%;max-width:440px;justify-self:center;aspect-ratio:1;margin:32px 0
+  position:relative;display:grid;place-items:end center;
+  width:100%;aspect-ratio:1
 }
-.rm-display>div{width:84%;position:relative}
+.rm-display>div{width:94%;position:relative}
 .rm-display[data-finish=problem] svg *{stroke:var(--ink);fill:none;stroke-dasharray:6 4;stroke-width:2}
 .rm-display[data-finish=problem] g[data-part]:last-child{display:none}
 .rm-display[data-finish=plan]{
@@ -106,7 +106,7 @@
   content:"";position:absolute;top:3%;width:6%;aspect-ratio:1;border-radius:50%;border:2px solid #101116;background:#ff7a5c;box-shadow:1px 3px #101116
 }
 .rm-display[data-finish=plan] svg *{stroke:white;fill:none;stroke-width:1.8}
-.rm-display[data-finish=parts]>div{width:72%}
+.rm-display[data-finish=parts]>div{width:82%;margin-bottom:9%}
 .rm-display[data-finish=parts]:before,.rm-display[data-finish=parts]:after{
   position:absolute;content:"";inset:10% 30%;border-inline:1px dashed var(--ink);transform:rotate(45deg)
 }
@@ -123,19 +123,40 @@
   content:"";position:absolute;top:-24%;width:34%;height:19%;background:var(--ink);
   clip-path:polygon(47% 0,53% 0,53% 55%,77% 55%,100% 100%,0 100%,23% 55%,47% 55%)
 }
-.rm-display[data-finish=shelf]>div{width:48%;margin-right:auto;border-bottom:10px solid var(--ink)}
+.rm-display[data-finish=shelf]>div{width:48%;margin-right:auto}
 .rm-display[data-finish=shelf]:before{
-  content:"";position:absolute;right:0;bottom:10%;width:39%;height:80%;background:var(--wall);border:3px solid var(--rim);box-shadow:inset 0 0 0 6px var(--district)
+  content:"";position:absolute;right:0;bottom:-34.375%;width:46%;height:110%;border:5px solid var(--rim);
+  background:linear-gradient(#8ac5fa 0 57%,#70f1bf 57% 70%,#272e40 70% 86%,#f0d050 86% 88%,#272e40 88%)
 }
-.rm-display[data-finish=shelf]:after{content:"";position:absolute;right:28%;width:6%;aspect-ratio:1;border-radius:50%;background:var(--metal);border:2px solid #101116}
-.rm-street{padding:52px var(--ct-pad);background:var(--district)}
-.rm-street>div{display:flex;gap:32px;align-items:end;margin:90px 0 38px;max-width:420px}
-.rm-street .ct-house{flex:1;--angle:0deg;margin:0 10px 0 0;padding:0}
-.rm-street .ct-front{height:auto;min-height:92px}
-.rm-street .ct-windows i:not(:first-child),.rm-street .ct-note{display:none}
-.rm-street p{margin-top:32px}
-@media(min-width:900px) and (max-width:1350px){
-  .rm-back{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
+.rm-display[data-finish=shelf]:after{
+  content:"";position:absolute;right:0;bottom:-34.375%;width:26%;height:110%;background:var(--wall);
+  border:4px solid var(--rim);clip-path:polygon(0 12%,100% 0,100% 100%,0 88%)
+}
+.rm-setting{width:100%;align-self:end;margin-top:210px;transform:translateY(calc(-1 * var(--floor)))}
+.rm-furniture{display:block;width:100%}
+.rm-story{padding-block:128px}
+.rm-story[data-short=true]{font-size:clamp(24px,1.95vw,28px);line-height:1.4}
+.rm-display[data-finish=plan]{place-items:center;border:6px solid var(--brass);transform:none}
+.rm-display[data-finish=plan]>div{width:87%}
+.rm-street{padding:50px 0;background:var(--district)}
+.rm-street :is(h2,.btn,p){margin-inline:var(--ct-pad)}
+.rm-street p{margin-top:22px}
+.rm-block{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:30px 0;padding:44px 1% 68px;margin-bottom:34px;
+  background:repeating-linear-gradient(90deg,#fff 0 38px,transparent 38px 65px) center bottom 27px/100% 4px no-repeat,
+    linear-gradient(transparent calc(100% - 56px),#272e40 0)}
+.rm-block .ct-house{--angle:0deg;margin:0;padding:0;flex:1 0 10%;display:grid;grid-template-rows:1fr auto;grid-row:span 2;min-width:0}
+.rm-block .ct-lot{align-self:end;width:calc(100% - 6px);margin:0 auto}
+.rm-block .ct-note{display:block;border-top:3px solid var(--ct-line);padding:12px 6px;font-size:15px;overflow-wrap:anywhere}
+.rm-block .ct-note strong{display:none}
+.rm-block em{display:block;font-style:normal;font-weight:800}
+.rm-block :is([aria-current],a:hover) .ct-note{background:var(--wall);color:var(--paint)}
+.rm-block:has(:nth-child(11)) .ct-house{flex-basis:12.5%}
+@supports(grid-template-rows:subgrid){
+  .rm-block{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:0}
+  .rm-block:has(:nth-child(6)){grid-template-columns:repeat(7,minmax(0,1fr))}
+  .rm-block:has(:nth-child(8)){grid-template-columns:repeat(10,minmax(0,1fr))}
+  .rm-block:has(:nth-child(11)){grid-template-columns:repeat(8,minmax(0,1fr))}
+  .rm-block .ct-house{grid-template-rows:subgrid;padding-top:18px}
 }
 @media(max-width:899px){
   .rm-roof{display:block;padding-top:24px}
@@ -150,7 +171,19 @@
   .rm-car span{display:none}
   .rm-car b{font-size:18px;padding:0}
   .rm-back{display:flex;flex-direction:column-reverse;justify-content:center;align-items:stretch;gap:14px;padding:110px 4% 120px}
-  .rm-display{position:relative;align-self:center;top:auto;width:138px;margin:26px 0 16px}
+  .rm-setting{align-self:center;width:168px;margin:38px 0 16px;transform:none}
+  .rm-furniture{border-bottom:4px solid var(--base)}
+  .rm-story{padding:0}
+  .rm-story[data-short=true]{font-size:22px}
+  .rm-block.rm-block:has(.ct-house){
+    --columns:3;grid-template-columns:repeat(var(--columns),minmax(150px,1fr));
+    overflow-x:auto;justify-content:start;scroll-snap-type:x proximity
+  }
+  .rm-block.rm-block:has(:nth-child(6)){--columns:4}
+  .rm-block.rm-block:has(:nth-child(8)){--columns:5}
+  .rm-block.rm-block:has(:nth-child(11)){--columns:8}
+  .rm-block .ct-house{scroll-snap-align:center}
+  .rm-block .ct-house{flex-basis:150px}
   .rm-story h2{font-size:clamp(31px,7vw,48px)}
   .rm-story pre{padding:12px}
   .rm-story code{font-size:14px}

@@ -73,17 +73,22 @@ export function mountMap(root: HTMLElement) {
     if(e.key==='Escape'){ toggle.setAttribute('aria-expanded','false'); if(phone.matches) toggle.focus() }
   },{signal})
 
-  let top=0, height=0, raf=0, angle=51
+  let top=0, height=0, raf=0, angle=49
   let playing:Animation[]=[]
+  // Server HTML is upright without script. Only animate a sheet that was
+  // marked before paint. An expired fallback must never rewind the scene.
+  const marker=frame.previousElementSibling
   let arrived=false
   function settle(){
     arrived=true
+    marker?.removeAttribute('data-fold')
     playing.forEach(a=>a.cancel())
     playing=[]
     frame.classList.add('ct-ready')
   }
   function openMap(){
     arrived=true
+    if(!marker?.hasAttribute('data-fold')) return settle()
     const timing={duration:560, delay:530, fill:'backwards', easing:'cubic-bezier(.2,.72,.22,1)'} as const
     if(!phone.matches) playing.push(sheet.animate([
       {transform:'perspective(16000px) rotateX(0deg) scale(.65)'},
@@ -96,10 +101,14 @@ export function mountMap(root: HTMLElement) {
         {transform:'rotateX(0deg)',transformOrigin:'top'},
       ],{...timing,delay:order*120,duration:280}))
       for(const front of panel.querySelectorAll<HTMLElement>('.ct-house:not([inert]) .ct-front')){
-        playing.push(front.animate([{transform:'rotateX(0deg)'},{transform:`rotateX(-${phone.matches?9:angle}deg)`}],
-          {...timing,delay:750+order*175,duration:460}))
+        // The final frame resolves the very same variable as the resting plane.
+        playing.push(front.animate([
+          {transform:'rotateX(0deg)'},
+          {transform:'rotateX(calc(-1 * var(--angle)))'},
+        ], {...timing,delay:940+order*145,duration:460}))
       }
     })
+    marker.removeAttribute('data-fold')
     Promise.all(playing.map(a=>a.finished)).then(settle,()=>{})
   }
   function draw(){
@@ -186,9 +195,9 @@ export function mountMap(root: HTMLElement) {
       stage.dataset.company=link.dataset.company
       const copy=front.cloneNode(true) as HTMLElement
       Object.assign(copy.style,{
-        left:box.left+'px', top:box.top+'px', width:box.width+'px', height:box.height+'px',
-        background:getComputedStyle(front).backgroundColor,
-        transformOrigin:`${x-box.left}px ${y-box.top}px`,
+        left:x-(x-box.left)*front.offsetWidth/box.width+'px',
+        top:y-(y-box.top)*front.offsetHeight/box.height+'px',width:front.offsetWidth+'px',
+        transformOrigin:`${100*(x-box.left)/box.width}% ${100*(y-box.top)/box.height}%`,
       })
       stage.append(copy)
       root.append(stage)
@@ -198,7 +207,7 @@ export function mountMap(root: HTMLElement) {
         {transform:'perspective(1200px) translateY(55vh) rotateX(42deg)'},
       ],{...timing,easing:'ease-in'})
       dive=copy.animate([
-        {transform:'translate(0,0) scale(1)'},
+        {transform:`translate(0,0) scale(${box.width/front.offsetWidth})`},
         {transform:`translate(${innerWidth/2-x}px,${innerHeight/2-y}px) scale(${distance})`},
       ],timing)
       dive.onfinish=()=>location.assign(link.href)

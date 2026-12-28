@@ -4,6 +4,11 @@ export function mountRooms(root:HTMLElement) {
   const controller=new AbortController()
   const {signal}=controller
   const calm=matchMedia('(prefers-reduced-motion: reduce)')
+  const block=root.querySelector<HTMLElement>('.rm-block')!
+  const here=block.querySelector<HTMLElement>('[aria-current]')!
+  if(block.scrollWidth>block.clientWidth){
+    block.scrollLeft=here.getBoundingClientRect().left-block.getBoundingClientRect().left+(here.offsetWidth-block.clientWidth)/2
+  }
   const car=root.querySelector<HTMLElement>('.rm-car')!
   const dial=car.querySelector('b')!
   const label=car.querySelector('span')!
