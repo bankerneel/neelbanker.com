@@ -346,6 +346,7 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
   there only. `public/home/style.css` holds only what the homepage alone needs.
 - Header and footer links: `lib/site-links.ts`, drawn by `components/site/site-shell.tsx`. The homepage repeats the footer
   in its HTML; a unit test compares the two.
+- Never say how fast Neel replies, on any page, form or email (Neel, 2026-12-28).
 - Every page ends its footer with "Go to top" (Neel, 2026-12-28), because the pages are long. It is the `#top` entry in
   `lib/site-links.ts` and lands on `<body id="top" tabindex="-1">`, so it needs no script and Tab starts again at the first link.
 - Titles, icons and social tags for every Next.js page: `lib/site-metadata.ts`. Theme before first paint: `lib/theme-script.ts`.

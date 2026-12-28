@@ -101,7 +101,6 @@ export function ContactForm() {
     return (
       <div role="status" className="tone-sage border-2 border-current p-7 shadow-hard">
         <p className="text-xl font-black uppercase tracking-tight">Message received ✓</p>
-        <p className="hand mt-2 text-[1.5rem] leading-none">I&apos;ll get back to you within 2 business days.</p>
       </div>
     )
   }

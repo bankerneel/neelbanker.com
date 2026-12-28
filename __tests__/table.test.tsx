@@ -66,7 +66,7 @@ it('prints each fact once on its face and ships every destination without hydrat
   rows('.study li', [...AWARDS.map(a=>[a.name,a.from,...(a.year ? [a.year] : [])]),
     ...EDUCATION.map(e=>[e.degree,e.school,...('note' in e ? [e.note] : [])])])
   rows('.talks li', TALKS.map(t=>[t.title,t.venue]))
-  rows('.contact', [[TABLE.email,TABLE.reply,TABLE.location,TABLE.contact]])
+  rows('.contact', [[TABLE.email,TABLE.location,TABLE.contact]])
   rows('.fan li', MOVES.map(m=>[m.name,m.line,m.back]))
   expect(Array.from(root.querySelectorAll('time')).map(t=>t.dateTime)).toEqual(
     ['2026-04','2024-05','2019-07','2021-04','2024-05','2021','2022','2021-10','2023-11','2016','2019'])

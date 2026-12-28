@@ -123,7 +123,7 @@ export function Facts({now}: {now:string}) {
         <Art icon="mail"/><h3>{TABLE.contact}</h3>
         <a href={'mailto:'+TABLE.email}>{TABLE.email}</a>
         <button type="button" hidden aria-live="polite" data-copied={TABLE.copied}>{TABLE.copy}</button>
-        <p>{TABLE.reply}</p><p>{TABLE.location}</p>
+        <p>{TABLE.location}</p>
         <a href={RESUME.href}>{RESUME.name}</a>
       </Card>
     </div>

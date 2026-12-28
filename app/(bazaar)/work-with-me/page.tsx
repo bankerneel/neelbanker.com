@@ -80,7 +80,6 @@ export default function WorkWithMePage() {
               Focused help at the point where mistakes get expensive — for founders and teams who need sharper
               architecture, security, or technical decision-making without adding process theatre.
             </p>
-            <p className="hand mt-4 text-[1.5rem] leading-none text-dm-accent-ink">replies within 2 business days</p>
           </Scrap>
           <ul className="hook-deal-any flex flex-wrap gap-3 lg:-ml-4 lg:mt-12 lg:max-w-[300px] lg:flex-col lg:items-start">
             {['Small roster', 'Blockchain + AI + distributed systems', 'Async + live advisory'].map((item, i) => (
@@ -201,11 +200,7 @@ export default function WorkWithMePage() {
             Better for audits, architecture reviews, or longer advisory work where I need to understand your context
             before suggesting the right format.
           </p>
-          <dl className="mb-8 mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="tone-butter -rotate-1 border-2 border-current px-5 py-4 shadow-hard">
-              <dt className="text-[10px] font-bold uppercase tracking-[0.2em]">Response</dt>
-              <dd className="mt-1 text-[15px] font-semibold">Within 2 business days</dd>
-            </div>
+          <dl className="mb-8 mt-6 max-w-lg">
             <div className="tone-sky rotate-1 border-2 border-current px-5 py-4 shadow-hard">
               <dt className="text-[10px] font-bold uppercase tracking-[0.2em]">Best for</dt>
               <dd className="mt-1 text-[15px] font-semibold leading-[1.5]">Audits, architecture reviews, advisory retainers, recruiter outreach</dd>

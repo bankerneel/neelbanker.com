@@ -46,7 +46,6 @@ export async function POST(req: NextRequest) {
       subject: `Got your message, ${firstName}`,
       html: `<p>Hi ${firstName},</p>
              <p>Thanks for reaching out — I&apos;ve received your message about <strong>${escapeHtml(service)}</strong>.</p>
-             <p>I&apos;ll get back to you within 2 business days.</p>
              <p>— Neel</p>`,
     })
 
