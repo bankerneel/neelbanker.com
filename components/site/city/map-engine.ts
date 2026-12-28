@@ -121,6 +121,8 @@ export function mountMap(root: HTMLElement) {
         }
         const target=phone.matches?row:link
         target.scrollIntoView({block:'center'})
+        // The browser focuses the building named in the address. Its lit windows already say so, and Tab still goes on from here.
+        requestAnimationFrame(()=>{if(document.activeElement===link) link.blur()})
       }
     }
   }
