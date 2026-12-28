@@ -369,6 +369,8 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
   Keep filters and motion in the city engines, with still layouts for reduced motion. Test both sides in `__tests__/city.test.tsx`.
 - Every building is one upright SVG in its own units (`house.tsx`, measured in `geometry.ts`). Only the flat ground recedes.
   Never put a facade inside a CSS 3D plane: it leans and stretches. Fix a shape in the geometry, not per building.
+- The newest street comes first and lies along the narrow back edge, so the page, the house numbers, Tab and the index share one
+  order. From 900px the title sits beside the summary, which keeps 2026 on the first screen.
 - DocTrace has a local story. Other SoluLab studies link out without dates. Hashirai links out with the label “now”.
 
 ### Homepage

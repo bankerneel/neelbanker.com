@@ -132,7 +132,7 @@
 .ct-note strong{display:block;margin-top:6px}
 @media(min-width:900px){
   /* Title and summary side by side, so the newest street already stands on the first screen. */
-  .ct-intro{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,4vw,76px);align-items:end;padding-block:clamp(14px,2.4svh,34px) clamp(16px,2.6svh,30px)}
+  .ct-intro{display:grid;grid-template:1fr auto/auto minmax(0,1fr);column-gap:clamp(28px,4vw,76px);align-items:end;padding-block:clamp(14px,2.4svh,34px) clamp(16px,2.6svh,30px)}
   .ct-intro .big{grid-row:span 2;font-size:clamp(96px,min(13vw,21svh),216px);margin:0}
   .ct-intro p{font-size:clamp(18px,1.75vw,30px);max-width:44ch}
   .ct-intro small{margin-top:10px;align-self:end}
