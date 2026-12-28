@@ -141,9 +141,16 @@ const signs: Record<Sign, Record<string, ReactNode>> = {
   },
 }
 
-export function ObjectSign({ name }: { name: Sign }) {
-  return <svg aria-hidden="true" className="ct-object" preserveAspectRatio="xMidYMax meet" viewBox="0 0 120 120" fill="none"
-    stroke={ink} strokeWidth="3" strokeLinejoin="round">
+export function ObjectParts({ name }: { name: Sign }) {
+  return <g fill="none" stroke={ink} strokeWidth="3" strokeLinejoin="round">
     {Object.entries(signs[name]).map(([part, drawing]) => <g key={part} data-part={part}>{drawing}</g>)}
+  </g>
+}
+
+/* With posts, the object stands on two, as it does on its roof. */
+export function ObjectSign({ name, posts }: { name: Sign; posts?: { top:number; apart:number } }) {
+  return <svg aria-hidden="true" className="ct-object" preserveAspectRatio="xMidYMax meet" viewBox={`0 0 120 ${posts?130:120}`}>
+    {posts && <path className="ct-post" d={`M${60-posts.apart} 131V${posts.top}M${60+posts.apart} 131V${posts.top}`}/>}
+    <ObjectParts name={name}/>
   </svg>
 }

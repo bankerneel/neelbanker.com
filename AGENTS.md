@@ -367,6 +367,8 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
   `lib/city.ts` in street order with a sign in `components/site/city/objects.tsx`. House numbers follow that order.
 - `lib/project-sections.ts` counts floors outside code fences. The server renders each room, the map and the full index.
   Keep filters and motion in the city engines, with still layouts for reduced motion. Test both sides in `__tests__/city.test.tsx`.
+- Every building is one upright SVG in its own units (`house.tsx`, measured in `geometry.ts`). Only the flat ground recedes.
+  Never put a facade inside a CSS 3D plane: it leans and stretches. Fix a shape in the geometry, not per building.
 - DocTrace has a local story. Other SoluLab studies link out without dates. Hashirai links out with the label “now”.
 
 ### Homepage
