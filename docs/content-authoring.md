@@ -30,7 +30,7 @@ Required frontmatter:
 title: "Your Article Title"
 date: "2026-04-01"
 pillar: "blockchain"
-excerpt: "One sentence summary shown on the writing page."
+excerpt: "Summary for search and social previews."
 ---
 ```
 
@@ -55,15 +55,17 @@ Notes:
 - Reading time is computed automatically from the body content.
 - Articles are sorted by `date` descending.
 
-Add the optional `cover` field to show editorial art at the top of the article.
+### Add the reading zooms and picture
 
-```mdx
-cover: "/images/writing/your-slug.webp"
-```
+In `content/writing-zooms.md`, add `## your-slug` followed by one sentence for the archive and article.
+If `computeReadingTime` gives more than two minutes, add short parts under `###` headings that exactly match
+the article’s `##` headings. Use `### Start` for opening text before the first heading. Omit a heading to skip
+that section at short zoom. Only inline code is supported. Aim for one minute for a three minute article
+and at most two minutes for longer articles. Shorter articles need just the sentence.
 
-- Save the file in `public/images/writing/` and reference it as a local path starting with `/images/writing/`.
-- Use a 1200 by 630 pixel WebP under about 120 KB. The page scales it to fit and reserves space at that aspect ratio.
-- Covers use empty alt text. Keep information readers need in the article itself.
+Draw one SVG scene in `components/site/writing/scenes/` and register it by slug in `index.tsx`.
+Keep the detail inside the middle view and both inside the 600 unit square. Use the palette in `art.tsx`.
+Writing ignores legacy covers. Drafts can use the excerpt and fallback drawing until publication.
 
 ## Add A Resource
 
@@ -183,7 +185,7 @@ Notes:
 ## Drafts
 
 Put unreviewed articles in `content/drafts/` (same frontmatter as `content/writing/`). The folder is gitignored
-and only `next dev` reads it: drafts appear in the archive and at `/writing/<slug>` with a "Draft — not published"
+and only `next dev` reads it: drafts appear in the archive and at `/writing/<slug>` with a "Draft"
 marker, and never reach a production build. To publish, move the file to `content/writing/`, set the real
 `date`, and delete the review-notes callout at the top.
 
@@ -197,7 +199,7 @@ Articles can pin a note with the `<Callout>` component — no import needed:
 </Callout>
 ```
 
-- `type`: `note` (sky), `tip` (sage) or `warning` (rose). `title` is optional.
+- `type`: `note`, `tip` or `warning`. `title` is optional.
 - Keep callouts to one or two sentences; they are for the thing a reader must not miss.
 - Fenced code blocks get a copy button automatically. Add a language (```` ```solidity ````) to show a label.
 - GitHub-style tables work (`remark-gfm`); wide tables scroll inside the article instead of overflowing.
@@ -216,7 +218,7 @@ Before committing content:
 1. Confirm the frontmatter keys match the examples above.
 2. Confirm the pillar is one of `blockchain`, `ai`, or `leadership` when required.
 3. Confirm any `fileUrl` points to a file that exists in `public/resources/`.
-4. Confirm any `cover` path points to a WebP in `public/images/writing/`.
+4. Run `npx vitest run __tests__/lib/writing-zooms.test.ts __tests__/writing-scenes.test.tsx` for articles.
 5. Run `npm run lint`.
 
 ## UI notes for future components

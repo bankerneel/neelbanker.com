@@ -84,16 +84,16 @@ for (const route of ['/writing/cross-chain-credential-verification', '/resume'])
       // the footer's end card is site chrome and plays everywhere; the page itself must not move
       film: document.querySelectorAll('main :is(.film-progress, .intro-motion, [data-sd], [data-reveal])').length,
       sky: document.querySelectorAll('canvas.sky-canvas').length,
-      hidden: [...document.querySelectorAll('main *')].filter((el) => getComputedStyle(el).opacity === '0').length,
+      hidden: [...document.querySelectorAll('main *:not(.ln-dial input,.ln-body h2 a,.ln-body h3 a)')].filter((el) => getComputedStyle(el).opacity === '0').length,
     }))
     expect(found).toEqual({ film: 0, sky: 0, hidden: 0 })
   })
 }
 
 test('the inner pages play the light version of the film', async ({ page }) => {
-  test.setTimeout(120_000) // five routes, each compiled on demand by the dev server
+  test.setTimeout(120_000) // four routes, each compiled on demand by the dev server
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  for (const route of ['/work-with-me', '/writing', '/resources', '/speaking', '/newsletter']) {
+  for (const route of ['/work-with-me', '/resources', '/speaking', '/newsletter']) {
     await gotoHydrated(page, route)
     await expect(page.locator('header.intro-motion'), route).toHaveCount(1)
     await expect(page.locator('.film-progress'), route).toHaveCount(1)

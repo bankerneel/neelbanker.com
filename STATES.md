@@ -10,6 +10,8 @@ Last updated: 2026-12-28
 
 ## Status
 
+- Writing now uses Zoom for the archive and 18 articles, with section search and illustrated lenses. Browser review is pending.
+
 - Projects draws each of its 38 buildings as one upright picture on a flat, receding ground, newest street at the top, checked in Chrome at 1920, 1440, 1280, 1024 and phone width in both themes. Safari, real phones and reduced motion are still unchecked.
 
 - The Projects map and 22 static stories now use Zoom. The map has 38 places including Hashirai and 15 external studies.

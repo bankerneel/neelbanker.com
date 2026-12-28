@@ -26,7 +26,7 @@ for (const width of WIDTHS) {
         const limit = window.innerWidth + 1
         return [...document.querySelectorAll('body *')]
           .filter((el) => {
-            if (el.closest('[aria-hidden="true"], .animate-marquee, pre, .table-scroll, iframe, [data-design-lab]')) return false
+            if (el.closest('[aria-hidden="true"], .animate-marquee, pre, .ln-full [role=region], .table-scroll, iframe, [data-design-lab]')) return false
             const box = el.getBoundingClientRect()
             return box.width > 0 && box.right > limit
           })
