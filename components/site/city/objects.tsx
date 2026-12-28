@@ -3,6 +3,8 @@ import type { Sign } from '@/lib/city'
 
 const gold='var(--ct-gold)', blue='var(--ct-blue)', red='#ff7a5c', mint='#70f1bf'
 const pink='#f5b3ea', white='#fff', ink='#101116'
+// For lines with nothing behind them but the ground: they turn pale at night, where ink would vanish.
+const loose='var(--ct-loose)'
 
 // Each group is a separate screen print. Keep the mounting point at (60,112).
 const signs: Record<Sign, Record<string, ReactNode>> = {
@@ -10,23 +12,23 @@ const signs: Record<Sign, Record<string, ReactNode>> = {
     tower: <path fill={gold} d="M20 112V24L34 7 48 24V112ZM20 42L48 64 20 86 48 108M48 42L20 64 48 86 20 108"/>,
     jib: <path fill={gold} d="M5 22H114V37H5ZM8 22L25 37 42 22 59 37 76 22 93 37 110 22"/>,
     cabin: <path fill={blue} d="M31 38H60V61H31ZM39 53V45H52V53Z" fillRule="evenodd"/>,
-    cargo: <><path d="M88 37V62L65 82M88 62L110 82"/><path fill={red} d="M57 82H116V98H57Z"/></>,
+    cargo: <><path stroke={loose} d="M88 37V62L65 82M88 62L110 82"/><path fill={red} d="M57 82H116V98H57Z"/></>,
   },
   Herald: {
-    tubing: <><path fill={gold} d="M7 39H77V68Q77 82 61 82H33Q13 82 13 63Q13 51 24 48H7ZM33 59C23 59 23 70 33 70H62V59Z" fillRule="evenodd"/><path d="M4 33V54M29 26V54M43 26V54M57 26V54M24 26H34M38 26H48M52 26H62"/></>,
+    tubing: <><path fill={gold} d="M7 39H77V68Q77 82 61 82H33Q13 82 13 63Q13 51 24 48H7ZM33 59C23 59 23 70 33 70H62V59Z" fillRule="evenodd"/><path stroke={loose} d="M4 33V54M29 26V54M43 26V54M57 26V54M24 26H34M38 26H48M52 26H62"/></>,
     bell: <><path fill={gold} d="M63 39Q91 36 103 11V81Q86 56 63 54Z"/><ellipse fill={red} cx="104" cy="46" rx="9" ry="35"/></>,
     flag: <><path fill={blue} d="M36 59H83V110L59 98 36 110Z"/><path fill={white} d="M59 67L63 76 73 80 63 84 59 93 55 84 45 80 55 76Z"/></>,
   },
   Scales: {
     stand: <path fill={blue} d="M54 30H66V92L88 101V111H32V101L54 92Z"/>,
     beam: <><path fill={gold} d="M13 29L106 14 108 24 15 39Z"/><circle fill={red} cx="60" cy="27" r="10"/></>,
-    left: <><path d="M3 77L23 36 43 77"/><path fill={mint} d="M3 77H43A20 19 0 0 1 3 77Z"/></>,
-    right: <><path d="M77 66L97 24 117 66"/><path fill={pink} d="M77 66H117A20 19 0 0 1 77 66Z"/></>,
+    left: <><path stroke={loose} d="M3 77L23 36 43 77"/><path fill={mint} d="M3 77H43A20 19 0 0 1 3 77Z"/></>,
+    right: <><path stroke={loose} d="M77 66L97 24 117 66"/><path fill={pink} d="M77 66H117A20 19 0 0 1 77 66Z"/></>,
   },
   'Clean Code Shit': {
     handle: <path fill={red} d="M31 75L64 7Q73 1 74 12L43 79Z"/>,
     brush: <><path fill={gold} d="M26 58L53 70 47 111 4 94Z"/><path d="M21 68L52 81M16 98L27 83M30 103L36 89"/></>,
-    pail: <><path fill={blue} d="M58 61H114L106 109H66Z"/><path d="M65 61V52A21 22 0 0 1 107 52V61"/><path fill={mint} d="M55 58H117V69H55Z"/></>,
+    pail: <><path fill={blue} d="M58 61H114L106 109H66Z"/><path stroke={loose} d="M65 61V52A21 22 0 0 1 107 52V61"/><path fill={mint} d="M55 58H117V69H55Z"/></>,
     bubbles: <><circle fill={white} cx="91" cy="41" r="10"/><circle fill={mint} cx="105" cy="19" r="6"/></>,
   },
   'Who Ate My Tokens': {
@@ -50,11 +52,11 @@ const signs: Record<Sign, Record<string, ReactNode>> = {
     lid: <><path fill={blue} d="M10 15H97V79H10Z"/><path fill={mint} d="M19 24H88V70H19Z"/></>,
     file: <path fill={white} d="M38 32H58L69 43V63H38ZM58 32V44H69M45 51H61M45 57H56"/>,
     base: <path fill={pink} d="M4 79H102L95 93H11ZM42 79V85H62V79"/>,
-    plug: <><path strokeWidth="5" d="M23 93Q22 114 51 108L78 99"/><path fill={red} d="M74 91L94 84 101 103 81 111ZM96 89L110 84M100 98L114 93"/></>,
+    plug: <><path stroke={loose} strokeWidth="5" d="M23 93Q22 114 51 108L78 99"/><path stroke={loose} d="M96 89L110 84M100 98L114 93"/><path fill={red} d="M74 91L94 84 101 103 81 111Z"/></>,
   },
   Relay: {
-    wheels: <>{[26,94].map(x=><g key={x}><circle fill={ink} cx={x} cy="89" r="17"/><circle fill={white} cx={x} cy="89" r="7"/></g>)}</>,
-    frame: <><path fill={red} d="M6 83Q7 56 30 56H46L55 76H66Q83 58 70 32L82 29 102 79 88 84 81 68 71 89H47Q39 70 6 83Z"/><path d="M77 34L70 19H54" strokeWidth="6"/></>,
+    wheels: <>{[26,94].map(x=><g key={x}><circle fill={ink} stroke={loose} cx={x} cy="89" r="17"/><circle fill={white} cx={x} cy="89" r="7"/></g>)}</>,
+    frame: <><path fill={red} d="M6 83Q7 56 30 56H46L55 76H66Q83 58 70 32L82 29 102 79 88 84 81 68 71 89H47Q39 70 6 83Z"/><path stroke={loose} d="M77 34L70 19H54" strokeWidth="6"/></>,
     parcel: <path fill={gold} d="M8 24H47V56H8ZM23 24V38H33V24"/>,
     light: <path fill={mint} d="M94 17V40H82Q66 23 94 17Z"/>,
   },
@@ -73,7 +75,7 @@ const signs: Record<Sign, Record<string, ReactNode>> = {
     base: <path fill={blue} d="M6 85H114V103H6ZM15 94H105"/>,
     button: <path fill={red} d="M54 46V27H43V17H77V27H66V46Z"/>,
     dome: <><path fill={gold} d="M13 85A47 49 0 0 1 107 85Z"/><path stroke={white} strokeWidth="7" d="M29 70Q32 57 48 51"/></>,
-    sound: <path strokeWidth="5" d="M9 49L20 54M19 26L29 39M111 49L100 54M101 26L91 39"/>,
+    sound: <path stroke={loose} strokeWidth="5" d="M9 49L20 54M19 26L29 39M111 49L100 54M101 26L91 39"/>,
   },
   CredSeal: {
     paper: <path fill={white} d="M9 68L87 12Q116 16 111 45L32 103Q6 106 9 68Z"/>,
@@ -108,10 +110,10 @@ const signs: Record<Sign, Record<string, ReactNode>> = {
     upper: <path fill={red} d="M9 39Q28 61 43 25L80 61Q113 62 114 86H7Z"/>,
     sole: <path fill={white} d="M6 78Q63 76 72 83L114 77V91L95 98H6ZM15 88H52"/>,
     patch: <path fill={blue} d="M9 55L36 76H7ZM29 61L43 55 62 75H44Z"/>,
-    laces: <path strokeWidth="5" d="M55 36L44 44M66 46L55 54M77 56L66 64M3 17H26M11 27H31"/>,
+    laces: <><path strokeWidth="5" d="M55 36L44 44M66 46L55 54M77 56L66 64"/><path stroke={loose} strokeWidth="5" d="M3 17H26M11 27H31"/></>,
   },
   Atlas: {
-    ring: <circle cx="60" cy="34" r="26" strokeWidth="8" stroke={ink}/>,
+    ring: <circle cx="60" cy="34" r="26" strokeWidth="8" stroke={loose}/>,
     left: <path fill={mint} d="M40 35A15 15 0 1 1 23 59L5 94 19 102 24 93 31 97 36 87 29 82 42 59Q51 46 40 35ZM31 47H36"/>,
     right: <path fill={pink} d="M80 35A15 15 0 1 0 97 59L115 94 101 102 96 93 89 97 84 87 91 82 78 59Q69 46 80 35ZM84 47H89"/>,
     centre: <path fill={gold} d="M52 76A18 18 0 1 1 68 76V89H77V99H68V113H52ZM55 59H65" strokeWidth="4"/>,
