@@ -42,7 +42,7 @@ Current stack: Next.js 16 App Router · Tailwind v4 · shadcn/ui · MDX · Resen
 - Content authoring instructions live in `docs/content-authoring.md` and are indexed from `docs/README.md`
 - Article slugs are filename-based and resolve under `/writing/[slug]`
 - Standalone pages and article pages include local navigation CTAs; preserve that flow when adding new pages
-- **Project naming** (Neel, 2026-09-27, revised same day): **SoluLab** projects use their real names (no NDA with SoluLab). **Tech Alchemy** projects stay `Project <Codename> — <description>`; the codename, filename/slug, excerpt and Outcome bullets must not reveal the real name (slugs ship to the browser). **Personal** projects use a pseudonym product name (`<Pseudonym> — <description>`), never the original. Unmapped projects stay codenamed. `/resume` is exempt. The group is the `employer` frontmatter (`Tech Alchemy` | `SoluLab` | `Personal`). See `docs/content-authoring.md`
+- **Project naming** (Neel, 2026-09-27, revised same day): **SoluLab** projects use their real names (no NDA with SoluLab). **Tech Alchemy** projects stay `Project <Codename> — <description>`; the codename, filename/slug, excerpt and Outcome bullets must not reveal the real name (slugs ship to the browser). **Personal** projects use a pseudonym product name (`<Pseudonym> — <description>`), never the original. Unmapped projects stay codenamed. `/resume` follows the same naming rules. The group is the `employer` frontmatter (`Tech Alchemy` | `SoluLab` | `Personal`). See `docs/content-authoring.md`
 
 ## Project Tracking Docs
 
@@ -150,7 +150,7 @@ Migration status: every page is on the new system (completed 2026-09-27 on `dev`
 - Nav switches to the mobile menu below `lg` (1024px): the full chip row needs ~900px and overflowed at 800px.
 - The header is `sticky top-0`; once the page scrolls (`useSyncExternalStore` on scroll, > 8px) a paper strip fades in
   behind it. Its height never changes (no padding animation). `html` has `scroll-padding-top: 6rem` so anchor targets
-  clear it. The print rule `body > header` still hides it.
+  clear it.
 
 ### Bands — section breaks (2026-09-27)
 
@@ -207,8 +207,7 @@ them. framer-motion was removed — don't reintroduce it. The old `FadeUp` / `co
   `/speaking`, `/newsletter`: `PageIntro motion` (arch rises, sun drops, kicker pops, h1 slams in, wall settles,
   `hook-deal-any` lists are dealt), `FilmProgress`, title `sd-slam` + `Scribbled` underlines, night bands with
   `spotlight`, `rv-*` / `sd-*` card entrances, the living sky (`data-sky-window` sections), `<MotionStage />`.
-- **Don't** — article pages and `/resume` (reading surfaces stay still; articles keep their reading-progress
-  bar, the resume must print), and anything next to a form (contact form, Cal embed, subscribe and download
+- **Don't** — article pages (reading surfaces stay still and keep their reading-progress bar), and anything next to a form (contact form, Cal embed, subscribe and download
   forms): those blocks stay static even when the page around them moves. The footer's end card (shapes
   reassemble, sunset, reverse ticker) is site chrome below the content and plays on every page.
 - Lists that React re-renders (filtered grids) use `sd-scroll` entrances — pure CSS, nothing for JS to mark —
@@ -386,6 +385,11 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
 
 - The server page reads `lib/work.ts`. Keep the dial, service links and sheet in the same order. Scroll drives `components/site/work/pose.ts` and reduced motion selects whole stops.
 - Preserve `#recruiters`, `#book` and `#enquire`. Keep badge input local, load Cal near the calendar and validate the sheet with `lib/contact-schema.ts`.
+
+### Resume in Zoom
+
+- `app/(site)/resume` shares one server document across all three zooms. Keep it printable without scripts. One line and One page print the short document on one sheet. Everything prints the full document.
+- Use `lib/resume.ts` for the text and follow Projects for codenames. Run `npm run resume:tex` after content changes to refresh both LaTeX copies.
 
 ### Homepage
 

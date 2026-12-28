@@ -75,7 +75,7 @@ test('stat counters keep their real values for screen readers', async ({ page })
 })
 
 // Neel's do / don't (AGENTS.md "Motion"): reading surfaces stay still.
-for (const route of ['/writing/cross-chain-credential-verification', '/resume']) {
+for (const route of ['/writing/cross-chain-credential-verification']) {
   test(`${route} stays still`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await gotoHydrated(page, route)
@@ -99,3 +99,21 @@ test('the inner pages play the light version of the film', async ({ page }) => {
     await expect(page.locator('.film-progress'), route).toHaveCount(1)
   }
 })
+
+for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+  test('resume zoom and ink with ' + reducedMotion, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    await gotoHydrated(page, '/resume')
+    await page.locator('.rs[data-ready]').waitFor()
+    const moving = await page.evaluate(() => {
+      document.querySelector<HTMLButtonElement>('[data-mode=everything]')!.click()
+      return document.querySelector('.rs-sheet h2')!.getAnimations().length
+    })
+    expect(moving).toBe(reducedMotion === 'reduce' ? 0 : 1)
+    await page.locator('[data-pen=ai]').click()
+    const hit = page.locator('[data-hit]').first()
+    await hit.scrollIntoViewIfNeeded()
+    await expect(hit).toHaveAttribute('data-seen', '')
+    expect(await hit.evaluate((el) => el.hasAttribute('data-sweep'))).toBe(reducedMotion !== 'reduce')
+  })
+}

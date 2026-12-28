@@ -10,6 +10,8 @@ Last updated: 2026-12-28
 
 ## Status
 
+- The Zoom resume has three views, topic markers and generated LaTeX. Offline PDF checks passed on A4 and Letter. Browser review remains open.
+
 - Work with me now uses Zoom with a six-layer machine, badge, lazy calendar and enquiry sheet. The stage fits between its label and dial, with projection tests at five laptop sizes. Night sections have distinct tints and Cal uses blue-grey tiles in both themes. Visual and live booking checks remain open.
 
 - Writing now uses Zoom for the archive and 18 articles, with section search and illustrated lenses. Reviewed in Chrome from phone to 1920 wide, light and dark. Not yet checked: Safari, real phones, reduced motion in a browser. The short texts in `content/writing-zooms.md` wait for Neel's read.

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "resume:tex": "jiti scripts/resume-tex.ts",
     "build": "next build",
     "start": "next start",
     "prepare": "husky",

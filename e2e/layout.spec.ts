@@ -62,3 +62,19 @@ test.describe('motion never widens the page', () => {
     })
   }
 })
+
+for (const width of [320, 375, 768, 1152, 2000]) {
+  test('resume paper and dock fit at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await gotoHydrated(page, '/resume')
+    await page.locator('.rs[data-ready]').waitFor()
+    for (const mode of ['line', 'page', 'everything']) {
+      await page.locator('[data-mode=' + mode + ']').click()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+    await page.locator('.rs-projects').scrollIntoViewIfNeeded()
+    await expect(page.locator('.rs-printer')).toHaveAttribute('data-docked', '')
+    expect(await page.locator('.rs-printer').evaluate((el) => el.getBoundingClientRect().top)).toBe(0)
+  })
+}

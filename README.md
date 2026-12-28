@@ -1,6 +1,6 @@
 # neelbanker.com
 
-Personal brand website for Neel Banker, a Senior Blockchain Architect. The site is built around a simple funnel: writing and resources feed newsletter growth and consulting enquiries.
+Personal brand website for Neel Banker, a technical architect. The site is built around a simple funnel: writing and resources feed newsletter growth and consulting enquiries.
 
 Live: https://neelbanker.com
 
