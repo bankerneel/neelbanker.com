@@ -373,6 +373,11 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
   order. From 900px the title sits beside the summary, which keeps 2026 on the first screen.
 - DocTrace has a local story. Other SoluLab studies link out without dates. Hashirai links out with the label “now”.
 
+### Writing in Zoom
+
+- `app/(site)/writing` serves the static archive, section search index and articles. Keep the native radios and full server HTML working without scripts.
+- Add sentences and short parts in `content/writing-zooms.md` and register each drawing in `components/site/writing/scenes/index.tsx`. Search and reading share `articleSections` IDs. Test zooms, place keeping and scenes.
+
 ### Homepage
 
 **The homepage at `/` is the Zoom page in `public/home/` (2026-12-27).** It has its own look (Host Grotesk and

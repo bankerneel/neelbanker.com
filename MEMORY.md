@@ -7,6 +7,8 @@
 
 ## Product / Brand
 
+- Writing pairs one nested SVG with the sentence, optional short parts and full article. Preserve section IDs, the native radio fallback and the quiet reading column.
+
 - Neel found the Projects buildings distorted and the road crossing unclear (2026-12-28). The facades had been drawn on a tilted 3D sheet. They are now upright drawings on a flat ground that recedes, the crossing is gone, and roof objects stand on short posts. Keep it that way. He then asked for newest first, with number 1 at the top. The first kind still chooses the architecture.
 
 - Neel approved a paper city for Projects. Preserve street order in `lib/city.ts`, use the same sign on the map and in the rooms, and keep client names private. The directory follows the original section order down to Ground.
