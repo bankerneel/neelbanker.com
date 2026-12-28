@@ -59,8 +59,14 @@ export function nameLines(name:string, size:number, room:number){
   return lines
 }
 
-/* Where the posts meet the object, in its own 120 unit box: just above its foot, so they never show through it. */
-export const postTop=(name:string)=>(feet[name]??111)-(name==='Keystone Bridge'?8:['Ignite','Atlas'].includes(name)?36:18)
+/* The two posts an object stands on, in its own 120 unit box. They end just above its foot, behind something solid. */
+const reach: Partial<Record<string,[up:number,apart:number]>> = {
+  'Keystone Bridge':[8,17], Scales:[8,17], 'Canopy Chain':[8,17], Enclave:[24,17], Ignite:[36,17], 'Sentinel Audit':[18,9], Atlas:[24,4],
+}
+export function postsUnder(name:string) {
+  const [up,apart]=reach[name]??[18,17]
+  return {top:(feet[name]??111)-up, apart}
+}
 
 export function drawing(p:Pick<Place,'name'|'company'|'street'|'floors'|'sign'|'kinds'|'number'|'slug'>) {
   const shape:Shape=p.company==='hashirai'?'site':p.sign?p.kinds[0]:(['gable','flat','steps'] as const)[p.number%3]
@@ -82,10 +88,10 @@ export function drawing(p:Pick<Place,'name'|'company'|'street'|'floors'|'sign'|'
     ['chains','steps','ai'].includes(shape)?18:0)
   const middle={x:w/2+depth/2,y:deck-rise/2}
   const scale=(p.name==='DocTrace'?96:wide?112:84)/120
-  const foot=feet[p.name]??111
+  const foot=feet[p.name]??111, post=postsUnder(p.name)
   // A crane stands on its deck. Everything else is bolted to the roof on two short posts.
   const lift=shape==='site'?0:8
-  const object=p.sign?{scale,posts:lift>0,x:middle.x-60*scale,y:middle.y-lift-foot*scale,top:middle.y-lift-foot*scale+4*scale,center:middle.y-lift-(foot-postTop(p.name))*scale}:undefined
+  const object=p.sign?{scale,posts:lift>0,x:middle.x-60*scale,y:middle.y-lift-foot*scale,top:middle.y-lift-foot*scale+4*scale,center:middle.y-lift-(foot-post.top)*scale,apart:post.apart*scale}:undefined
   const floors:Box[][]=[]
   const inset=shape==='wallets'?18:shape==='ai'?6:10
   for(let row=0;row<p.floors;row++){

@@ -44,7 +44,7 @@ export function HouseDrawing({place:p}:{place:Place}){
     {object && <g className="ct-sign">
       {shape==='tools' && <path className="ct-post" d={`M${middle.x-26} ${middle.y}V${-wall-rise/2}M${middle.x+26} ${middle.y}V${-wall-rise/2}`}/>}
       {object.posts && <>
-        <path className="ct-post" d={`M${middle.x-17*object.scale} ${middle.y}V${object.center}M${middle.x+17*object.scale} ${middle.y}V${object.center}`}/>
+        <path className="ct-post" d={`M${middle.x-object.apart} ${middle.y}V${object.center}M${middle.x+object.apart} ${middle.y}V${object.center}`}/>
         <path className="ct-rail" d={`M${middle.x-32*object.scale} ${middle.y}H${middle.x+32*object.scale}`}/>
       </>}
       <g transform={`translate(${object.x.toFixed(2)} ${object.y.toFixed(2)}) scale(${object.scale.toFixed(3)})`}><ObjectParts name={p.sign!}/></g>
