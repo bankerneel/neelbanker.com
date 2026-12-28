@@ -229,7 +229,7 @@ Fabric holds the hash, the metadata and the full audit trail. Polygon holds only
 
 ### The Data Sovereignty Guarantee
 
-This is the part that matters for government credentials. The raw credential data never leaves the Fabric network. The public chain sees only a hash.
+This is the part that matters for government credentials. The raw credential data never leaves the Fabric network. The Polygon contract stores only a hash, though our version also sent the salt along, and I'd keep that private next time.
 
 ### What I'd Do Differently
 
