@@ -6,6 +6,7 @@
   overflow-wrap:anywhere;
 }
 [data-theme=dark] .wk-work {
+  --wk-dot:#333a55;
   --rule:#727e94; --wk-blue:#2f41a0; --wk-yellow:#f0d050; --wk-mint:#65cfaa; --wk-coral:#ef8877;
   --wk-pink:#dc9dbc; --wk-sky:#88b6e3; --wk-rim:#929bad; --wk-metal:#262d42; --wk-stage:#101424;
 }
@@ -43,7 +44,7 @@
 .wk-stage {
   position:sticky; top:0; height:100vh; height:100svh; align-self:start; z-index:2;
   display:flex; flex-direction:column; justify-content:flex-end; background:var(--wk-stage); border-right:var(--wk-line);
-  background-image:radial-gradient(var(--rule) 1px,transparent 1px); background-size:20px 20px;
+  background-image:radial-gradient(var(--wk-dot,var(--rule)) 1px,transparent 1px); background-size:20px 20px;
 }
 .wk-plaque {position:absolute; top:14px; left:16px; padding:4px 12px; background:var(--wk-blue); color:white; font:600 17px JbmS,monospace; letter-spacing:.08em}
 .wk-controls {
