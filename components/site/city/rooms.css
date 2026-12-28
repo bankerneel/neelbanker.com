@@ -1,11 +1,11 @@
 .rm-house{
-  --slab:14px;--metal:#ffe182;--brass:#9b6a19;
+  --slab:14px;--sky:#8ac5fa;--hill:#70f1bf;--crate:#ffda29;--metal:#ffe182;--brass:#9b6a19;
   --back:color-mix(in srgb,var(--district) 42%,white);
   --side:color-mix(in srgb,var(--district),#101116 13%);
   --base:color-mix(in srgb,var(--district),#101116 25%);
 }
 [data-theme=dark] .rm-house{
-  --metal:#f0d050;--brass:#a78b49;--back:#171a24;--side:#101219;--base:#252734;
+  --metal:#f0d050;--brass:#a78b49;--sky:#2f41a0;--hill:#0d3a30;--crate:#3a3218;--back:#171a24;--side:#101219;--base:#252734;
 }
 .rm-roof{
   display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);
@@ -126,7 +126,7 @@
 .rm-display[data-finish=shelf]>div{width:48%;margin-right:auto}
 .rm-display[data-finish=shelf]:before{
   content:"";position:absolute;right:0;bottom:-34.375%;width:46%;height:110%;border:5px solid var(--rim);
-  background:linear-gradient(#8ac5fa 0 57%,#70f1bf 57% 70%,#272e40 70% 86%,#f0d050 86% 88%,#272e40 88%)
+  background:linear-gradient(var(--sky) 0 57%,var(--hill) 57% 70%,#272e40 70% 86%,#f0d050 86% 88%,#272e40 88%)
 }
 .rm-display[data-finish=shelf]:after{
   content:"";position:absolute;right:0;bottom:-34.375%;width:26%;height:110%;background:var(--wall);
@@ -145,17 +145,19 @@
   background:repeating-linear-gradient(90deg,#fff 0 38px,transparent 38px 65px) center bottom 27px/100% 4px no-repeat,
     linear-gradient(transparent calc(100% - 56px),#272e40 0)}
 .rm-block .ct-house{--angle:0deg;margin:0;padding:0;flex:1 0 10%;display:grid;grid-template-rows:1fr auto;grid-row:span 2;min-width:0}
+/* Seen straight on, the long map shadows would paint over the neighbours. */
+.rm-block .ct-lot:before{display:none}
 .rm-block .ct-lot{align-self:end;width:calc(100% - 6px);margin:0 auto}
 .rm-block .ct-note{display:block;border-top:3px solid var(--ct-line);padding:12px 6px;font-size:15px;overflow-wrap:anywhere}
 .rm-block .ct-note strong{display:none}
 .rm-block em{display:block;font-style:normal;font-weight:800}
 .rm-block :is([aria-current],a:hover) .ct-note{background:var(--wall);color:var(--paint)}
-.rm-block:has(:nth-child(11)) .ct-house{flex-basis:12.5%}
+.rm-block:has(>.ct-house:nth-child(11)) .ct-house{flex-basis:12.5%}
 @supports(grid-template-rows:subgrid){
   .rm-block{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:0}
-  .rm-block:has(:nth-child(6)){grid-template-columns:repeat(7,minmax(0,1fr))}
-  .rm-block:has(:nth-child(8)){grid-template-columns:repeat(10,minmax(0,1fr))}
-  .rm-block:has(:nth-child(11)){grid-template-columns:repeat(8,minmax(0,1fr))}
+  .rm-block:has(>.ct-house:nth-child(6)){grid-template-columns:repeat(7,minmax(0,1fr))}
+  .rm-block:has(>.ct-house:nth-child(8)){grid-template-columns:repeat(10,minmax(0,1fr))}
+  .rm-block:has(>.ct-house:nth-child(11)){grid-template-columns:repeat(8,minmax(0,1fr))}
   .rm-block .ct-house{grid-template-rows:subgrid;padding-top:18px}
 }
 @media(max-width:899px){
@@ -179,9 +181,9 @@
     --columns:3;grid-template-columns:repeat(var(--columns),minmax(150px,1fr));
     overflow-x:auto;justify-content:start;scroll-snap-type:x proximity
   }
-  .rm-block.rm-block:has(:nth-child(6)){--columns:4}
-  .rm-block.rm-block:has(:nth-child(8)){--columns:5}
-  .rm-block.rm-block:has(:nth-child(11)){--columns:8}
+  .rm-block.rm-block:has(>.ct-house:nth-child(6)){--columns:4}
+  .rm-block.rm-block:has(>.ct-house:nth-child(8)){--columns:5}
+  .rm-block.rm-block:has(>.ct-house:nth-child(11)){--columns:8}
   .rm-block .ct-house{scroll-snap-align:center}
   .rm-block .ct-house{flex-basis:150px}
   .rm-story h2{font-size:clamp(31px,7vw,48px)}

@@ -8,7 +8,7 @@ export function IndexList({places}:{places:Place[]}) {
       <span>{p.number}</span>
       <a {...destination(p)}>{p.name}</a>
       <span>{p.description}</span>
-      <span>{companies[p.company]} {p.year}</span>
+      <span>{[companies[p.company],p.year].filter(Boolean).join(', ')}</span>
       <span>{p.kinds.map(k=>kinds[k]).join(', ')}</span>
     </li>)}</ol>
   </section>

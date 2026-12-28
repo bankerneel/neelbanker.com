@@ -93,7 +93,7 @@
 [data-shape=wallets] .ct-door{border-radius:50%;box-shadow:0 0 0 2px var(--wall),0 0 0 4px var(--paint);margin-bottom:4px}
 [data-shape=steps] .ct-roof,[data-shape=chains] .ct-roof{clip-path:polygon(0 100%,0 65%,15% 65%,15% 32%,30% 32%,30% 0,70% 0,70% 32%,85% 32%,85% 65%,100% 65%,100% 100%)}
 [data-shape=chains] .ct-windows{width:93%}
-[data-shape=chains] .ct-windows i{border:2px solid var(--rim);height:17px;translate:4% 0;background:linear-gradient(90deg,currentColor 32%,transparent 32%)}
+[data-shape=chains] .ct-windows i{border:2px solid var(--rim);height:17px;translate:4% 0;background:repeating-linear-gradient(90deg,transparent 0 5px,currentColor 5px 14px,transparent 14px 19px)}
 [data-shape=chains] .ct-windows{gap:2px}
 [data-shape=chains] i:nth-child(even){translate:-4% 0}
 [data-shape=contracts] i{background:linear-gradient(currentColor 0 3px,transparent 3px 8px,currentColor 8px 10px,transparent 10px)}

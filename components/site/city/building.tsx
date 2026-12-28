@@ -94,7 +94,7 @@ function Furniture({finish}:{finish:string}){
   return <svg className="rm-furniture" viewBox="0 0 320 110" fill="var(--wall)" stroke="var(--rim)" strokeWidth="4" strokeLinejoin="round">
     {finish==='problem'?<>
       <path d="M30 3H290V108H30Z"/>
-      <path fill="var(--paint)" d="M42 14H278V96H42ZM42 14L278 96M42 96L278 14"/>
+      <path fill="var(--crate)" d="M42 14H278V96H42ZM42 14L278 96M42 96L278 14"/>
       <path d="M42 14L278 96M42 96L278 14" stroke="var(--wall)" strokeWidth="9"/>
     </>:finish==='plan'?<>
       <path d="M68 10H94L59 108H32ZM226 10H252L288 108H261ZM94 53H226V65H94Z"/>

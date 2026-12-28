@@ -24,7 +24,7 @@ export function House({ place:p, here=false }: {place:Place;here?:boolean}) {
         </span>
       </span>
     </span>
-    <span className="ct-note">{here && <em>You are here</em>}{p.description}<strong>{companies[p.company]} {p.year}</strong></span>
+    <span className="ct-note">{here && <em>You are here</em>}{p.description}<strong>{[companies[p.company],p.year].filter(Boolean).join(', ')}</strong></span>
   </Tag>
 }
 
