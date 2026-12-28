@@ -13,7 +13,7 @@ export const metadata: Metadata = siteMetadata
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
+      <body id="top" tabIndex={-1}>
         <Script id="theme-init" strategy="beforeInteractive">
           {themeScript}
         </Script>

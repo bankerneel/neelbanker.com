@@ -346,6 +346,8 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
   there only. `public/home/style.css` holds only what the homepage alone needs.
 - Header and footer links: `lib/site-links.ts`, drawn by `components/site/site-shell.tsx`. The homepage repeats the footer
   in its HTML; a unit test compares the two.
+- Every page ends its footer with "Go to top" (Neel, 2026-12-28), because the pages are long. It is the `#top` entry in
+  `lib/site-links.ts` and lands on `<body id="top" tabindex="-1">`, so it needs no script and Tab starts again at the first link.
 - Titles, icons and social tags for every Next.js page: `lib/site-metadata.ts`. Theme before first paint: `lib/theme-script.ts`.
 - The theme button is a word in the header (`#theme`), never a floating box. On Next.js pages it turns the page over like a
   card with View Transitions and falls back to a plain switch.
@@ -377,6 +379,7 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
 
 - `app/(site)/writing` serves the static archive, section search index and articles. Keep the native radios and full server HTML working without scripts.
 - Add sentences and short parts in `content/writing-zooms.md` and register each drawing in `components/site/writing/scenes/index.tsx`. Search and reading share `articleSections` IDs. Test zooms, place keeping and scenes.
+- Colour follows the topic through `data-topic` and `--ln-tone` (mint, yellow, coral). Both themes colour the same parts: label, filter, lens, tape measure, dial and headings. Dark adds a glow behind each lens.
 
 ### Homepage
 

@@ -19,4 +19,6 @@ export const FOOTER_LINKS = [
   { href: '/projects', label: 'Projects' },
   { href: '/writing', label: 'Writing' },
   { href: '/speaking', label: 'Speaking' },
+  // On every page: <body id="top" tabIndex={-1}> takes the focus, so the next Tab starts at the first link again.
+  { href: '#top', label: 'Go to top' },
 ]
