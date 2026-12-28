@@ -19,7 +19,7 @@ function Table() {
     </div>
     <div className="ac-camera">
       <div className="ac-object ac-main">
-        <div className="ac-face ac-blue"><AceArt /><AceArt photo /><Skill i={0} /></div>
+        <div className="ac-face ac-blue"><AceArt /><Skill i={0} /></div>
         <div className="ac-face ac-back ac-plan"><Plan /></div>
         <Sides />
       </div>

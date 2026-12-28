@@ -354,6 +354,12 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
 - Unmatched addresses go through `app/(bazaar)/[...missing]/page.tsx`, because a global 404 needs a single root layout.
 - Facts about Neel used by `/about` live in `lib/about.ts`. His title is Technical Architect at Hashirai and Blockchain
   Architect at Tech Alchemy, never "Principal". The gold medal is shown without a rank.
+- On `/about`, the stage releases its pin during the final gather. Keep the ace face through the end and
+  leave the portrait on the homepage. The server sections `#facts` and `#move` live in `components/site/table/`.
+  Pass one UTC month to the career ruler. Keep the approved `STORY` after Work and take talk stills and posters
+  from `lib/talks.ts`. The six links own fixed hit areas while their faces move. The seventh card calls `flipTheme`.
+  Table grounds stay neutral at night. Match the blue, rim and gold to `ace.css` and check both palettes in
+  `__tests__/table.test.tsx`.
 
 ### Homepage
 

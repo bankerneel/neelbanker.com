@@ -37,7 +37,8 @@
 - Playwright: `test.use({ reducedMotion })` is ignored here; use `page.emulateMedia`. Playwright video needs ffmpeg (not installed); films were made from CDP screencast frames + Pillow.
 - Motion scope (Neel, 2026-09-27): light film on all pages except articles, `/resume` and anything next to a form; the footer end card is site chrome and plays everywhere.
 - Rolling counters caused CLS (centred digits slide as they grow): reserve the final width (`--w` in `ch`, tabular digits), grow from a fixed start, keep suffixes like "+" outside the rolling box.
-- One small photo does not justify `next/image` (~6 KB gz client JS on /about); a pre-sized WebP in a plain `img` is lighter.
+- Neel’s 2026-12-28 About review keeps the portrait on the homepage only. Keep the last ace and let the table
+  enter during the gather. Keep colour on the cards and use the softer night blue on neutral grounds.
 - A client component can hydrate after the header: e2e clicks on it need `waitForHydration(locator)` (e2e/helpers.ts), or they are lost.
 
 ## Hero systems (2026-11-22, PR 21)

@@ -9,8 +9,8 @@
 ## Now
 
 - **Zoom redesign (2026-12-27):** Neel picked the Zoom direction for the whole site and approved the homepage,
-  which is on `dev`. Next, one page at a time after his OK on each, in this order: `/about` (built, waiting for
-  his review), `/projects`, `/writing`,
+  which is on `dev`. Next, one page at a time after his OK on each, in this order: `/about` (career deal and closing hand rebuilt
+  2026-12-28, awaiting browser checks and Neel’s review), `/projects`, `/writing`,
   `/work-with-me`, `/resume`, `/speaking`, `/resources`, `/newsletter`, then the 404.
   `main` stays on Dream Bazaar until he approves. Open before release: confirm the SoluLab team size, a new
   Open Graph image and site title, and a decision on the newsletter form the old homepage carried.

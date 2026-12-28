@@ -137,11 +137,12 @@ export function mountAce(track: HTMLElement) {
     if (count.textContent !== total) count.textContent = total
     hint.style.visibility = !index && !hintTimer ? 'visible' : 'hidden'
 
+    stage.classList.toggle('ac-gather', id >= .93)
     const showMain = id < .395 || id >= .9755
     place(main, s.main, showMain)
     main.style.pointerEvents = id < .063 ? 'auto' : 'none'
-    const picture = id > .8 ? 1 : id > .25 ? 2 : 0
-    front.classList.toggle('ac-suit-0', picture === 2)
+    const picture = id > .25 && id < .8 ? 1 : 0
+    front.classList.toggle('ac-suit-0', picture === 1)
     faces.forEach((el, i) => el.style.display = picture === i ? '' : 'none')
     const flat = ease(id, .12, .204) * (1 - ease(id, .302, .371))
     shadow(0, s.main, showMain, flat * .18, .68 + .23 * flat)
@@ -225,7 +226,7 @@ export function mountAce(track: HTMLElement) {
     track.classList.toggle('ac-pin', pinned)
     view = { width, height, tops }
     offset = track.getBoundingClientRect().top + scrollY
-    distance = Math.max(1, track.offsetHeight - height)
+    distance = Math.max(1, track.offsetHeight - height * .34)
     const x = width < 900 ? width / 2 : width * .7275
     camera.style.perspective = Math.max(width, height) * 2.6 + 'px'
     camera.style.perspectiveOrigin = `${x}px ${height / 2}px`
@@ -341,12 +342,12 @@ export function mountAce(track: HTMLElement) {
   document.fonts?.addEventListener('loadingdone', measure, { signal })
   select(0, 0)
   select(1, 0)
-  track.style.setProperty('--screens',String(screens + 1))
+  track.style.setProperty('--screens',String(screens + .34))
   track.classList.add('ac-ready')
   measure()
   if (location.hash && pinned) {
     hash()
-    if (location.hash === '#facts') document.getElementById('facts')?.scrollIntoView()
+    if (location.hash === '#facts' || location.hash === '#move') document.querySelector(location.hash)?.scrollIntoView()
   }
   window.__ace = { seek: (beat, p) => go(typeof beat === 'number' ? beat : beats.findIndex(b => b.id === beat), p), state: () => state }
   return () => {
@@ -354,6 +355,7 @@ export function mountAce(track: HTMLElement) {
     cancelAnimationFrame(frame)
     clearTimeout(hintTimer)
     delete window.__ace
+    stage.classList.remove('ac-gather')
     track.classList.remove('ac-ready', 'ac-pin')
     track.style.removeProperty('--screens')
     copies.forEach(el => el.classList.remove('ac-live'))

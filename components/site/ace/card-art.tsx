@@ -7,13 +7,12 @@ function Index() {
   </>
 }
 
-export function AceArt({ photo = false }: { photo?: boolean }) {
+export function AceArt() {
   return <svg viewBox="0 0 280 400" fill="white" aria-hidden="true">
     <Index />
     <g transform="rotate(180 140 200)"><Index /></g>
-    {photo ? <image href="/home/img/neel.webp" x="30" y="90" width="220" height="220" preserveAspectRatio="xMidYMid slice" /> :
-      <path d="M140 78 226 164A53 53 0 0 1 151 239Q154 275 187 298H93Q126 275 129 239A53 53 0 0 1 54 164Z" />}
-    <rect x="119" y={photo ? 289 : 181} width="42" height="42" fill="var(--gold)" />
+    <path d="M140 78 226 164A53 53 0 0 1 151 239Q154 275 187 298H93Q126 275 129 239A53 53 0 0 1 54 164Z" />
+    <rect x="119" y="181" width="42" height="42" fill="var(--gold)" />
     <text x="140" y="375" fontSize="18" fontWeight="700" textAnchor="middle">Neel Banker</text>
   </svg>
 }

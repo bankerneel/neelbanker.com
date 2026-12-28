@@ -107,33 +107,65 @@ export const JOBS = [
     company: 'Hashirai',
     title: 'Technical Architect',
     note: 'I own system design and technical direction for a tamper-evident record of what AI agents did and why.',
-    dates: 'Apr 2026 to now',
+    start: '2026-04', end: null, color: 'blue',
   },
   {
     company: 'Tech Alchemy',
     title: 'Blockchain Architect',
     note: 'I work across frontend, backend, mobile, DevOps, AI and blockchain.',
-    dates: 'May 2024 to now',
+    start: '2024-05', end: null, color: 'ink',
   },
   {
     company: 'SoluLab',
-    title: 'Blockchain Team Lead and Senior Developer',
-    note: '40+ projects. Blockchain developer from Jul 2019, team lead from Apr 2021.',
-    dates: 'Jul 2019 to May 2024',
+    title: 'Blockchain developer', promotion: 'Blockchain Team Lead', fold: '2021-04',
+    note: '40+ projects',
+    start: '2019-07', end: '2024-05', color: 'green',
   },
 ] as const
 
 export const AWARDS = [
   { name: 'Best Team Lead of the Year', from: 'SoluLab', year: '2021' },
   { name: 'Best Team Lead of the Year', from: 'SoluLab', year: '2022' },
-  { name: 'Gold medal, MTech in Information Technology', from: 'Rai University', year: '' },
+  { name: 'Gold medal', from: 'MTech in Information Technology, Rai University', year: '' },
 ] as const
 
 export const EDUCATION = [
   {
     degree: 'MTech, Information Technology',
-    school: 'Rai University, Ahmedabad. I studied while working full time at SoluLab.',
-    dates: 'Oct 2021 to Nov 2023',
+    school: 'Rai University, Ahmedabad', note: 'I studied while working full time at SoluLab.',
+    start: '2021-10', end: '2023-11',
   },
-  { degree: 'BE, Information Technology', school: 'L J Institute of Engineering and Technology, Ahmedabad', dates: '2016 to 2019' },
+  { degree: 'BE, Information Technology', school: 'L J Institute of Engineering and Technology, Ahmedabad', start: '2016', end: '2019' },
+] as const
+
+export const TABLE = {
+  facts: 'Just the facts', work: 'Work', story: 'How I got here', awards: 'Awards', education: 'Education',
+  talks: 'Talks', watch: 'Watch the talk: ', now: 'now', to: ' to ',
+  contact: 'Write to me', email: 'neelhbanker@gmail.com', copy: 'Copy', copied: 'Copied',
+  reply: 'I usually reply within two business days.', location: 'Ahmedabad, India',
+  move: 'Your move',
+  intro: 'I’m open to technical architecture and engineering leadership roles. You can also hire me for a shorter job.',
+  day: 'This page has a night side.', night: 'You’re on the night side.',
+  turn: 'Turn it over', return: 'Turn it back to day',
+}
+
+export const RESUME = { name: 'Read my resume', href: '/resume' }
+export const MOVES = [
+  { name: 'Hire me for a role', line: 'Technical architecture and engineering leadership',
+    back: 'Open to roles anywhere, full-time or long-term. I reply within two business days.',
+    href: '/work-with-me#recruiters', color: 'blue', icon: 'case' },
+  { name: 'Book a call', line: '45 minutes, with written notes after',
+    back: 'Pick a time. I send a prep doc first, so the call starts with context.',
+    href: '/work-with-me#book', color: 'gold', icon: 'phone' },
+  { name: 'Architecture review', line: 'A written report and a 90-minute walkthrough',
+    back: 'Write to me first. I read your code, map the system and rank what to change.',
+    href: '/work-with-me#enquire', color: 'pink', icon: 'plan' },
+  { name: 'Smart contract audit', line: 'A written report, a call and a list of fixes',
+    back: 'Write to me before mainnet. I check access control, reentrancy, upgrades and oracles.',
+    href: '/work-with-me#enquire', color: 'mint', icon: 'lock' },
+  { name: 'Fractional CTO', line: 'A monthly retainer for a few startups',
+    back: 'A call every week and Slack in between. I take two to four clients at most.',
+    href: '/work-with-me#enquire', color: 'coral', icon: 'pie' },
+  { ...RESUME, line: 'My jobs, skills and education on paper', back: 'Send it to whoever is hiring.',
+    color: 'paper', icon: 'file' },
 ] as const
