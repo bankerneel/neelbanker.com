@@ -97,14 +97,14 @@ export function mountMap(root: HTMLElement) {
     panels.forEach((panel,i)=>{
       const order=phone.matches?i:panels.length-i-1
       playing.push(panel.animate([
-        {transform:'rotateX(-89deg)',transformOrigin:'top'},
-        {transform:'rotateX(0deg)',transformOrigin:'top'},
+        {transform:'scaleY(.02)',transformOrigin:'top'},
+        {transform:'scaleY(1)',transformOrigin:'top'},
       ],{...timing,delay:order*120,duration:280}))
       for(const front of panel.querySelectorAll<HTMLElement>('.ct-house:not([inert]) .ct-front')){
         // The final frame resolves the very same variable as the resting plane.
         playing.push(front.animate([
-          {transform:'rotateX(0deg)'},
-          {transform:'rotateX(calc(-1 * var(--angle)))'},
+          {transform:'scaleY(1)'},
+          {transform:'scaleY(calc(1 / cos(var(--angle))))'},
         ], {...timing,delay:940+order*145,duration:460}))
       }
     })
