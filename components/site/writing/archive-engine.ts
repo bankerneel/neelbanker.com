@@ -52,6 +52,7 @@ export function mountArchive(root:HTMLElement){
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(topic===b.value)))
     bar.querySelector('output')!.textContent=count+' of '+entries.length+' articles'
     bar.querySelector('p')!.hidden=count>0
+    bar.querySelector<HTMLElement>('.ln-clear')!.hidden=!topic && !q
     entries.forEach(({el},i)=>{
       const before=old[i]
       if(!before||el.hidden) return
@@ -132,7 +133,7 @@ function loupe(root:HTMLElement,calm:MediaQueryList,signal:AbortSignal){
     const done=Math.abs(tx-x)+Math.abs(ty-y)<.08
     if(done){x=tx;y=ty}
     hand.setAttribute('transform',`translate(${x} ${y})`)
-    letters.setAttribute('transform',`translate(${-6*x} ${-6*y})`)
+    letters.setAttribute('transform',`translate(${-2*x} ${-2*y})`)
     frame=done?0:requestAnimationFrame(move)
   }
   function aim(a=150,b=54){

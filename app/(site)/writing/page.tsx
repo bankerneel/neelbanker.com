@@ -31,7 +31,7 @@ export default function Writing(){
             <button key={value} value={value} aria-pressed={!value}>{name}</button>)}
         </div>
         <output aria-live="polite">{articles.length} of {articles.length} articles</output>
-        <button className="ln-clear">Clear</button>
+        <button className="ln-clear" hidden>Clear</button>
         <p hidden>No articles found. Try a shorter phrase or choose Everything.</p>
       </div>
       <section id="articles">

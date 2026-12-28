@@ -13,7 +13,7 @@
 .ln-find button{background:none;border:0;font-weight:700;padding:0 9px;min-height:44px}
 .ln-find button:is(:hover,[aria-pressed=true]){background:var(--ink);color:var(--bg)}
 .ln-find output{font-size:14px;min-width:110px;text-align:center}
-.ln-find .ln-clear{color:var(--acc);text-decoration:underline}
+.ln-find .ln-clear:not([hidden]){color:var(--acc);text-decoration:underline}
 .ln-find p{flex-basis:100%}
 @media(max-width:899px){
  .ln-find:not([hidden]){gap:3px;padding:5px 8px}

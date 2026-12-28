@@ -28,8 +28,8 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 const init=`(()=>{const z=location.hash?'full':new URLSearchParams(location.search).get('zoom')
 if(z==='sentence'||z==='short'){const el=document.getElementById('ln-'+z);if(el)el.checked=true}})()`
 
-function Closer({mode='full',text='Closer'}){
-  return <label role="button" tabIndex={0} htmlFor={'ln-'+mode}>{text}</label>
+function Closer({mode='full',text='Closer',about}:{mode?:string;text?:string;about?:string}){
+  return <label role="button" tabIndex={0} htmlFor={'ln-'+mode} aria-label={about && text+': '+about}>{text}</label>
 }
 
 export default async function Article({params}:Props){
@@ -73,11 +73,11 @@ export default async function Article({params}:Props){
           const part=parts.find(p=>p.heading===heading)
           return <section id={id} key={id}>
             {heading!=='Start' && <h2>{heading} <a href={'#'+id} aria-label={'Link to '+heading}>#</a></h2>}
-            {part && <div className="ln-short"><p><Inline text={part.text}/></p><Closer/></div>}
+            {part && <div className="ln-short"><p><Inline text={part.text}/></p><Closer about={heading==='Start'?'the opening in full':heading+' in full'}/></div>}
             <Prose body={body} section={id}/>
           </section>
         })}
-        {short && <div className="ln-short ln-end"><Closer text={'Read it in '+full.toLowerCase()}/></div>}
+        {short && <div className="ln-short ln-end"><Closer text={'Read it '+full.toLowerCase()}/></div>}
       </article>
       <aside className="ln-next">
         {[i-1,i+1].map(j=>all[j] && <div key={j}>

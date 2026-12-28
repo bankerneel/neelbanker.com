@@ -9,14 +9,12 @@ export default scene(328,416,<>
   {box(-10,369,630,209,blue)}{box(155,349,284,47,ink,16)}
   {line('M203 379H395L453 512 136 512Z',paper,5)}
   {line('M175 494h96m85 0h58','none',3)}
-  <g transform="translate(309 437)" stroke="none" fill={ink} fontFamily="JbmS" fontSize="4.6" textAnchor="middle">
+  <g transform="translate(309 437)" stroke="none" fill={ink} fontFamily="JbmS" fontSize="4.6">
     {repeat(8,i=>{
-      const r=6+5*i
-      const count=6*(i+2)
-      return repeat(count,j=>{
-        const a=(j/count-.5)*4.86
-        return <text transform={`translate(${r*Math.sin(a)} ${-1.15*r*Math.cos(a)}) rotate(${a*57.3})`}>{hex[(i+j)%16]}</text>
-      })
+      const r=6+5*i,x=.653*r,y=.871*r
+      const id='ln-ridge'+i
+      return <><path id={id} fill="none" d={`M${-x} ${y}A${r} ${1.15*r} 0 1 1 ${x} ${y}`}/>
+        <text letterSpacing="2.2"><textPath href={'#'+id} startOffset="1">{hex.repeat(5).slice(i,i+Math.round((4.86*r*1.07)/5))}</textPath></text></>
     })}
   </g>
 </>,55,225,301,419)

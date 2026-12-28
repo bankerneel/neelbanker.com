@@ -23,10 +23,10 @@
 .ln-sentence{font-size:clamp(23px,2vw,31px);line-height:1.38;letter-spacing:-.022em;text-wrap:pretty;margin-bottom:1.6em}
 .ln-closer,.ln-short{display:none}
 .ln-reader:is([data-mode=sentence],:not([data-mode]):has(#ln-sentence:checked)){
-  .ln-body{max-width:1440px}
+  .ln-body{max-width:1260px}
   .ln-body section{display:none}
   .ln-closer{display:block}
-  .ln-sentence{font-size:clamp(34px,5.35vw,76px);letter-spacing:-.045em;line-height:1.08;font-weight:700;text-wrap:balance;margin-bottom:32px}
+  .ln-sentence{font-size:clamp(34px,5vw,70px);letter-spacing:-.045em;line-height:1.08;font-weight:700;text-wrap:balance;margin-bottom:32px}
 }
 .ln-reader:is([data-mode=short],:not([data-mode]):has(#ln-short:checked)){
   .ln-short{display:block}
@@ -39,6 +39,7 @@
   .ln-ring{transform:rotate(60deg)}
 }
 .ln-body label{display:inline-block;min-height:44px;padding:9px 0;margin-right:16px;color:var(--acc);font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.ln-closer label{font-size:20px;font-weight:700}
 .ln-end label{font-size:26px;font-weight:700;margin-top:2em}
 .ln-body section{display:flow-root}
 .ln-reader :is(section,h3,a,pre,button,[tabindex]){scroll-margin-top:96px}

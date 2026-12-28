@@ -8,21 +8,21 @@ export function Loupe({articles}:{articles:ArticleMeta[]}){
     <defs>
       <clipPath id="ln-glass"><circle r="46"/></clipPath>
       <clipPath id="ln-letters">
-        <text transform="translate(-900 -324)" fontSize="600" y="516" letterSpacing="-45" fontFamily="HostS" fontWeight="800">Writing</text>
+        <text transform="translate(-300 -108)" fontSize="200" y="172" letterSpacing="-15" fontFamily="HostS" fontWeight="800">Writing</text>
       </clipPath>
     </defs>
     <g className="ln-hand" transform="translate(150 54)" stroke="var(--ink)" strokeWidth="5">
       <g transform="translate(4 5)" fill="var(--ink)">
-        <circle r="49"/><path d="M35 28L96 64" strokeWidth="19" strokeLinecap="round"/>
+        <circle r="49"/><path d="M35 28L84 57" strokeWidth="19" strokeLinecap="round"/>
       </g>
-      <path d="M38 30L96 64" strokeWidth="21" strokeLinecap="round"/>
-      <path d="M38 30L96 64" stroke="var(--ln-yellow)" strokeWidth="12" strokeLinecap="round"/>
-      <circle r="49" fill="var(--ln-blue)"/>
+      <path d="M38 30L84 57" strokeWidth="21" strokeLinecap="round"/>
+      <path d="M38 30L84 57" stroke="var(--ln-yellow)" strokeWidth="12" strokeLinecap="round"/>
+      <circle r="49" fill="var(--ln-ground)"/>
       <g stroke="none" clipPath="url(#ln-glass)">
         <g clipPath="url(#ln-letters)">
-          <rect x="-50" y="-50" width="100" height="100" fill="var(--ln-ink)"/>
-          {Array.from({length:17},(_,i)=><text key={i} x="-51" y={-44+i*6} fontFamily="HostS" fontWeight="700" fontSize="5.45"
-            letterSpacing="0" textLength="102" lengthAdjust="spacingAndGlyphs" fill="var(--ln-paper)">{run.slice(i*38,i*38+38)}</text>)}
+          <rect x="-50" y="-50" width="100" height="100" fill="var(--ink)"/>
+          {Array.from({length:22},(_,i)=><text key={i} x="-51" y={-46+i*4.6} fontFamily="HostS" fontWeight="700" fontSize="4.1"
+            letterSpacing="0" textLength="102" lengthAdjust="spacingAndGlyphs" fill="var(--bg)">{run.slice(i*50,i*50+50)}</text>)}
         </g>
       </g>
       <path d="M-37-14Q-31-32-13-37" stroke="var(--ln-yellow)" strokeWidth="3" fill="none" strokeLinecap="round"/>
