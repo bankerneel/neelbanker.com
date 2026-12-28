@@ -1,0 +1,34 @@
+---
+title: "Clean Code Shit: A Cleaner That Asks First"
+excerpt: "One Bash command for macOS and Linux that shows what fills a developer's disk, what each item would lose, and clears only the lines you confirm."
+stack: ["Bash", "Bats", "ShellCheck", "Docker", "Rust (2.0, in development)"]
+date: "2026-11-27"
+employer: "Personal"
+links:
+  - label: "Repo"
+    href: "https://github.com/bankerneel/cleancodeshit"
+  - label: "Site"
+    href: "https://cleancodeshit.app"
+---
+
+## Problem
+
+Package managers, build tools, browsers, AI agents and Docker quietly fill a disk with files that can be rebuilt. At SoluLab my scripts for bringing Fabric networks down left chaincode images, build caches and dangling containers behind. Years later I ran so many agents and subagents on one project that my laptop filled up.
+
+## Approach
+
+Start from `clean.sh`, the script I kept in my home folder, and make it ask. It scans the known places, reports real sizes with a risk badge on every item, shows a plan, then clears one item at a time and reports what each one freed.
+
+## Architecture
+
+- One Bash command that runs on bash 3.2, the version macOS ships, with no root
+- Every item is safe, caution or danger. Danger items and stale project folders are never in a preset
+- A standard plan takes `y` or `yes`. If data could be lost, only `yes` typed in full counts, and a blank or failed answer is a no
+- `--list` and `--dry-run` never change anything, and `--yes` refuses danger items, so a scheduled run can't wipe a volume
+- Every cleaning run writes a private log
+
+## Outcome
+
+- Version 1.1.0 was the first public release, in November 2026, and 1.5.0 followed in December
+- Released with checksums and GitHub attestations that say which workflow run built each file
+- Version 2.0 is a desktop app for Windows, macOS and Linux, in Rust. It is still in development

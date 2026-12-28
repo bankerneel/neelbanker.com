@@ -1,6 +1,6 @@
 # States
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 ## File Purpose
 
@@ -9,6 +9,8 @@ Last updated: 2026-12-27
 - `ROADMAP.md`: prioritized next work
 
 ## Status
+
+- The Projects map and 22 static stories now use Zoom. The map has 38 places including Hashirai and 15 external studies. Review the arrival, phone strip and room perspective in a browser before release.
 
 The main site surfaces have gone through a broad UX/content refinement pass.
 Core routes now feel substantially more consistent, lighter, and more editorial than the earlier baseline.

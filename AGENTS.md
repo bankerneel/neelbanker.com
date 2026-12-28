@@ -167,7 +167,7 @@ Migration status: every page is on the new system (completed 2026-09-27 on `dev`
   `text-dm-ink-soft` directly on a coloured band.
 - Measured contrast on bands: lowest is dark blueprint 4.77:1; night 12.2 / 15.6, butter 9.4 / 7.5.
 - Used on `/` (night: selected work, panel: notebook, butter: themes + hiring, sky: how I work), `/about`
-  (experience, recognition, capabilities), `/projects` (archive, SoluLab case studies), `/work-with-me` (recruiters).
+  (experience, recognition, capabilities), `/work-with-me` (recruiters).
 
 ### Page header pattern
 
@@ -203,7 +203,7 @@ them. framer-motion was removed — don't reintroduce it. The old `FadeUp` / `co
 (2026-09-27): it hid content until hydration. Use the film's vocabulary below instead.
 
 **Where motion goes (Neel's do / don't, 2026-09-27):**
-- **Do** — `/` (the full film) and a lighter set on `/about`, `/projects`, `/work-with-me`, `/writing`, `/resources`,
+- **Do** — `/` (the full film) and a lighter set on `/about`, `/work-with-me`, `/writing`, `/resources`,
   `/speaking`, `/newsletter`: `PageIntro motion` (arch rises, sun drops, kicker pops, h1 slams in, wall settles,
   `hook-deal-any` lists are dealt), `FilmProgress`, title `sd-slam` + `Scribbled` underlines, night bands with
   `spotlight`, `rv-*` / `sd-*` card entrances, the living sky (`data-sky-window` sections), `<MotionStage />`.
@@ -361,6 +361,14 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
   Table grounds stay neutral at night. Match the blue, rim and gold to `ace.css` and check both palettes in
   `__tests__/table.test.tsx`.
 
+### Projects in Zoom
+
+- `app/(site)/projects` serves the paper map and static story routes. Add each new MDX slug to
+  `lib/city.ts` in street order with a sign in `components/site/city/objects.tsx`. House numbers follow that order.
+- `lib/project-sections.ts` counts floors outside code fences. The server renders each room, the map and the full index.
+  Keep filters and motion in the city engines, with still layouts for reduced motion. Test both sides in `__tests__/city.test.tsx`.
+- DocTrace has a local story. Other SoluLab studies link out without dates. Hashirai links out with the label “now”.
+
 ### Homepage
 
 **The homepage at `/` is the Zoom page in `public/home/` (2026-12-27).** It has its own look (Host Grotesk and
@@ -403,7 +411,6 @@ The rest of this section describes the previous homepage, kept at `/home-film-pr
 - Do not duplicate contact validation rules separately in the form and API when `lib/contact-schema.ts` can be shared
 - Do not call Resend Audience API without checking `NEWSLETTER_AUDIENCE_ID`
 - Do not interpolate user input into HTML without `escapeHtml()`
-- Do not add `getProjectBySlug` — projects page is list-only (YAGNI)
 - Do not put Cal.com embed bootstrapping directly inside `app/work-with-me/page.tsx`; keep it inside the client component
 - Do not remove or bypass the Husky pre-commit lint hook without a strong reason
 - Do not remove or bypass the Husky pre-commit typecheck without a strong reason

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getAllArticleMeta } from '@/lib/mdx'
+import { getAllArticleMeta, getAllProjectMeta } from '@/lib/mdx'
 
 const BASE = 'https://neelbanker.com'
 
@@ -23,5 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...staticRoutes, ...articleRoutes]
+  return [...staticRoutes, ...articleRoutes, ...getAllProjectMeta().map(({ slug, date }) => ({
+    url: `${BASE}/projects/${slug}`, lastModified: new Date(date), priority: 0.7,
+  }))]
 }
