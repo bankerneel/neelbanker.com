@@ -14,7 +14,7 @@ export function HouseDrawing({place:p}:{place:Place}){
   const awning=-wall+43+(p.floors-1)*19+2
   const stripes=d.wide?14:8, stripe=(w-8)/stripes
   return <svg className="ct-drawing" viewBox={`${d.box.x} ${d.box.y} ${d.box.w} ${d.box.h}`} aria-hidden="true" data-shape={shape} data-wide={d.wide?"":undefined}>
-    <path className="ct-shadow" d={path([[w-2,0],[w+depth-2,-rise],[w+depth+16,-rise],[w+16,0]])}/>
+    <path className="ct-shadow" d={path([[w-2,0],[w+depth-2,-rise],[w+depth+10,-rise],[w+10,0]])}/>
     {d.planes.map((plane,i)=><path key={i} className="ct-plane" data-face={plane.face} d={path(plane.points)}/>)}
     {d.scaffold>0 && <Scaffold w={w} wall={wall} height={d.scaffold} depth={depth} rise={rise}/>}
     <path className="ct-wall" d={path(d.outline)}/>
@@ -27,7 +27,7 @@ export function HouseDrawing({place:p}:{place:Place}){
       {d.floors.map((row,i)=><g key={i} data-floor="">
         {shape==='chains' && <path className="ct-link" d={`M${row[0].x} ${row[0].y+6}H${row[row.length-1].x}`}/>}
         {row.map((b,j)=><rect key={j} x={+b.x.toFixed(2)} y={b.y} width={+b.w.toFixed(2)} height={b.h} rx={shape==='chains'?2:0} opacity={b.dim?.45:undefined}/>)}
-        {shape==='tools' && <path className="ct-slats" d={Array.from({length:Math.floor((w-36)/12)},(_,k)=>`M${20+k*12} ${row[0].y+12}l5 -12`).join('')}/>}
+        {shape==='tools' && <path className="ct-slats" d={Array.from({length:Math.round((w-24)/12)-1},(_,k)=>`M${12+(k+1)*(w-24)/Math.round((w-24)/12)-2.5} ${row[0].y+12}l5 -12`).join('')}/>}
       </g>)}
       {shop && <g data-floor="">
         {[[9,doorX-5],[doorX+door.w+5,w-9]].map(([a,b])=><rect key={a} x={a} y={-20} width={b-a} height={14}/>)}
@@ -43,8 +43,10 @@ export function HouseDrawing({place:p}:{place:Place}){
     <g className="ct-door"><rect x={doorX} y={-door.h} width={door.w} height={door.h}/><text x={w/2} y={-door.h/2+4.6} fontSize="13">{p.number}</text></g>
     {object && <g className="ct-sign">
       {shape==='tools' && <path className="ct-post" d={`M${middle.x-26} ${middle.y}V${-wall-rise/2}M${middle.x+26} ${middle.y}V${-wall-rise/2}`}/>}
-      <path className="ct-post" d={`M${middle.x-17*object.scale} ${middle.y}V${object.center}M${middle.x+17*object.scale} ${middle.y}V${object.center}`}/>
-      <path className="ct-rail" d={`M${middle.x-32*object.scale} ${middle.y}H${middle.x+32*object.scale}`}/>
+      {object.posts && <>
+        <path className="ct-post" d={`M${middle.x-17*object.scale} ${middle.y}V${object.center}M${middle.x+17*object.scale} ${middle.y}V${object.center}`}/>
+        <path className="ct-rail" d={`M${middle.x-32*object.scale} ${middle.y}H${middle.x+32*object.scale}`}/>
+      </>}
       <g transform={`translate(${object.x.toFixed(2)} ${object.y.toFixed(2)}) scale(${object.scale.toFixed(3)})`}><ObjectParts name={p.sign!}/></g>
     </g>}
     <path className="ct-focus" d={path([[0,0],[0,-wall],[depth,-wall-rise],[w+depth,-wall-rise],[w+depth,-rise],[w,0]])}/>

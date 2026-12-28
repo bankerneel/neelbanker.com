@@ -138,8 +138,8 @@ it('stands every building on its own plot without touching a neighbour, a road o
       return {name:p.name,left:x-(d.w+d.depth)/2,right:x+(d.w+d.depth)/2,bottom:up,top:up-d.box.y}
     })
     for(const a of spots){
-      expect(a.left,a.name).toBeGreaterThan(s.at(0,0))
-      expect(a.right,a.name).toBeLessThan(s.at(1,0))
+      expect(a.left,a.name).toBeGreaterThan(s.at(0,s.band/2))
+      expect(a.right,a.name).toBeLessThan(s.at(1,s.band/2))
       expect(a.bottom).toBeGreaterThan(road)
       expect(a.top,a.name).toBeLessThan(bandOf(s.street)+road)
       for(const b of spots) if(a!==b)

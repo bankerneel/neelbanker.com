@@ -80,7 +80,9 @@ export function drawing(p:Pick<Place,'name'|'company'|'street'|'floors'|'sign'|'
   const middle={x:w/2+depth/2,y:deck-rise/2}
   const scale=(p.name==='DocTrace'?96:wide?112:84)/120
   const foot=feet[p.name]??111
-  const object=p.sign?{scale,x:middle.x-60*scale,y:middle.y-8-foot*scale,top:middle.y-8-foot*scale+4*scale,center:middle.y-8-(foot-72)*scale}:undefined
+  // A crane stands on its deck. Everything else is bolted to the roof on two short posts.
+  const lift=shape==='site'?0:8
+  const object=p.sign?{scale,posts:lift>0,x:middle.x-60*scale,y:middle.y-lift-foot*scale,top:middle.y-lift-foot*scale+4*scale,center:middle.y-lift-(foot-72)*scale}:undefined
   const floors:Box[][]=[]
   const inset=shape==='wallets'?18:shape==='ai'?6:10
   for(let row=0;row<p.floors;row++){
@@ -94,7 +96,7 @@ export function drawing(p:Pick<Place,'name'|'company'|'street'|'floors'|'sign'|'
     else if(shape==='ai') floors.push(rowOf(inset,w-inset,y,wide?15:12,17,2,seed))
     else floors.push(rowOf(inset,w-inset,y,wide?13:9,12,6,seed))
   }
-  const lines=nameLines(p.name,size,w-12)
+  const lines=nameLines(p.name,size,w-8)
   const top=object?object.top:Math.min(...roof.map(r=>r[1]))-rise
   return {shape,wide,w,depth,rise,wall,roof,outline,planes,scaffold,middle,object,floors,lines,size,
     box:{x:-3,y:top-3,w:w+depth+6,h:3-top+3}}
@@ -131,6 +133,19 @@ const shares:Record<string,[number,number][]>={
   other:[[0,.59],[.61,1]],
 }
 export const districtShares=(street:string,count:number):[number,number][]=>count===1?[[0,1]]:shares[street]??shares.other
+
+/** Whole dashes for the free stretches of a road, so none is cut by a name or a car. */
+export function dashes(from:number, to:number, taken:[number,number][]){
+  const line:[number,number][]=[], long=30, gap=22
+  let start=from
+  for(const [a,b] of [...taken.toSorted((m,n)=>m[0]-n[0]),[to,to]] as [number,number][]){
+    const free=a-start, n=Math.floor((free-gap)/(long+gap))
+    const pad=(free-n*(long+gap)+gap)/2
+    for(let i=0;i<n;i++) line.push([start+pad+i*(long+gap),long])
+    start=Math.max(start,b)
+  }
+  return line
+}
 
 /** The middle of a building and its distance above the bottom of the street's section. */
 export function stand(places:Place[], p:Place, at:(share:number,down:number)=>number){

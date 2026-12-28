@@ -106,7 +106,7 @@
 .ct-plotland[data-plot=hashirai]{fill:#cedfff}
 [data-theme=dark] .ct-plotland[data-plot=hashirai]{fill:#151e31}
 .ct-under{fill:var(--ct-shade)}
-.ct-dashes{fill:none;stroke:var(--ct-line);stroke-width:3;stroke-dasharray:30 22}
+.ct-dashes{fill:none;stroke:var(--ct-line);stroke-width:3}
 .ct-edge{fill:none;stroke:var(--ct-line);stroke-width:4;stroke-linecap:square}
 .ct-traffic{stroke:#101116;stroke-width:2.5;stroke-linejoin:round}
 .ct-traffic circle{fill:#101116}
@@ -118,6 +118,7 @@
 [data-theme=dark] .ct-park{stroke:#8d94a5}
 [data-theme=dark] .ct-park circle{fill:#1f5b4c}
 .ct-trunk,.ct-bench{fill:none}
+.ct-trunk{stroke-width:4}
 
 .ct-street{position:relative}
 .ct-street h2{font:600 26px/1 JbmS,monospace;letter-spacing:-.04em}
@@ -135,8 +136,6 @@
   /* One unit of the drawing. The whole map grows and shrinks together. */
   .ct-street{--u:calc(100cqw / 1290);height:calc(var(--h) * var(--u))}
   .ct-street>h2,.ct-district>strong{position:absolute;left:calc(var(--x) * var(--u));bottom:0;margin:0;line-height:calc(46 * var(--u));height:calc(46 * var(--u));display:flex;align-items:center;white-space:nowrap}
-  .ct-street>h2:before,.ct-district>strong:before{content:"";position:absolute;inset:calc(8 * var(--u)) -14px;background:var(--ct-road);z-index:-1}
-  .ct-street>h2,.ct-district>strong{isolation:isolate}
   .ct-street>h2{font-size:calc(24 * var(--u))}
   .ct-district>strong{font-size:calc(27 * var(--u))}
   .ct-house{position:absolute;left:calc(var(--x) * var(--u));bottom:calc(var(--up) * var(--u));width:calc(var(--w) * var(--u))}
