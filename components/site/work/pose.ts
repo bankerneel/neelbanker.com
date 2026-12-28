@@ -29,3 +29,18 @@ export function camera(p:ReturnType<typeof pose>, turn=0) {
 export function plate({y,z}:{y:number,z:number}) {
   return `translate3d(0,${y}em,${z}em)`
 }
+
+// The call occupies y=35..370 including the ringing handset. Ease back to
+// the full 440 units before the other scenes enter. The panel rises by offset.
+export function fitArt(width:number, height:number, offset:number) {
+  const intro = Math.min(1,offset/180)
+  const scale = Math.min(width/600, Math.max(0,height-offset)/(440-70*intro))
+  return {scale, shift: -offset/2 + 15*intro*scale}
+}
+
+export function project(p:ReturnType<typeof pose>, x:number, y:number, z:number) {
+  const yaw = p.yaw*Math.PI/180, pitch = p.pitch*Math.PI/180
+  const u = x*Math.cos(yaw)-z*Math.sin(yaw)
+  const v = y*Math.cos(pitch)+(x*Math.sin(yaw)+z*Math.cos(yaw))*Math.sin(pitch)
+  return [p.x+u*p.zoom,p.y+v*p.zoom]
+}

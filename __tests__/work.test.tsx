@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import Work, {metadata} from '@/app/(site)/work-with-me/page'
 import { ContactForm } from '@/components/site/work/form'
-import { pose, thickness } from '@/components/site/work/pose'
+import { fitArt, pose, project, thickness } from '@/components/site/work/pose'
 import { mountWork } from '@/components/site/work/engine'
 import { Badge } from '@/components/site/work/badge'
 import { services, serviceOption, work } from '@/lib/work'
@@ -112,12 +112,7 @@ it('opens only the blockchain drawer, separates the review and closes up for mon
     }
   }
   for (let n=0;n<=300;n++) {
-    const {plates,pitch,yaw,zoom,y} = pose(n/100)
-    const radians = Math.PI/180
-    const depth = 122*Math.sin(yaw*radians)+71*Math.cos(yaw*radians)
-    const height = (16-plates[0].y)*Math.cos(pitch*radians)+depth*Math.sin(pitch*radians)
-    expect(y-height*zoom).toBeGreaterThan(0)
-    expect(y+height*zoom).toBeLessThan(440)
+    const {plates} = pose(n/100)
     for (let i=1;i<6;i++) expect(plates[i].y-plates[i-1].y).toBeGreaterThan(thickness)
   }
 })
@@ -176,3 +171,53 @@ it('keeps the arrival swing bounded even when frame timestamps go backwards', ()
     expect(Math.abs(angle)).toBeLessThanOrEqual(.16)
   }
 })
+
+// Screen-space outlines including strokes for the call, checks, notes and desk.
+const overlays = [
+  [[12,35],[408,372]],
+  [[0,338],[600,437]],
+  [[33,69],[590,379]],
+  [[404,4],[597,60],[137,321],[401,433]],
+]
+
+function bounds(t:number, turn=0) {
+  const p = pose(t)
+  p.yaw += turn
+  const points = [...(overlays[t] ?? [])]
+  for (const {y,z} of p.plates)
+    for (const x of [-122,122]) for (const h of [-16,16]) for (const d of [-71,71])
+      points.push(project(p,x,y+h,z+d))
+  // The tabletop has a hard shadow offset by 14 and 12 in local coordinates.
+  for (const x of [-179,193]) for (const z of [-111,123])
+    points.push(project(p,x,p.plates[5].y+23,z))
+  const xs = points.map(([x])=>x), ys = points.map(([,y])=>y)
+  return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]
+}
+
+it('keeps projected corners, extended drawer and props inside the 600 by 440 drawing',()=>{
+  for (let frame=0; frame<=300; frame++) {
+    const t = frame/100
+    for (const turn of [-7,0,7]) {
+      const [left,right,top,bottom] = bounds(t,turn*pose(t).scenes[2])
+      expect(Math.min(left,600-right,top,440-bottom)).toBeGreaterThanOrEqual(0)
+    }
+  }
+})
+
+it.each([[1440,813],[1366,700],[1280,720],[1536,730],[1440,900]])(
+  'fits above the dial at %i x %i during intro and pin', (w,h)=>{
+    const width = w*.56-27
+    const height = h-14-30-24-16-(h<=840 ? 98 : 182)
+    for (const stop of [0,1,2,3]) {
+      const [left,right,top,bottom] = bounds(stop)
+      for (const offset of stop ? [0] : [0,90,180,300,360]) {
+        const {shift,scale} = fitArt(width,height,offset)
+        expect(scale).toBeGreaterThan(0)
+        expect(width/2+(left-300)*scale).toBeGreaterThanOrEqual(0)
+        expect(width/2+(right-300)*scale).toBeLessThanOrEqual(width)
+        expect(height/2+shift+(top-220)*scale).toBeGreaterThanOrEqual(0)
+        expect(height/2+shift+(bottom-220)*scale).toBeLessThanOrEqual(height-offset)
+      }
+    }
+  }
+)
