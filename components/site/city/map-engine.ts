@@ -1,4 +1,4 @@
-import { clamp, matches, tilt, type Filter } from './geometry'
+import { matches, type Filter } from './geometry'
 
 export function mountMap(root: HTMLElement) {
   const controller = new AbortController()
@@ -16,7 +16,7 @@ export function mountMap(root: HTMLElement) {
   const lots = Array.from(sheet.querySelectorAll<HTMLAnchorElement>('.ct-house')).map(link=>{
     const row = document.getElementById('row-'+link.id)!
     const {company='', tags='', search=''} = row.dataset
-    return {link, row, company, tags, search, front:link.querySelector<HTMLElement>('.ct-front')!, y:0}
+    return {link, row, company, tags, search, front:link.querySelector<HTMLElement>('.ct-front')!}
   })
   const tip = document.createElement('div')
   tip.className='ct-tip'
@@ -73,7 +73,6 @@ export function mountMap(root: HTMLElement) {
     if(e.key==='Escape'){ toggle.setAttribute('aria-expanded','false'); if(phone.matches) toggle.focus() }
   },{signal})
 
-  let top=0, height=0, raf=0, angle=49
   let playing:Animation[]=[]
   // Server HTML is upright without script. Only animate a sheet that was
   // marked before paint. An expired fallback must never rewind the scene.
@@ -89,51 +88,24 @@ export function mountMap(root: HTMLElement) {
   function openMap(){
     arrived=true
     if(!marker?.hasAttribute('data-fold')) return settle()
-    const timing={duration:560, delay:530, fill:'backwards', easing:'cubic-bezier(.2,.72,.22,1)'} as const
-    if(!phone.matches) playing.push(sheet.animate([
-      {transform:'perspective(16000px) rotateX(0deg) scale(.65)'},
-      {transform:`perspective(16000px) rotateX(${angle}deg) scale(1)`},
-    ],timing))
+    // The sheet folds open away from you, then the buildings stand up off it, nearest street last.
     panels.forEach((panel,i)=>{
       const order=phone.matches?i:panels.length-i-1
       playing.push(panel.animate([
-        {transform:'scaleY(.02)',transformOrigin:'top'},
-        {transform:'scaleY(1)',transformOrigin:'top'},
-      ],{...timing,delay:order*120,duration:280}))
-      for(const front of panel.querySelectorAll<HTMLElement>('.ct-house:not([inert]) .ct-front')){
-        // The final frame resolves the very same variable as the resting plane.
-        playing.push(front.animate([
-          {transform:'scaleY(1)'},
-          {transform:'scaleY(calc(1 / cos(var(--angle))))'},
-        ], {...timing,delay:940+order*145,duration:460}))
-      }
+        {transform:'perspective(1400px) rotateX(-86deg)',transformOrigin:'top'},
+        {transform:'perspective(1400px) rotateX(0deg)',transformOrigin:'top'},
+      ],{fill:'backwards',easing:'cubic-bezier(.2,.72,.22,1)',delay:order*110,duration:380}))
+      Array.from(panel.querySelectorAll<HTMLElement>('.ct-house:not([inert]) .ct-front')).forEach((front,n)=>{
+        playing.push(front.animate([{transform:'scaleY(0)'},{transform:'scaleY(1.06)',offset:.7},{transform:'scaleY(1)'}],
+          {fill:'backwards',easing:'ease-out',delay:460+order*130+n*22,duration:460}))
+      })
     })
     marker.removeAttribute('data-fold')
     Promise.all(playing.map(a=>a.finished)).then(settle,()=>{})
   }
-  function draw(){
-    raf=0
-    const y=scrollY+innerHeight/2
-    if(!calm.matches && !dive){
-      if(phone.matches){
-        for(const lot of lots) if(Math.abs(lot.y-y)<innerHeight) lot.link.style.setProperty('--angle',9+clamp((lot.y-y)/innerHeight)*7+'deg')
-      } else {
-        angle=tilt((y-top-height/2)*2/height)
-        frame.style.setProperty('--angle',angle+'deg')
-      }
-      if(!arrived && top<scrollY+innerHeight && top+height>scrollY) openMap()
-    }
-  }
-  function measure(){
-    top=frame.getBoundingClientRect().top+scrollY
-    height=frame.offsetHeight
-    frame.style.removeProperty('--angle')
-    for(const lot of lots) lot.link.style.removeProperty('--angle')
-    for(const lot of lots){
-      if(phone.matches) lot.y=lot.link.getBoundingClientRect().top+scrollY+lot.link.offsetHeight/2
-    }
-    cancelAnimationFrame(raf)
-    draw()
+  function look(){
+    const box=frame.getBoundingClientRect()
+    if(!arrived && !calm.matches && box.top<innerHeight && box.bottom>0) openMap()
   }
   function mark(){
     const slug=location.hash.slice(1)
@@ -185,6 +157,8 @@ export function mountMap(root: HTMLElement) {
       if(!frame.animate || link.target || calm.matches || e.button || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return
       e.preventDefault()
       reset()
+      // A mouse press must not leave a frame around the building when you come back.
+      if(e.detail) link.blur()
       // Keep the camera fixed to the viewport. Only the selected facade grows
       // beyond the viewport, so the zoom cannot change document scroll extents.
       const box=front.getBoundingClientRect()
@@ -216,23 +190,23 @@ export function mountMap(root: HTMLElement) {
     },{signal})
   }
   if(calm.matches || location.hash || scrollY>0 || !sheet.animate) settle()
-  measure()
+  look()
   mark()
-  const resize=new ResizeObserver(measure)
+  const resize=new ResizeObserver(look)
   resize.observe(frame)
   resize.observe(bar)
   window.addEventListener('scroll',()=>{
     tip.hidden=true
     if(playing.length) settle()
-    if(!raf && !calm.matches) raf=requestAnimationFrame(draw)
+    else look()
   },{passive:true,signal})
-  window.addEventListener('resize',()=>{settle();measure();tip.hidden=true},{signal})
+  window.addEventListener('resize',()=>{settle();tip.hidden=true},{signal})
   window.addEventListener('pointerdown',()=>{settle();reset()},{signal,capture:true})
   window.addEventListener('keydown',e=>{settle();if(e.key==='Escape') reset()},{signal})
   window.addEventListener('hashchange',mark,{signal})
   window.addEventListener('popstate',read,{signal})
   window.addEventListener('pagehide',reset,{signal})
-  window.addEventListener('pageshow',e=>{if(e.persisted){reset();read();measure()}},{signal})
-  calm.addEventListener('change',()=>{reset();settle();measure()},{signal})
-  return ()=>{controller.abort();resize.disconnect();cancelAnimationFrame(raf);reset();settle();tip.remove();bar.hidden=true}
+  window.addEventListener('pageshow',e=>{if(e.persisted){reset();read()}},{signal})
+  calm.addEventListener('change',()=>{reset();settle()},{signal})
+  return ()=>{controller.abort();resize.disconnect();reset();settle();tip.remove();bar.hidden=true}
 }

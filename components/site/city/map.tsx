@@ -1,62 +1,65 @@
 import type { CSSProperties } from 'react'
 import { companies, destination, quarter, type Place } from '@/lib/city'
-import { ObjectSign } from './objects'
-import { plane, streetHeight } from './geometry'
+import { bandOf, districtShares, drawing, ground, lane, laneTop, road, sheetWidth, stand } from './geometry'
+import { HouseDrawing } from './house'
 
-export function House({ place:p, here=false }: {place:Place;here?:boolean}) {
-  const box=plane(p)
-  const shape=p.company==='hashirai'?'site':p.sign?p.kinds[0]:['gable','flat','steps'][p.number%3]
+export function House({ place:p, here=false, spot }: {place:Place;here?:boolean;spot?:{x:number;up:number}}) {
+  const d=drawing(p)
   const Tag=here?'div':'a'
   return <Tag className="ct-house" id={p.slug} data-company={p.company} {...(here?{'aria-current':'page' as const}:destination(p))}
-    aria-label={here?undefined:p.name}>
+    aria-label={here?undefined:p.name}
+    style={{'--w':d.box.w,...(spot && {'--x':+(spot.x-d.w/2+d.box.x).toFixed(1),'--up':spot.up-3})} as CSSProperties}>
     <span className="ct-lot">
-      <span className="ct-front" data-shape={shape} style={{
-        '--wall-height':box.wall+'px','--roof':box.roof+'px','--sign':box.sign+'px','--side':box.side+'px',
-      } as CSSProperties}>
-        {p.sign && <ObjectSign name={p.sign}/>}
-        <span className="ct-roof" aria-hidden="true"/>
-        <span className="ct-wall">
-          <b>{p.name.split('.').map((word,i)=>i?<span key={i}>.<wbr/>{word}</span>:word)}</b>
-          <span className="ct-windows" aria-hidden="true">
-            {Array.from({length:p.floors},(_,i)=><i key={i}/>)}
-          </span>
-          <span className="ct-door" aria-hidden="true">{p.number}</span>
-        </span>
-      </span>
+      <svg className="ct-plot" viewBox={`0 0 ${d.box.w} 24`} aria-hidden="true"><path d={`M4 21L${d.depth+4} 3H${d.box.w-3}L${d.w+3} 21Z`}/></svg>
+      <span className="ct-front"><HouseDrawing place={p}/></span>
     </span>
     <span className="ct-note">{here && <em>You are here</em>}{p.description}<strong>{[companies[p.company],p.year].filter(Boolean).join(', ')}</strong></span>
   </Tag>
 }
 
-function StreetLife({street}:{street:string}){
-  return <svg className="ct-life" aria-hidden="true" viewBox="0 0 160 48" stroke="#101116" strokeWidth="3" fill="none">
-    {street==='2026'?<>
-      <rect x="7" y="5" width="110" height="31" rx="7" fill="#ff7a5c"/>
-      <path fill="white" d="M15 11H80V24H15ZM89 11H110V34H89ZM31 11V24M47 11V24M63 11V24"/>
-      <circle cx="26" cy="37" r="7" fill="#101116"/><circle cx="76" cy="37" r="7" fill="#101116"/>
-    </>:street==='2025'?<>
-      <path fill="#ffda29" d="M15 11H92V24H15ZM12 29H95V36H12ZM24 36V45M83 36V45"/>
-      <path stroke="currentColor" d="M112 6H138V42H112ZM112 24H138M125 6V42"/>
-    </>:<>
-      <g stroke="currentColor"><circle cx="23" cy="31" r="13"/><circle cx="83" cy="31" r="13"/>
-      <path d="M23 31L41 12 52 31H23M52 31L73 12H41M83 31L68 4H80M32 10H47"/></g>
-    </>}
-    <path stroke="currentColor" d="M149 43V12M140 43H158"/><circle cx="149" cy="10" r="8" fill="#ffda29"/>
+type Section=ReturnType<typeof ground>[number]
+function Ground({section:s,districts}:{section:Section;districts:string[]}){
+  const shape=(...points:[number,number][])=>'M'+points.map(([share,y])=>`${s.at(share,y).toFixed(1)} ${y}`).join('L')+'Z'
+  const middle=s.band+road/2
+  const right=(y:number)=>s.at(1,y)
+  return <svg className="ct-ground" viewBox={`0 0 ${sheetWidth} ${s.height}`} aria-hidden="true">
+    <path className="ct-under" d={`M${right(0)} ${s.first?10:0}L${right(0)+9} ${s.first?10:0}L${right(s.height)+9} ${s.height+(s.last?9:0)}${s.last?`H${s.at(0,s.height)+9}V${s.height}`:''}H${right(s.height)}Z`}/>
+    <path className="ct-road" d={shape([0,0],[1,0],[1,s.height],[0,s.height])}/>
+    {districtShares(s.street,districts.length).map(([from,to],i)=><path key={i} className="ct-plotland" data-plot={districts[i]} d={shape([from,0],[to,0],[to,s.band],[from,s.band])}/>)}
+    {s.street===quarter && <path className="ct-road ct-lane" d={shape([.163,laneTop],[1,laneTop],[1,laneTop+lane],[.163,laneTop+lane])}/>}
+    <path className="ct-dashes" d={`M${s.at(.03,middle)} ${middle}H${s.at(.985,middle)}`}/>
+    <path className="ct-edge" d={`M${s.at(0,0)} 0L${s.at(0,s.height)} ${s.height}M${right(0)} 0L${right(s.height)} ${s.height}${s.first?`M${s.at(0,0)} 0H${right(0)}`:''}${s.last?`M${s.at(0,s.height)} ${s.height}H${right(s.height)}`:''}`}/>
+    {s.street in vehicles && <g transform={`translate(${s.at(.46,middle)} ${s.band+5})`}>{vehicles[s.street]}</g>}
+    {s.street==='2024' && <g transform={`translate(${s.at(.835,s.band-13)} ${s.band-13})`}><Park/></g>}
   </svg>
+}
+
+// Traffic keeps to the road and stands on its wheels.
+const vehicles:Record<string,React.ReactNode>={
+  '2026':<g className="ct-traffic">
+    <rect x="0" y="0" width="104" height="30" rx="7" fill="#ff7a5c"/>
+    <path fill="#fff" d="M8 6H70V18H8ZM80 6H98V29H80ZM24 6V18M39 6V18M55 6V18"/>
+    <circle cx="20" cy="30" r="6.5"/><circle cx="68" cy="30" r="6.5"/>
+  </g>,
+  '2025':<g className="ct-traffic">
+    <path fill="#70f1bf" d="M0 4H46V30H0Z"/><path fill="#ffda29" d="M46 11H61L70 21V30H46Z"/><path fill="#fff" d="M51 15H59L64 21H51Z"/>
+    <circle cx="14" cy="30" r="6.5"/><circle cx="56" cy="30" r="6.5"/>
+  </g>,
+  '2024':<g className="ct-traffic ct-bike"><circle cx="12" cy="25" r="10"/><circle cx="58" cy="25" r="10"/>
+    <path d="M12 25L25 9 34 25H12M34 25L50 9H25M58 25L47 5H55M20 7H30"/></g>,
 }
 
 function Park() {
-  return <svg className="ct-park" aria-hidden="true" viewBox="0 0 240 130" fill="none" stroke="currentColor" strokeWidth="3">
-    <path strokeDasharray="6 6" d="M0 115H90Q120 115 120 85V0"/>
-    {[35,81,157,207].map((x,i)=><g key={x} transform={`translate(${x} ${24+i%2*42})`}>
-      <circle r="21" fill="#70f1bf" stroke="#101116"/><path stroke="#101116" d="M0 -12V30M-10 -2L0 7 10 -2"/>
+  return <g className="ct-park">
+    {[[0,0],[48,-9],[96,0],[142,-9]].map(([x,y],i)=><g key={x} transform={`translate(${x} ${y})`}>
+      <path className="ct-trunk" d={`M0 0V-34M0 -16L${i%2?9:-9} -27`}/><circle cy="-54" r={i%2?22:26}/>
     </g>)}
-    <path fill="currentColor" d="M157 116V108H184V116H211V108H233V116Z"/>
-  </svg>
+    <path className="ct-bench" d="M106 -14H140M106 -7H140M111 -7V0M135 -7V0"/>
+  </g>
 }
 
 export function CityMap({places}:{places:Place[]}) {
-  const streets = [...new Set(places.map(p=>p.street))]
+  const sections=ground([...new Set(places.map(p=>p.street))])
   return <>
     <script suppressHydrationWarning dangerouslySetInnerHTML={{__html:`{
       const marker=document.currentScript
@@ -65,21 +68,21 @@ export function CityMap({places}:{places:Place[]}) {
         setTimeout(()=>delete marker.dataset.fold,3500)
       }
     }`}}/>
-    <div className="ct-frame" style={{'--block':streetHeight+'px'} as CSSProperties}>
+    <div className="ct-frame">
     <div className="ct-sheet" aria-label="Project map" role="region">
-      {streets.map(street=>{
-        const row = places.filter(p=>p.street===street)
-        const terrace = street===quarter
-        const districts = [...new Set(row.map(p=>p.company))].map(company=>row.filter(p=>p.company===company))
-        return <section key={street} className={'ct-street'+(terrace?' ct-quarter':districts.length===3?' ct-near':'')} aria-label={street}>
-          {districts.map((district,i)=><div key={i} className="ct-district" data-plot={district[0].company}>
-            {!terrace && <strong aria-hidden="true">{companies[district[0].company]}</strong>}
-            {district.map(p=><House key={p.slug} place={p}/>)}
-            {district.length===1 && district[0].company==='personal' && <Park/>}
+      {sections.map(section=>{
+        const {street}=section
+        const row=places.filter(p=>p.street===street)
+        const terrace=street===quarter
+        const districts=[...new Set(row.map(p=>p.company))]
+        const shares=districtShares(street,districts.length)
+        return <section key={street} className={'ct-street'+(terrace?' ct-quarter':'')} aria-label={street} style={{'--h':section.height} as CSSProperties}>
+          <Ground section={section} districts={districts}/>
+          {districts.map((company,i)=><div key={company} className="ct-district" data-plot={company}>
+            {!terrace && <strong aria-hidden="true" style={{'--x':section.at(street==='2026'&&!i?.105:shares[i][0]+(i&&street!=='2026'||i===2?.13:.16),bandOf(street)+road/2)} as CSSProperties}>{companies[company]}</strong>}
+            {row.filter(p=>p.company===company).map(p=><House key={p.slug} place={p} spot={stand(places,p,section.at)}/>)}
           </div>)}
-          <h2>{street}</h2>
-          {!terrace && <StreetLife street={street}/>}
-          {street===streets[0] && <aside aria-hidden="true"><i>N</i> Not to scale</aside>}
+          <h2 style={{'--x':section.at(.02,bandOf(street)+road/2)} as CSSProperties}>{street}</h2>
         </section>
       })}
     </div>

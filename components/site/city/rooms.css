@@ -144,10 +144,10 @@
 .rm-block{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:30px 0;padding:44px 1% 68px;margin-bottom:34px;
   background:repeating-linear-gradient(90deg,#fff 0 38px,transparent 38px 65px) center bottom 27px/100% 4px no-repeat,
     linear-gradient(transparent calc(100% - 56px),#272e40 0)}
-.rm-block .ct-house{--angle:0deg;margin:0;padding:0;flex:1 0 10%;display:grid;grid-template-rows:1fr auto;grid-row:span 2;min-width:0}
-/* Seen straight on, the long map shadows would paint over the neighbours. */
-.rm-block .ct-lot:before{display:none}
-.rm-block .ct-lot{align-self:end;width:calc(100% - 6px);margin:0 auto}
+.rm-block .ct-house{margin:0;padding:0;flex:1 0 10%;display:grid;grid-template-rows:1fr auto;grid-row:span 2;min-width:0}
+.rm-block .ct-house{position:static;width:auto}
+.rm-block .ct-lot{align-self:end;padding:0 4px;margin:0}
+.rm-block .ct-front{width:min(100%,calc(var(--w) * 1.25px));margin:auto auto -3px}
 .rm-block .ct-note{display:block;border-top:3px solid var(--ct-line);padding:12px 6px;font-size:15px;overflow-wrap:anywhere}
 .rm-block .ct-note strong{display:none}
 .rm-block em{display:block;font-style:normal;font-weight:800}

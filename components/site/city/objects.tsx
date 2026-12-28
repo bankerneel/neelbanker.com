@@ -141,9 +141,12 @@ const signs: Record<Sign, Record<string, ReactNode>> = {
   },
 }
 
-export function ObjectSign({ name }: { name: Sign }) {
-  return <svg aria-hidden="true" className="ct-object" preserveAspectRatio="xMidYMax meet" viewBox="0 0 120 120" fill="none"
-    stroke={ink} strokeWidth="3" strokeLinejoin="round">
+export function ObjectParts({ name }: { name: Sign }) {
+  return <g fill="none" stroke={ink} strokeWidth="3" strokeLinejoin="round">
     {Object.entries(signs[name]).map(([part, drawing]) => <g key={part} data-part={part}>{drawing}</g>)}
-  </svg>
+  </g>
+}
+
+export function ObjectSign({ name }: { name: Sign }) {
+  return <svg aria-hidden="true" className="ct-object" preserveAspectRatio="xMidYMax meet" viewBox="0 0 120 120"><ObjectParts name={name}/></svg>
 }

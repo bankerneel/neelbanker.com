@@ -6,7 +6,7 @@ import ProjectPage, { generateStaticParams, generateMetadata } from '@/app/(site
 import { city, stories, quarter } from '@/lib/city'
 import { getProjectBySlug } from '@/lib/mdx'
 import { splitSections } from '@/lib/project-sections'
-import { matches, roomDepth, plane, facadeHeight, streetHeight, tilt } from '@/components/site/city/geometry'
+import { bandOf, door, drawing, ground, laneTop, matches, road, roomDepth, sheetWidth, stand } from '@/components/site/city/geometry'
 import sitemap from '@/app/sitemap'
 import { mountMap } from '@/components/site/city/map-engine'
 
@@ -34,9 +34,9 @@ it('ships a complete map and index with identical destinations before scripts ru
     expect(link.getAttribute('href')).toBe(place.href)
     const house=root.querySelectorAll('.ct-sheet a')[i]
     expect(house.getAttribute('href')).toBe(place.href)
-    expect(house.querySelector('.ct-front > .ct-wall > b')?.textContent).toBe(place.name)
-    expect(house.querySelector('.ct-front > .ct-roof')).toBeTruthy()
-    expect(house.querySelectorAll('.ct-windows i')).toHaveLength(place.floors)
+    expect([...house.querySelectorAll('.ct-name')].map(t=>t.textContent).join(' ').replace('. ','.')).toBe(place.name)
+    expect(house.querySelector('.ct-wall')).toBeTruthy()
+    expect(house.querySelectorAll('.ct-windows [data-floor]')).toHaveLength(place.floors)
     if(place.sign) expect(house.querySelectorAll('[data-part]').length).toBeGreaterThanOrEqual(3)
     else expect(link.target).toBe('_blank')
   })
@@ -106,41 +106,48 @@ function width(text:string,size:number){
   },0)
 }
 
-it.each([1440,1280,1200,1024,900,768,500,375,360,320])('fits names and raised facades at %ipx',vw=>{
-  expect(font.readUInt16BE(format)).toBe(4)
-  expect(width('Borrowland',16)).toBeCloseTo(78.48)
-  const mobile=vw<900
-  const sheet=mobile?vw-(vw<=380?0:.04*vw)-6:vw*.93-6
-  const size=mobile&&vw>380?18:16
-  for(const p of places){
-    const rank=places.filter(other=>other.street===p.street && other.company===p.company)
-    const district=p.company==='hashirai'? .19:p.company==='personal'||p.street==='2026'? .39:.58
-    const slots=p.street==='2024'&&p.company==='personal'?2:rank.length
-    const share=p.street===quarter?(p.sign? .16:.84/8):district/slots
-    const slot=mobile?(sheet-(vw<=380?8:14))/2:sheet*share
-    const box=plane(p)
-    const streetCount=places.filter(other=>other.street===p.street).length
-    const streetSlot=mobile?150:vw*.98/(streetCount===16?8:streetCount)
-    const face=Math.min(slot-8,streetSlot-6,218)-box.side
-    expect(box.height).toBe(box.sign+box.roof+box.wall)
-    expect(box.wall+8).toBeLessThan(box.height)
-    expect(box.sign).toBe(p.sign?(p.street==='2026'?110:p.company==='solulab'?106:80):0)
-    const capacity=(face-4-(mobile?4:0))*(mobile||vw>=1200?1:1.33)
-    if(mobile) expect(slot).toBeGreaterThanOrEqual(150)
-    const words=p.name.replace('.','. ').split(' ')
-    let line='', lines=1
-    for(const word of words){
-      expect(width(word,size),p.name).toBeLessThan(capacity)
-      if(width((line+' '+word).trim(),size)>capacity){lines++;line=word}
-      else line=(line+' '+word).trim()
-    }
-    expect(lines*size,p.name).toBeLessThanOrEqual(facadeHeight(p.floors)-19*p.floors-31)
-    if(mobile) continue
-    const rise=box.height+9
-    const space=(streetHeight-50-14)*(p.street===quarter&&!p.sign? .5:1)
-    expect(rise,p.name).toBeLessThan(space*Math.cos(tilt(1)*Math.PI/180)*.95)
-    expect(size/(1+streetHeight*2/16000)).toBeGreaterThan(14)
+it.each(places)('draws $name whole: upright, inside its own walls, with its object on the roof',p=>{
+  const d=drawing(p)
+  // The largest size used: narrow laptops set small fronts at 17.5.
+  const size=d.wide?d.size:17.5
+  for(const line of d.lines) expect(width(line,size),line).toBeLessThan(d.w-4)
+  expect(d.lines.length*size).toBeLessThan(42)
+  for(const row of d.floors) for(const b of row){
+    expect(b.x).toBeGreaterThanOrEqual(5)
+    expect(b.x+b.w).toBeLessThanOrEqual(d.w-5)
+    expect(b.y).toBeGreaterThan(-d.wall+40)
+    expect(b.y+b.h).toBeLessThan(-door.h)
   }
+  for(const plane of d.planes){
+    const [a,b,c,e]=plane.points
+    // Every plane is the front edge pushed back by the same step, so roof, side and front always meet.
+    expect([c[0]-b[0],c[1]-b[1]]).toEqual([expect.closeTo(d.depth),expect.closeTo(-d.rise)])
+    expect([e[0]-a[0],e[1]-a[1]]).toEqual([expect.closeTo(d.depth),expect.closeTo(-d.rise)])
+  }
+  if(d.object){
+    expect(d.object.center).toBeLessThan(d.middle.y)
+    expect(d.object.x+60*d.object.scale).toBeCloseTo(d.w/2+d.depth/2)
+  }
+})
+
+it('stands every building on its own plot without touching a neighbour, a road or the edge',()=>{
+  const sections=ground([...new Set(places.map(p=>p.street))])
+  for(const s of sections){
+    const spots=places.filter(p=>p.street===s.street).map(p=>{
+      const d=drawing(p), {x,up}=stand(places,p,s.at)
+      return {name:p.name,left:x-d.w/2,right:x+d.w/2+d.depth,bottom:up,top:up-d.box.y}
+    })
+    for(const a of spots){
+      expect(a.left,a.name).toBeGreaterThan(s.at(0,0))
+      expect(a.right,a.name).toBeLessThan(s.at(1,0))
+      expect(a.bottom).toBeGreaterThan(road)
+      expect(a.top,a.name).toBeLessThan(bandOf(s.street)+road)
+      for(const b of spots) if(a!==b)
+        expect(a.right<=b.left || b.right<=a.left || a.top<=b.bottom || b.top<=a.bottom,`${a.name} and ${b.name}`).toBe(true)
+    }
+  }
+  expect(sections[0].at(1,sections[0].height)).toBeCloseTo(sheetWidth)
+  expect(laneTop).toBeLessThan(bandOf(quarter))
 })
 
 it('restores a shared search, filters both views, handles no results and clears the query',()=>{
