@@ -225,3 +225,7 @@
   script[data-fold]+.ct-frame .ct-street{transform-origin:top;transform:scaleY(.02)}
   script[data-fold]+.ct-frame .ct-front{transform:scaleY(0)}
 }
+
+/* A search with no result leaves no empty list, and on a phone no empty map. */
+#index:not(:has(li:not([hidden]))){display:none}
+@media(max-width:899px){.ct-frame:not(:has(a:not([inert]))){display:none}}

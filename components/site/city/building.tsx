@@ -5,6 +5,7 @@ import { getProjectBySlug } from '@/lib/mdx'
 import { splitSections } from '@/lib/project-sections'
 import { ObjectSign } from './objects'
 import { House } from './map'
+import { postTop } from './geometry'
 
 export function projectTitle(place:Place, title:string){
   const name=(place.company==='tech-alchemy'?'Project ':'')+place.name
@@ -62,7 +63,7 @@ export async function Building(slug:string){
         <ul className="rm-stack">{project.stack.map(s=><li key={s}>{s}</li>)}</ul>
         {links.map(link=><a key={link.href} className="btn" href={link.href} target="_blank" rel="noopener">{link.label}</a>)}
       </div>
-      <div className="rm-sign"><ObjectSign name={place.sign!}/></div>
+      <div className="rm-sign"><ObjectSign name={place.sign!} posts={postTop(place.name)}/></div>
       <nav className="rm-directory" aria-label="Lift">
         {rooms.map(r=><a href={'#'+r.id} key={r.id}><b>{r.number}</b>{r.name}</a>)}
       </nav>

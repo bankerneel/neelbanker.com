@@ -147,6 +147,10 @@ export function ObjectParts({ name }: { name: Sign }) {
   </g>
 }
 
-export function ObjectSign({ name }: { name: Sign }) {
-  return <svg aria-hidden="true" className="ct-object" preserveAspectRatio="xMidYMax meet" viewBox="0 0 120 120"><ObjectParts name={name}/></svg>
+/* With a number for posts, the object stands on two, as it does on its roof. */
+export function ObjectSign({ name, posts }: { name: Sign; posts?: number }) {
+  return <svg aria-hidden="true" className="ct-object" preserveAspectRatio="xMidYMax meet" viewBox={`0 0 120 ${posts?130:120}`}>
+    {posts && <path className="ct-post" d={`M43 131V${posts}M77 131V${posts}`}/>}
+    <ObjectParts name={name}/>
+  </svg>
 }

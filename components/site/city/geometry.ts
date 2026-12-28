@@ -59,6 +59,9 @@ export function nameLines(name:string, size:number, room:number){
   return lines
 }
 
+/* Where the posts meet the object, in its own 120 unit box: just above its foot, so they never show through it. */
+export const postTop=(name:string)=>(feet[name]??111)-(['Ignite','Atlas'].includes(name)?36:18)
+
 export function drawing(p:Pick<Place,'name'|'company'|'street'|'floors'|'sign'|'kinds'|'number'|'slug'>) {
   const shape:Shape=p.company==='hashirai'?'site':p.sign?p.kinds[0]:(['gable','flat','steps'] as const)[p.number%3]
   const wide=p.street==='2026'||p.name==='Canopy Chain'||p.name==='DocTrace'
@@ -82,7 +85,7 @@ export function drawing(p:Pick<Place,'name'|'company'|'street'|'floors'|'sign'|'
   const foot=feet[p.name]??111
   // A crane stands on its deck. Everything else is bolted to the roof on two short posts.
   const lift=shape==='site'?0:8
-  const object=p.sign?{scale,posts:lift>0,x:middle.x-60*scale,y:middle.y-lift-foot*scale,top:middle.y-lift-foot*scale+4*scale,center:middle.y-lift-(['Ignite','Atlas'].includes(p.name)?36:18)*scale}:undefined
+  const object=p.sign?{scale,posts:lift>0,x:middle.x-60*scale,y:middle.y-lift-foot*scale,top:middle.y-lift-foot*scale+4*scale,center:middle.y-lift-(foot-postTop(p.name))*scale}:undefined
   const floors:Box[][]=[]
   const inset=shape==='wallets'?18:shape==='ai'?6:10
   for(let row=0;row<p.floors;row++){

@@ -179,8 +179,8 @@ export function mountMap(root: HTMLElement) {
       root.append(stage)
       const timing={duration:450,easing:'cubic-bezier(.65,0,.8,.4)',fill:'forwards'} as const
       fall=frame.animate([
-        {transform:'perspective(1200px) translateY(0) rotateX(0deg)'},
-        {transform:'perspective(1200px) translateY(55vh) rotateX(42deg)'},
+        {transform:'translateY(0)'},
+        {transform:'translateY(70vh)'},
       ],{...timing,easing:'ease-in'})
       dive=copy.animate([
         {transform:`translate(0,0) scale(${box.width/front.offsetWidth})`},
