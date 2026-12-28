@@ -282,3 +282,8 @@
   [data-docked] .rs-label span {white-space:normal;max-width:58px}
   .rs-intro .rs-links {gap:10px;font-size:13px}
 }
+
+/* The count and Clear only matter once a pen is picked. */
+@media screen {
+  .rs-label:not(:has(+ .rs-pens [aria-pressed=true])) :is([aria-live],[data-clear]) {visibility:hidden}
+}

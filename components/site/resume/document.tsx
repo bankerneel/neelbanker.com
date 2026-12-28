@@ -122,8 +122,8 @@ export function Document() {
               <b>{e.degree}</b> {e.school} <time>{dates(e)}</time>
             </p>
             {!i && (
-              <p className="rs-full">
-                {r.medal} {r.paper}
+              <p>
+                {r.medal} <span className="rs-full">{r.paper}</span>
               </p>
             )}
           </div>

@@ -44,7 +44,7 @@ export const resume = {
     education: 'Education', awards: 'Awards', talks: 'Talks', learning: 'Courses', languages: 'Languages',
   },
   profile:
-    'Technical architect with more than seven years in production blockchain systems, now building AI products. I work across frontend, backend, mobile, DevOps, AI and blockchain, and I grew SoluLab’s blockchain team from 10 to more than 50 engineers. I’m open to technical architecture and engineering leadership roles anywhere.',
+    'I spent more than seven years on production blockchain systems, and now I build AI products. I work across frontend, backend, mobile, DevOps, AI and blockchain. I’m open to technical architecture and engineering leadership roles anywhere.',
 
   jobs: [
     {

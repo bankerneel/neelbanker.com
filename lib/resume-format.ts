@@ -1,8 +1,13 @@
 import { TABLE } from './about'
 import { resume } from './resume'
 
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const month = (date: string) => {
+  const [year, m] = date.split('-')
+  return m ? months[+m - 1] + ' ' + year : year
+}
 export function dates({ start, end }: { start: string; end: string | null }) {
-  return start.slice(0, 4) + TABLE.to + (end?.slice(0, 4) ?? TABLE.now)
+  return month(start) + TABLE.to + (end ? month(end) : TABLE.now)
 }
 
 const c = resume.contact

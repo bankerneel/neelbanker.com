@@ -108,7 +108,7 @@ export function mountResume(root: HTMLElement) {
       // Keep the first shared visible line in place when leaving the long roll.
       const anchor = old.findIndex((b, i) => b.top >= edge && visible(b) && parts[i].offsetHeight)
       const delta =
-        anchor < 0
+        anchor < 0 || key === keys[0]
           ? sheet.getBoundingClientRect().top - edge
           : parts[anchor].getBoundingClientRect().top - old[anchor].top
       window.scrollBy(0, delta)
