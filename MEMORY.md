@@ -7,6 +7,8 @@
 
 ## Product / Brand
 
+- On Work with me, scroll sets the distance and the dial navigates to service anchors. The badge company stays separate from the enquiry and is never persisted.
+
 - Writing pairs one nested SVG with the sentence, optional short parts and full article. Preserve section IDs, the native radio fallback and the quiet reading column.
 
 - Neel found the Projects buildings distorted and the road crossing unclear (2026-12-28). The facades had been drawn on a tilted 3D sheet. They are now upright drawings on a flat ground that recedes, the crossing is gone, and roof objects stand on short posts. Keep it that way. He then asked for newest first, with number 1 at the top. The first kind still chooses the architecture.

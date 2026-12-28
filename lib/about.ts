@@ -164,7 +164,7 @@ export const MOVES = [
     back: 'Write to me before mainnet. I check access control, reentrancy, upgrades and oracles.',
     href: '/work-with-me#enquire', color: 'mint', icon: 'lock' },
   { name: 'Fractional CTO', line: 'A monthly retainer for a few startups',
-    back: 'A call every week and Slack in between. I take two to four clients at most.',
+    back: 'A call every week and Slack in between. I keep it to a few teams, so yours gets real time.',
     href: '/work-with-me#enquire', color: 'coral', icon: 'pie' },
   { ...RESUME, line: 'My jobs, skills and education on paper', back: 'Send it to whoever is hiring.',
     color: 'paper', icon: 'file' },

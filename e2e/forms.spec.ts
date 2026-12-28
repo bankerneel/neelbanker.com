@@ -8,11 +8,15 @@ import { gotoHydrated } from './helpers'
 // role="status" spinner.
 
 test.describe('contact form', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('https://**cal.com/**', route => route.abort())
+    await page.route('**/api/contact', route => route.abort())
+  })
   test('flags every invalid field on an empty submit', async ({ page }) => {
     await gotoHydrated(page, '/work-with-me')
     await page.getByRole('button', { name: /send message/i }).click()
     for (const label of ['Name', 'Email', 'Which service interests you?', /Brief description/]) {
-      await expect(page.getByLabel(label)).toHaveAttribute('aria-invalid', 'true')
+      await expect(page.getByLabel(label, { exact: typeof label === "string" })).toHaveAttribute('aria-invalid', 'true')
     }
     await expect(page.getByText('Name is required')).toBeVisible()
   })
