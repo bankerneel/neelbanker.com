@@ -11,7 +11,7 @@ Last updated: 2026-12-28
 ## Status
 
 - Writing now uses Zoom for the archive and 18 articles, with section search and illustrated lenses. Reviewed in Chrome from phone to 1920 wide, light and dark. Not yet checked: Safari, real phones, reduced motion in a browser. The short texts in `content/writing-zooms.md` wait for Neel's read.
-- Five articles corrected with Neel's OK (Dec 28): local LLM chunk size, deployment tier costs, the public nonce in cross-chain credentials, ERC-4337 wallet support, and the SoluLab team lead dates.
+- Five articles corrected with Neel's OK (Dec 28): local LLM chunk size (and the same line on the Enclave project page), deployment tier costs, the public nonce in cross-chain credentials, ERC-4337 wallet support, and the SoluLab team lead dates.
 - Writing colours follow the topic in both themes, and every footer ends with "Go to top".
 
 - Projects draws each of its 38 buildings as one upright picture on a flat, receding ground, newest street at the top, checked in Chrome at 1920, 1440, 1280, 1024 and phone width in both themes. Safari, real phones and reduced motion are still unchecked.
