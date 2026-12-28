@@ -142,7 +142,7 @@ export const TABLE = {
   facts: 'Just the facts', work: 'Work', story: 'How I got here', awards: 'Awards', education: 'Education',
   talks: 'Talks', watch: 'Watch the talk: ', now: 'now', to: ' to ',
   contact: 'Write to me', email: 'neelhbanker@gmail.com', copy: 'Copy', copied: 'Copied',
-  reply: 'I usually reply within two business days.', location: 'Ahmedabad, India',
+  location: 'Ahmedabad, India',
   move: 'Your move',
   intro: 'I’m open to technical architecture and engineering leadership roles. You can also hire me for a shorter job.',
   day: 'This page has a night side.', night: 'You’re on the night side.',
@@ -152,7 +152,7 @@ export const TABLE = {
 export const RESUME = { name: 'Read my resume', href: '/resume' }
 export const MOVES = [
   { name: 'Hire me for a role', line: 'Technical architecture and engineering leadership',
-    back: 'Open to roles anywhere, full-time or long-term. I reply within two business days.',
+    back: 'Open to roles anywhere, full-time or long-term.',
     href: '/work-with-me#recruiters', color: 'blue', icon: 'case' },
   { name: 'Book a call', line: '45 minutes, with written notes after',
     back: 'Pick a time. I send a prep doc first, so the call starts with context.',
