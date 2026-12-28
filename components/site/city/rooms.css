@@ -8,7 +8,7 @@
   --metal:#f0d050;--brass:#a78b49;--sky:#2f41a0;--hill:#0d3a30;--crate:#3a3218;--back:#171a24;--side:#101219;--base:#252734;
 }
 .rm-roof{
-  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);
+  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);grid-template-rows:1fr auto;
   padding:clamp(20px,4vw,70px) var(--ct-pad) 0;column-gap:5vw;
   background:var(--back);align-items:end;border-top:2px solid var(--ct-line);
   overflow:clip

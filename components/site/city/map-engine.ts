@@ -176,6 +176,8 @@ export function mountMap(root: HTMLElement) {
       tip.style.top=Math.max(bar.offsetHeight+8, Math.min(innerHeight-tip.offsetHeight-12,box.top))+'px'
     }
     link.addEventListener('pointerenter',label,{signal})
+    // Scrolling hides the label. The next move over the same building brings it back.
+    link.addEventListener('pointermove',()=>{if(tip.hidden) label()},{signal})
     link.addEventListener('focus',()=>{settle();label()},{signal})
     link.addEventListener('pointerleave',()=>tip.hidden=true,{signal})
     link.addEventListener('blur',()=>tip.hidden=true,{signal})
