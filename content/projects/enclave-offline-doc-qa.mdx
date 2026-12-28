@@ -48,7 +48,7 @@ for doc in load_documents("./source_docs"):
 db.persist()
 ```
 
-**Chunk size decision:** 500 tokens with 50-token overlap. Smaller chunks improve retrieval precision for specific facts; the overlap prevents splitting mid-sentence on key information.
+**Chunk size decision:** 500 characters with a 50-character overlap. Smaller chunks improve retrieval precision for specific facts; the overlap prevents splitting mid-sentence on key information.
 
 ## Inference with LlamaCpp
 
