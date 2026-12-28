@@ -59,13 +59,10 @@ export default function WorkWithMe() {
         <div>{work.calendar} <a href="https://cal.com/neelbanker/15min" target="_blank" rel="noopener">{work.open}</a></div>
       </section>
       <section id="enquire" className="wk-enquire">
-        <div>
-          <h2>{work.enquire}</h2><p>{work.brief}</p>
-        </div>
-        <div>
-          <div className="wk-board"><ContactForm/></div>
-          <div>{work.mail} <a href={'mailto:'+TABLE.email}>{TABLE.email}</a></div>
-        </div>
+        <ContactForm
+          intro={<><h2>{work.enquire}</h2><p>{work.brief}</p></>}
+          mail={<div>{work.mail} <a href={'mailto:'+TABLE.email}>{TABLE.email}</a></div>}
+        />
       </section>
       <Links links={work.links}/>
     </main>

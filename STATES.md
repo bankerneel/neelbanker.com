@@ -10,7 +10,7 @@ Last updated: 2026-12-28
 
 ## Status
 
-- Work with me now uses Zoom with a six-layer machine, badge, lazy calendar and enquiry sheet. Browser and live integration checks remain open.
+- Work with me now uses Zoom with a six-layer machine, badge, lazy calendar and enquiry sheet. Updated the first screen, dial, monthly desk, night outlines, badge swing and name fitting, calendar sizing and service illustration. Visual and live booking checks remain open.
 
 - Writing now uses Zoom for the archive and 18 articles, with section search and illustrated lenses. Reviewed in Chrome from phone to 1920 wide, light and dark. Not yet checked: Safari, real phones, reduced motion in a browser. The short texts in `content/writing-zooms.md` wait for Neel's read.
 - Five articles corrected with Neel's OK (Dec 28): local LLM chunk size (and the same line on the Enclave project page), deployment tier costs, the public nonce in cross-chain credentials, ERC-4337 wallet support, and the SoluLab team lead dates.

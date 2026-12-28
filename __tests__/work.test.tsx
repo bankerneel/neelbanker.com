@@ -65,13 +65,21 @@ it('preselects from query and links, preserves a failed sheet and focuses succes
   history.replaceState(null,'','/?service=role')
   render(<><button data-service="audit">Audit</button><ContactForm/></>)
   expect(screen.getByRole('combobox')).toHaveValue('Leadership / Recruiter Enquiry')
-  const stamp = document.querySelector('.wk-stamp')!
-  const first = stamp.innerHTML
+  expect(document.querySelector('.wk-brief .wk-card')).toBeTruthy()
+  expect(document.querySelector('.wk-sheet .wk-stamp')).toBeNull()
   fireEvent.click(screen.getByText('Audit'))
-  expect(stamp.innerHTML).not.toEqual(first)
+  const stamp = document.querySelector('.wk-brief svg.wk-stamp')!
+  expect(stamp).toHaveAttribute('aria-hidden','true')
   const audit = stamp.innerHTML
   fireEvent.change(screen.getByRole('combobox'),{target:{value:'Architecture Review'}})
   expect(stamp.innerHTML).not.toEqual(audit)
+  fireEvent.change(screen.getByRole('combobox'),{target:{value:serviceOption('call')}})
+  expect(stamp.querySelector('.wk-ring')).toBeTruthy()
+  fireEvent.change(screen.getByRole('combobox'),{target:{value:serviceOption('cto')}})
+  expect(stamp.querySelectorAll('.wk-week')).toHaveLength(4)
+  fireEvent.change(screen.getByRole('combobox'),{target:{value:'Not sure yet'}})
+  expect(stamp.querySelector('.wk-week,.wk-ring')).toBeNull()
+  expect(stamp.querySelectorAll('polygon')).toHaveLength(18)
   fireEvent.click(screen.getByText('Audit'))
   expect(screen.getByRole('combobox')).toHaveValue('Smart Contract Audit')
   for (const [label,value] of [['Name','Test'],['Email','test@example.com'],["Brief description of what you're building",'Hello there!']])
@@ -148,5 +156,23 @@ it('uses the measured mobile anchors for both the range and reduced-motion poses
   } finally {
     unmount()
     root.remove()
+  }
+})
+
+it('keeps the arrival swing bounded even when frame timestamps go backwards', () => {
+  let tick:FrameRequestCallback = () => {}
+  vi.stubGlobal('IntersectionObserver',class {
+    constructor(private show:(entries:{isIntersecting:boolean}[])=>void) {}
+    observe() { this.show([{isIntersecting:true}]) }
+    disconnect() {}
+  })
+  vi.stubGlobal('matchMedia',()=>({matches:false,addEventListener:vi.fn()}))
+  vi.stubGlobal('requestAnimationFrame',(cb:FrameRequestCallback)=>{ tick=cb; return 1 })
+  const {container} = render(<Badge/>)
+  const pass = container.querySelector<HTMLElement>('.wk-pass')!
+  for (const time of [1200,100,116,132,148,2400]) {
+    tick(time)
+    const angle = Number(pass.style.transform.slice(7,-4))
+    expect(Math.abs(angle)).toBeLessThanOrEqual(.16)
   }
 })

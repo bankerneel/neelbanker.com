@@ -8,7 +8,7 @@ import { Still } from './still'
 const initial: ContactFormInput = { name:'', email:'', company:'', service:'', description:'', source:'' }
 type Field = keyof ContactFormInput
 
-export function ContactForm() {
+export function ContactForm({intro,mail}:{intro?:React.ReactNode, mail?:React.ReactNode}) {
   const uid = useId()
   const status = useRef<HTMLDivElement>(null)
   const [form, setForm] = useState(initial)
@@ -80,20 +80,25 @@ export function ContactForm() {
     </div>
   }
 
-  if (state === 'done') return <div ref={status} tabIndex={-1} role="status" className="wk-sheet">
-    <h3>{sheet.received}</h3><p>{sheet.thanks}</p>
-  </div>
-
-  return <form onSubmit={submit} noValidate className="wk-sheet">
-    <Still service={form.service}/>
-    <div className="wk-pair">{field('name','name')}{field('email','email')}</div>
-    {field('company','organization')}
-    {field('service')}
-    {field('description')}
-    {field('source')}
-    <button type="submit" className="btn" disabled={state==='loading'}>
-      {state==='loading' ? sheet.sending : sheet.send}
-    </button>
-    {failure && <div role="alert" className="wk-error">{failure}</div>}
-  </form>
+  return <>
+    <div className="wk-brief">{intro}<Still service={form.service}/></div>
+    <div>
+      <div className="wk-board">
+        {state === 'done' ? <div ref={status} tabIndex={-1} role="status" className="wk-sheet">
+            <h3>{sheet.received}</h3><p>{sheet.thanks}</p>
+          </div> : <form onSubmit={submit} noValidate className="wk-sheet">
+            <div className="wk-pair">{field('name','name')}{field('email','email')}</div>
+            {field('company','organization')}
+            {field('service')}
+            {field('description')}
+            {field('source')}
+            <button type="submit" className="btn" disabled={state==='loading'}>
+              {state==='loading' ? sheet.sending : sheet.send}
+            </button>
+            {failure && <div role="alert" className="wk-error">{failure}</div>}
+          </form>}
+      </div>
+      {mail}
+    </div>
+  </>
 }

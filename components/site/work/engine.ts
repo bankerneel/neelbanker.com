@@ -39,8 +39,10 @@ export function mountWork() {
     if (introSpace > 0 && !calm.matches) {
       // Leave room for the bottom-sticky control panel while the intro is still visible.
       const offset = Math.min(introSpace*.45,Math.max(0,anchors[0]-y))
-      const fit = 1-offset/introSpace
-      art.style.transform = `translate(-50%,-50%) translateY(${-offset/2}px) scale(${fit})`
+      const fraction = offset/introSpace
+      const intro = Math.min(1,fraction*2.5)
+      const fit = (1-fraction)*(1+.2*intro)
+      art.style.transform = `translate(-50%,-50%) translateY(${-offset/2}px) scale(${fit}) translate(${20*intro}em,${12*intro}em)`
     } else art.style.transform = ''
     if (visible && !document.hidden && !calm.matches && Math.abs(targetTurn-turn)>.01) {
       turn += (targetTurn-turn)*.12
