@@ -207,3 +207,5 @@
   .ac-main text[y="375"]{font-size:25px;transform:translateY(-30px)}
 }
 #builder .ac-options button{text-align:center}
+/* Release the pin 0.66 screens before the end of the gather so the table enters beneath it. */
+.ac-pin .ac-stage.ac-gather .ac-nav{visibility:hidden}

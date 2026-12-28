@@ -29,14 +29,3 @@ export function ThemeButton() {
     </button>
   )
 }
-
-/** The invitation at the end of a page. */
-export function TurnOver() {
-  const dark = useTheme() === 'dark'
-  return (
-    <button type="button" className="turn-over" onClick={flipTheme}>
-      <span>{dark ? 'You’re on the night side.' : 'This page has a night side.'}</span>
-      <b>{dark ? 'Turn it back to day' : 'Turn it over'}</b>
-    </button>
-  )
-}

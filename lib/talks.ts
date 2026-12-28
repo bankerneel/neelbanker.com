@@ -1,5 +1,6 @@
 export interface TalkMeta {
   title: string
+  poster: 'frame' | 'chain' | 'ship'
   venue: string
   type: string
   description: string
@@ -11,6 +12,7 @@ export interface TalkMeta {
 export const TALKS: TalkMeta[] = [
   {
     title: 'NFT: A New Gold Rush',
+    poster: 'frame',
     venue: 'GDG Ahmedabad',
     type: 'Conference Talk',
     description:
@@ -21,6 +23,7 @@ export const TALKS: TalkMeta[] = [
   },
   {
     title: 'Blockchain and Decentralisation',
+    poster: 'chain',
     venue: 'Centre of Excellence of ICAI · Jaipur',
     type: 'Educational Session',
     description:
@@ -30,6 +33,7 @@ export const TALKS: TalkMeta[] = [
   },
   {
     title: 'Getting Started with Docker',
+    poster: 'ship',
     venue: 'Internal Session · SoluLab',
     type: 'Technical Workshop',
     description:
