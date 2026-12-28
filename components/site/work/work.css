@@ -140,7 +140,7 @@
   .wk-art {inset:0 0 136px}
   .wk-plaque {top:4px; left:4px; font-size:12px; padding:3px 5px}
   .wk-controls {position:relative; bottom:auto; margin:auto auto 0; padding:12px; width:100%; max-width:520px; grid-template-columns:clamp(64px,20vw,100px) minmax(0,1fr); gap:0 12px; border-width:2px 0 0; box-shadow:none}
-  .wk-controls label {grid-column:2; font-size:17px; text-align:left; line-height:1.2}
+  .wk-controls label {grid-column:2; font-size:17px; text-align:left; line-height:1.2; margin-bottom:6px}
   .wk-knob {grid-row:1/3; grid-column:1; height:clamp(64px,19vw,84px); justify-self:center}
   .wk-scale {grid-column:2; gap:0; grid-template-columns:1fr 1.1fr}
   .wk-scale a {justify-content:center; padding:0 3px; font-size:17px; line-height:1.05; text-align:center; letter-spacing:-.025em}

@@ -9,7 +9,7 @@ export function Still({service}:{service:string}) {
   const index = services.findIndex(s=>s.option===service)
   const p = pose(index<0 ? 3 : index)
   const yaw = p.yaw*Math.PI/180, pitch = p.pitch*Math.PI/180
-  return <svg className="wk-stamp" aria-hidden="true" viewBox="0 0 600 440" stroke="var(--wk-black)" strokeWidth="6">
+  return <svg className="wk-stamp" aria-hidden="true" viewBox="0 0 600 440" stroke="var(--wk-black)" strokeWidth="6" strokeLinejoin="round">
     {p.plates.map(({y,z},i)=>{
       function point(x:number,h:number,d:number) {
         const u = x*Math.cos(yaw)-(z+d)*Math.sin(yaw)
