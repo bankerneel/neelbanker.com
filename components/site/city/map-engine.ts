@@ -88,16 +88,15 @@ export function mountMap(root: HTMLElement) {
   function openMap(){
     arrived=true
     if(!marker?.hasAttribute('data-fold')) return settle()
-    // The sheet folds open away from you, then the buildings stand up off it, nearest street last.
+    // The sheet folds open away from you, then the buildings stand up off it, newest street first.
     panels.forEach((panel,i)=>{
-      const order=phone.matches?i:panels.length-i-1
       playing.push(panel.animate([
         {transform:'perspective(1400px) rotateX(-86deg)',transformOrigin:'top'},
         {transform:'perspective(1400px) rotateX(0deg)',transformOrigin:'top'},
-      ],{fill:'backwards',easing:'cubic-bezier(.2,.72,.22,1)',delay:order*110,duration:380}))
+      ],{fill:'backwards',easing:'cubic-bezier(.2,.72,.22,1)',delay:i*110,duration:380}))
       Array.from(panel.querySelectorAll<HTMLElement>('.ct-house:not([inert]) .ct-front')).forEach((front,n)=>{
         playing.push(front.animate([{transform:'scaleY(0)'},{transform:'scaleY(1.06)',offset:.7},{transform:'scaleY(1)'}],
-          {fill:'backwards',easing:'ease-out',delay:460+order*130+n*22,duration:460}))
+          {fill:'backwards',easing:'ease-out',delay:460+i*130+n*22,duration:460}))
       })
     })
     marker.removeAttribute('data-fold')

@@ -121,19 +121,19 @@ export const quarterBand=326, laneTop=150, lane=16
 export const bandOf=(street:string)=>bands[street]??quarterBand
 
 export function ground(streets:string[]){
-  // Streets arrive nearest first. y runs down from the back edge of the sheet.
+  // Streets arrive newest first, and the newest lies along the back edge, at the top of the page. y runs down from there.
   const total=streets.reduce((sum,s)=>sum+bandOf(s)+road,0)
-  let y=total
+  let y=0
   return streets.map(street=>{
     const band=bandOf(street), height=band+road
-    y-=height
     const top=y
+    y+=height
     // The x of a share of the sheet's width, at a distance below this street's own back edge.
     const at=(share:number,down:number)=>{
       const edge=recede*(1-(top+down)/total)
       return edge+share*(sheetWidth-2*edge)
     }
-    return {street,band,height,at,first:top===0,last:y+height===total}
+    return {street,band,height,at,first:top===0,last:y===total}
   })
 }
 

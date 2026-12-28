@@ -131,8 +131,13 @@
 .ct-note{display:block;font-size:15px;line-height:1.25}
 .ct-note strong{display:block;margin-top:6px}
 @media(min-width:900px){
-  .ct-frame{padding:56px 0 70px}
-  .ct-sheet{width:93%;max-width:1560px;margin:auto;container-type:inline-size;display:flex;flex-direction:column-reverse}
+  /* Title and summary side by side, so the newest street already stands on the first screen. */
+  .ct-intro{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,4vw,76px);align-items:end;padding-block:clamp(14px,2.4svh,34px) clamp(16px,2.6svh,30px)}
+  .ct-intro .big{grid-row:span 2;font-size:clamp(96px,min(13vw,21svh),216px);margin:0}
+  .ct-intro p{font-size:clamp(18px,1.75vw,30px);max-width:44ch}
+  .ct-intro small{margin-top:10px;align-self:end}
+  .ct-frame{padding:clamp(20px,3svh,40px) 0 70px}
+  .ct-sheet{width:93%;max-width:1560px;margin:auto;container-type:inline-size;display:flex;flex-direction:column}
   /* One unit of the drawing. The whole map grows and shrinks together. */
   .ct-street{--u:calc(100cqw / 1290);height:calc(var(--h) * var(--u))}
   .ct-street>h2,.ct-district>strong{position:absolute;left:calc(var(--x) * var(--u));bottom:0;margin:0;line-height:calc(46 * var(--u));height:calc(46 * var(--u));display:flex;align-items:center;white-space:nowrap}

@@ -146,7 +146,12 @@ it('stands every building on its own plot without touching a neighbour, a road o
         expect(a.right<=b.left || b.right<=a.left || a.top<=b.bottom || b.top<=a.bottom,`${a.name} and ${b.name}`).toBe(true)
     }
   }
-  expect(sections[0].at(1,sections[0].height)).toBeCloseTo(sheetWidth)
+  // Newest at the top, and the ground widens towards the reader all the way down.
+  expect(sections.map(s=>s.street)).toEqual(['2026','2025','2024',quarter])
+  expect(sections.map(s=>[s.first,s.last])).toEqual([[true,false],[false,false],[false,false],[false,true]])
+  const last=sections.at(-1)!
+  expect(last.at(1,last.height)).toBeCloseTo(sheetWidth)
+  for(const [i,s] of sections.slice(1).entries()) expect(s.at(1,0)).toBeCloseTo(sections[i].at(1,sections[i].height))
   expect(laneTop).toBeLessThan(bandOf(quarter))
 })
 
