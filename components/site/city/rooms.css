@@ -23,7 +23,7 @@
 .rm-stack li{background:var(--ct-paper);font:600 14px/1.2 JbmS,monospace;border:1px solid;padding:6px 9px}
 .rm-title .btn{margin:24px 12px 0 0}
 .rm-sign,.rm-directory{transform-origin:bottom;position:relative;width:100%;max-width:490px;justify-self:center}
-.rm-sign{--post:var(--rim)}
+.rm-sign{--post:var(--rim);margin-bottom:-16px}
 .rm-sign svg{position:relative;z-index:1;width:min(88%,420px,37vh);margin:auto}
 .rm-directory{
   padding:19px 22px;background:var(--metal);color:#101116;border:4px solid #101116;

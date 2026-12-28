@@ -10,9 +10,9 @@ Last updated: 2026-12-28
 
 ## Status
 
-- Projects now uses enclosed standing planes, distinct building types, compact filtered phone streets, furnished rooms and full street navigation. Chrome review of the revised layout is pending.
+- Projects draws each of its 38 buildings as one upright picture on a flat, receding ground, checked in Chrome at 1920, 1440, 1280, 1024 and phone width in both themes. Safari, real phones and reduced motion are still unchecked.
 
-- The Projects map and 22 static stories now use Zoom. The map has 38 places including Hashirai and 15 external studies. Review the arrival, phone strip and room perspective in a browser before release.
+- The Projects map and 22 static stories now use Zoom. The map has 38 places including Hashirai and 15 external studies.
 
 The main site surfaces have gone through a broad UX/content refinement pass.
 Core routes now feel substantially more consistent, lighter, and more editorial than the earlier baseline.

@@ -60,7 +60,7 @@ export function nameLines(name:string, size:number, room:number){
 }
 
 /* Where the posts meet the object, in its own 120 unit box: just above its foot, so they never show through it. */
-export const postTop=(name:string)=>(feet[name]??111)-(['Ignite','Atlas'].includes(name)?36:18)
+export const postTop=(name:string)=>(feet[name]??111)-(name==='Keystone Bridge'?8:['Ignite','Atlas'].includes(name)?36:18)
 
 export function drawing(p:Pick<Place,'name'|'company'|'street'|'floors'|'sign'|'kinds'|'number'|'slug'>) {
   const shape:Shape=p.company==='hashirai'?'site':p.sign?p.kinds[0]:(['gable','flat','steps'] as const)[p.number%3]
