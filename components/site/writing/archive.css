@@ -69,7 +69,7 @@
 .ln-benches h2{font-size:clamp(42px,6vw,92px);text-wrap:balance}
 .ln-benches h3{font-size:clamp(25px,3vw,38px);margin:60px 0 34px;text-wrap:balance}
 .ln-benches ol{--ln-r:clamp(50px,6vw,92px);display:flex;position:relative}
-.ln-benches li{flex:1;min-width:0}
+.ln-benches li{flex:1;min-width:0;position:relative;z-index:1}
 .ln-benches a{display:flex;flex-direction:column;align-items:center;gap:62px;font-size:clamp(17px,1.55vw,23px);font-weight:700;text-align:center;line-height:1.24;text-wrap:balance;padding-inline:12px;text-decoration:none}
 .ln-stand{position:relative;width:calc(2 * var(--ln-r));flex:none}
 .ln-stand b{position:absolute;top:0;left:0;background:var(--ln-tone);color:var(--ln-ink);padding:4px 10px;font:600 17px JbmS,monospace}
