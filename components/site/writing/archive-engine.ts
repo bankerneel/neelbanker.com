@@ -49,6 +49,7 @@ export function mountArchive(root:HTMLElement){
       el.hidden=!!(topic && pillar!==topic) || (inside && !part)
       if(!el.hidden) count++
     })
+    root.toggleAttribute('data-filtered',count<entries.length)
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(topic===b.value)))
     bar.querySelector('output')!.textContent=count+' of '+entries.length+' articles'
     bar.querySelector('p')!.hidden=count>0
@@ -126,7 +127,7 @@ function loupe(root:HTMLElement,calm:MediaQueryList,signal:AbortSignal){
   const hand=intro.querySelector<SVGGElement>('.ln-hand')!
   const letters=intro.querySelector<SVGTextElement>('#ln-letters text')!
   const touch=matchMedia('(pointer: coarse)')
-  let x=150,y=54,tx=x,ty=y,frame=0
+  let x=247,y=58,tx=x,ty=y,frame=0
   function move(){
     x+=(tx-x)*.17
     y+=(ty-y)*.17
@@ -136,9 +137,9 @@ function loupe(root:HTMLElement,calm:MediaQueryList,signal:AbortSignal){
     letters.setAttribute('transform',`translate(${-2*x} ${-2*y})`)
     frame=done?0:requestAnimationFrame(move)
   }
-  function aim(a=150,b=54){
+  function aim(a=247,b=58){
     if(calm.matches) return
-    tx=Math.min(244,Math.max(48,a))
+    tx=Math.min(250,Math.max(48,a))
     ty=Math.min(63,Math.max(36,b))
     frame ||= requestAnimationFrame(move)
   }
@@ -149,9 +150,9 @@ function loupe(root:HTMLElement,calm:MediaQueryList,signal:AbortSignal){
   },{signal})
   intro.addEventListener('pointerleave',()=>aim(),{signal})
   window.addEventListener('scroll',()=>{
-    if(touch.matches && scrollY<450) aim(150+scrollY*.65)
+    if(touch.matches && scrollY<450) aim(247-scrollY*.7)
   },{signal,passive:true})
   function stop(){cancelAnimationFrame(frame);frame=0}
   signal.addEventListener('abort',stop)
-  calm.addEventListener('change',()=>{stop();x=tx=150;y=ty=54;move()},{signal})
+  calm.addEventListener('change',()=>{stop();x=tx=247;y=ty=58;move()},{signal})
 }

@@ -1,12 +1,12 @@
 .ln-page{
-  --ln-ink:#101116;--ln-loose:var(--ink);--ln-paper:white;--ln-blue:#193fff;--ln-yellow:#ffda29;
+  --ln-ink:#101116;--ln-loose:var(--ink);--ln-rim:var(--ink);--ln-paper:white;--ln-blue:#193fff;--ln-yellow:#ffda29;
   --ln-mint:#6ff0c2;--ln-coral:#ff7857;--ln-pink:#f6b0ea;--ln-ground:#d9fff1;--ln-ground2:#b1d1d5;
   --ln-pad:clamp(16px,4vw,72px);overflow-wrap:anywhere
 }
 .ln-lens[data-topic=ai]{--ln-ground:#fff4c6;--ln-ground2:#e4cba6}
 .ln-lens[data-topic=leadership]{--ln-ground:#ffe2da;--ln-ground2:#d9b6bd}
 [data-theme=dark] .ln-page{
-  --ln-loose:#b7c4da;--ln-paper:#d9dbe6;--ln-blue:#2f41a0;--ln-yellow:#f0d050;
+  --ln-loose:#b7c4da;--ln-rim:#8d97ae;--ln-paper:#d9dbe6;--ln-blue:#2f41a0;--ln-yellow:#f0d050;
   --ln-mint:#5fd0a9;--ln-coral:#e0705a;--ln-pink:#d79acb;--ln-ground:#122d2b;--ln-ground2:#224645
 }
 [data-theme=dark] .ln-lens[data-topic=ai]{--ln-ground:#282414;--ln-ground2:#483c27}

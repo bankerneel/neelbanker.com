@@ -11,12 +11,12 @@ export function Loupe({articles}:{articles:ArticleMeta[]}){
         <text transform="translate(-300 -108)" fontSize="200" y="172" letterSpacing="-15" fontFamily="HostS" fontWeight="800">Writing</text>
       </clipPath>
     </defs>
-    <g className="ln-hand" transform="translate(150 54)" stroke="var(--ink)" strokeWidth="5">
-      <g transform="translate(4 5)" fill="var(--ink)">
-        <circle r="49"/><path d="M35 28L84 57" strokeWidth="19" strokeLinecap="round"/>
+    <g className="ln-hand" transform="translate(247 58)" stroke="var(--ln-rim)" strokeWidth="5">
+      <g transform="translate(4 5)" fill="var(--ln-rim)">
+        <circle r="49"/><path d="M35-28L84-57" strokeWidth="19" strokeLinecap="round"/>
       </g>
-      <path d="M38 30L84 57" strokeWidth="21" strokeLinecap="round"/>
-      <path d="M38 30L84 57" stroke="var(--ln-yellow)" strokeWidth="12" strokeLinecap="round"/>
+      <path d="M38-30L84-57" strokeWidth="21" strokeLinecap="round"/>
+      <path d="M38-30L84-57" stroke="var(--ln-yellow)" strokeWidth="12" strokeLinecap="round"/>
       <circle r="49" fill="var(--ln-ground)"/>
       <g stroke="none" clipPath="url(#ln-glass)">
         <g clipPath="url(#ln-letters)">
@@ -25,7 +25,7 @@ export function Loupe({articles}:{articles:ArticleMeta[]}){
             letterSpacing="0" textLength="102" lengthAdjust="spacingAndGlyphs" fill="var(--bg)">{run.slice(i*50,i*50+50)}</text>)}
         </g>
       </g>
-      <path d="M-37-14Q-31-32-13-37" stroke="var(--ln-yellow)" strokeWidth="3" fill="none" strokeLinecap="round"/>
+      <path d="M-38-10Q-34-30-15-36" stroke="var(--ln-yellow)" strokeWidth="3" fill="none" strokeLinecap="round"/>
     </g>
   </svg>
 }

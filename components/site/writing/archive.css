@@ -46,6 +46,8 @@
  .ln-entry:is(:nth-child(4n+4),[data-long]):not(:first-of-type):not([hidden]){flex-direction:column;align-items:start}
  .ln-entry:is(:nth-child(4n+4),[data-long]):not(:first-of-type)>a{width:min(var(--ln-size),70%);align-self:center}
 }
+.ln-archive[data-filtered] #articles{align-items:start}
+.ln-archive[data-filtered] .ln-entry{margin-top:0}
 @media(max-width:639px),(min-width:1000px) and (max-width:1149px){
  .ln-entry:not([hidden]){flex-direction:column;align-items:start}
  .ln-entry>a{width:min(calc(var(--ln-size)*.74),75%);align-self:center}
