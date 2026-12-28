@@ -1,74 +1,51 @@
-import { test, expect, type Page } from '@playwright/test'
-import { gotoHydrated, waitForHydration } from './helpers'
+import { test, expect } from '@playwright/test'
+import { gotoHydrated } from './helpers'
 
-// Public project: the brief explicitly allows the real name here, so the card
-// must show it verbatim along with both external destinations.
-const TITLE = 'Who Ate My Tokens (wamt): Local Token Observability for AI Coding Agents'
-const REPO = 'https://github.com/bankerneel/wamt'
-const DEMO = 'https://whoatemytokens.vercel.app'
+const slug='wamt-token-observability'
+const story='/projects/'+slug
 
-function wamtCard(page: Page) {
-  return page.locator('article').filter({ hasText: TITLE })
-}
-
-test('wamt card renders with its real title, cover and link destinations', async ({ page }) => {
-  await gotoHydrated(page, '/projects')
-  const card = wamtCard(page)
-  await expect(card).toHaveCount(1)
-  await expect(card.getByRole('heading', { level: 3 })).toHaveText(TITLE)
-
-  const repo = card.getByRole('link', { name: /^Repo/ })
-  const demo = card.getByRole('link', { name: /^Live demo/ })
-  await expect(repo).toHaveAttribute('href', REPO)
-  await expect(demo).toHaveAttribute('href', DEMO)
-  for (const link of [repo, demo]) {
-    await expect(link).toHaveAttribute('target', '_blank')
-    await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-  }
-
-  const img = card.getByRole('img', { name: /cover/ })
-  await expect(img).toHaveAttribute('src', '/images/wamt/banner.webp')
-  await expect(img).toHaveAttribute('width', '1600')
-  await expect(img).toHaveAttribute('height', '480')
-  const imgBox = await img.boundingBox()
-  const cardBox = await card.boundingBox()
-  expect(imgBox).not.toBeNull()
-  expect(cardBox).not.toBeNull()
-  expect(imgBox!.width).toBeGreaterThan(0)
-  expect(imgBox!.height).toBeGreaterThan(0)
-  expect(imgBox!.width).toBeLessThanOrEqual(cardBox!.width + 1)
+test('map, index, lift and the way back',async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await gotoHydrated(page,'/projects')
+  const house=page.locator('#'+slug)
+  await expect(house).toHaveAttribute('href',story)
+  await expect(page.locator('#row-'+slug+' a')).toHaveAttribute('href',story)
+  await house.click()
+  await expect(page).toHaveURL(new RegExp(story+'$'))
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Who Ate My Tokens')
+  await expect(page.locator('.rm-story h2')).toHaveText(['Problem','Approach','Architecture','Outcome','Lessons'])
+  await expect(page.getByRole('link',{name:'Repo'})).toHaveAttribute('href','https://github.com/bankerneel/wamt')
+  await expect(page.getByRole('link',{name:'Live demo'})).toHaveAttribute('href','https://whoatemytokens.vercel.app')
+  await page.getByRole('link',{name:'Ground Lessons'}).click()
+  await expect(page).toHaveURL(/#floor-0$/)
+  await page.getByRole('link',{name:'Back to the map'}).click()
+  await expect(house).toHaveAttribute('data-mark','')
 })
 
-test('wamt card shows under both AI systems and Infrastructure filters', async ({ page }) => {
-  await gotoHydrated(page, '/projects')
-  const group = page.getByRole('group', { name: 'Filter by category' })
-
-  for (const label of ['AI systems', 'Infrastructure']) {
-    const filter = group.getByRole('button', { name: label })
-    await waitForHydration(filter)
-    await filter.click()
-    await expect(filter).toHaveAttribute('aria-pressed', 'true')
-    await expect(wamtCard(page)).toHaveCount(1)
-    await expect(wamtCard(page)).toBeVisible()
-  }
-
-  const wallets = group.getByRole('button', { name: 'Wallets' })
-  await waitForHydration(wallets)
-  await wallets.click()
-  await expect(wamtCard(page)).toHaveCount(0)
+test('filters apply to both sides of the map and survive a reload',async ({page})=>{
+  await page.setViewportSize({width:1280,height:860})
+  await gotoHydrated(page,'/projects')
+  await page.getByRole('button',{name:'My own'}).click()
+  await page.getByRole('button',{name:'AI',exact:true}).click()
+  await page.getByRole('searchbox').fill('Rust')
+  await expect(page.locator('output')).toHaveText('1 of 38 projects')
+  await expect(page).toHaveURL(/for=personal&kind=ai&q=Rust/)
+  await gotoHydrated(page,page.url())
+  await expect(page.locator('#index li:visible')).toHaveCount(1)
+  await expect(page.locator('.ct-sheet a:not([inert])')).toHaveAttribute('id',slug)
+  await page.getByRole('button',{name:'Clear'}).click()
+  await expect(page.locator('#index li:visible')).toHaveCount(38)
 })
 
-test('wamt card image stays inside the card at 320px', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 900 })
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await gotoHydrated(page, '/projects')
-  const card = wamtCard(page)
-  const imgBox = await card.getByRole('img', { name: /cover/ }).boundingBox()
-  const cardBox = await card.boundingBox()
-  expect(imgBox).not.toBeNull()
-  expect(cardBox).not.toBeNull()
-  expect(imgBox!.x).toBeGreaterThanOrEqual(cardBox!.x - 1)
-  expect(imgBox!.x + imgBox!.width).toBeLessThanOrEqual(cardBox!.x + cardBox!.width + 1)
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
-  expect(overflow).toBeLessThanOrEqual(0)
+test('the phone strip and long code fit at 360px',async ({page})=>{
+  await page.setViewportSize({width:360,height:800})
+  for(const route of ['/projects',story,'/projects/enclave-offline-doc-qa']){
+    await gotoHydrated(page,route)
+    if(route==='/projects'){
+      await page.getByRole('button',{name:'Filter',exact:true}).click()
+      await page.getByRole('button',{name:'Wallets'}).click()
+      await expect(page.locator('#'+slug)).toHaveAttribute('inert','')
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  }
 })

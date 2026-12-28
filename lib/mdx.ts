@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import type { ArticleMeta, Article, ResourceMeta, ProjectMeta, ProjectLink } from '@/types/content'
+import type { ArticleMeta, Article, ResourceMeta, Project, ProjectMeta, ProjectLink } from '@/types/content'
 import { isEmployer, ROLE_BY_EMPLOYER } from '@/lib/roles'
 export { parseDate } from '@/lib/utils-date'
 
@@ -120,30 +120,36 @@ function parseProjectLinks(value: unknown): ProjectLink[] | undefined {
   return links.length > 0 ? links : undefined
 }
 
+export function getProjectBySlug(slug: string): Project {
+  const file = slug + '.mdx'
+  if (!readMdxDir('projects').includes(file)) throw new Error('Project not found')
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, 'projects', file), 'utf-8')
+  const { data, content } = matter(raw)
+  const links = parseProjectLinks(data.links)
+  return {
+    slug, content,
+    title: data.title,
+    excerpt: data.excerpt,
+    chain: data.chain,
+    stack: data.stack ?? [],
+    date: data.date,
+    outcome: extractOutcome(content),
+    ...(isEmployer(data.employer) ? { employer: data.employer, role: ROLE_BY_EMPLOYER[data.employer] } : {}),
+    ...(typeof data.caseStudy === 'string' && data.caseStudy ? { caseStudy: data.caseStudy } : {}),
+    ...(data.highlight === true ? { highlight: true } : {}),
+    ...(typeof data.cover === 'string' && data.cover ? { cover: data.cover } : {}),
+    ...(typeof data.coverDark === 'string' && data.coverDark ? { coverDark: data.coverDark } : {}),
+    ...(typeof data.coverWidth === 'number' && data.coverWidth > 0 ? { coverWidth: data.coverWidth } : {}),
+    ...(typeof data.coverHeight === 'number' && data.coverHeight > 0 ? { coverHeight: data.coverHeight } : {}),
+    ...(links ? { links } : {}),
+  } satisfies Project
+}
+
 export function getAllProjectMeta(): ProjectMeta[] {
   return readMdxDir('projects').map((file) => {
-    const slug = file.replace(/\.mdx$/, '')
-    const raw = fs.readFileSync(path.join(CONTENT_DIR, 'projects', file), 'utf-8')
-    const { data, content } = matter(raw)
-    const links = parseProjectLinks(data.links)
-    return {
-      slug,
-      title: data.title,
-      excerpt: data.excerpt,
-      chain: data.chain,
-      stack: data.stack ?? [],
-      date: data.date,
-      outcome: extractOutcome(content),
-      ...(isEmployer(data.employer) ? { employer: data.employer, role: ROLE_BY_EMPLOYER[data.employer] } : {}),
-      ...(typeof data.caseStudy === 'string' && data.caseStudy ? { caseStudy: data.caseStudy } : {}),
-      ...(data.highlight === true ? { highlight: true } : {}),
-      ...(typeof data.cover === 'string' && data.cover ? { cover: data.cover } : {}),
-      ...(typeof data.coverDark === 'string' && data.coverDark ? { coverDark: data.coverDark } : {}),
-      ...(typeof data.coverWidth === 'number' && data.coverWidth > 0 ? { coverWidth: data.coverWidth } : {}),
-      ...(typeof data.coverHeight === 'number' && data.coverHeight > 0 ? { coverHeight: data.coverHeight } : {}),
-      ...(links ? { links } : {}),
-    } satisfies ProjectMeta
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { content, ...meta } = getProjectBySlug(file.slice(0, -4))
+    return meta
   }).sort((a, b) => Number(Boolean(b.highlight)) - Number(Boolean(a.highlight)) || (a.date < b.date ? 1 : -1))
 }
 
-// getProjectBySlug omitted — individual project pages are not in v1 scope (YAGNI)

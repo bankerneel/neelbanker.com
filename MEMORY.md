@@ -7,6 +7,10 @@
 
 ## Product / Brand
 
+- Chrome clipped roof signs outside their composited planes when all 38 buildings stood up. Keep the roof, object, side and wall inside the hinge box. Use the first kind to choose the architecture.
+
+- Neel approved a paper city for Projects. Preserve street order in `lib/city.ts`, use the same sign on the map and in the rooms, and keep client names private. The directory follows the original section order down to Ground.
+
 - The site icon is a white N with a yellow full stop on blue (`#193fff`, `#ffda29`), picked by Neel on 2026-12-27. The full stop is the one the homepage zooms into. `public/favicon.svg` is the only editable source: every page, the nav, the footer and the social cards use it. The 512 px icon has extra room so a round mask doesn't cut it.
 - Personal brand site for Neel Banker.
 - **2026-09: the whole site is being redesigned in Dream Bazaar (Direction P)** — muted pastel collage on a

@@ -9,8 +9,8 @@ test.describe('desktop nav', () => {
     const nav = page.getByRole('navigation', { name: 'Main navigation' })
     await nav.getByRole('link', { name: 'Projects' }).click()
     await expect(page).toHaveURL(/\/projects$/, { timeout: 20_000 })
-    await expect(nav.getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page')
-    await expect(nav.getByRole('link', { name: 'Writing' })).not.toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('navigation', {name:'Main',exact:true}).getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('navigation', {name:'Main',exact:true}).getByRole('link', { name: 'Writing' })).not.toHaveAttribute('aria-current', 'page')
   })
 
   test('header stays pinned and gains its paper strip on scroll', async ({ page }) => {

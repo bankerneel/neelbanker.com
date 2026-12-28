@@ -113,6 +113,7 @@ title: "Your Project Title"
 excerpt: "Short summary used on the projects page."
 stack: ["Solidity", "Node.js"]
 date: "2026-04-01"
+employer: "Tech Alchemy"   # or "SoluLab" or "Personal"
 ---
 ```
 
@@ -120,10 +121,9 @@ Optional frontmatter:
 
 ```mdx
 chain: "Ethereum mainnet"
-employer: "Tech Alchemy"   # or "SoluLab" or "Personal" — the group; shows Neel's role for it (lib/roles.ts)
 caseStudy: "https://www.solulab.com/case-study/…"   # official external case study, shown as a link
-highlight: true   # pins the project first on /projects with a handwritten "a favourite" note
-links:            # optional extra labelled links, rendered as chips on the card
+highlight: true   # optional for the earlier homepage preview
+links:            # optional extra buttons on the roof
   - label: "Repo"
     href: "https://github.com/bankerneel/wamt"
   - label: "Live demo"
@@ -135,10 +135,7 @@ coverHeight: 480
 ```
 
 `links` entries must be `{ label, href }` pairs with non-empty strings; anything else is ignored.
-Each chip gets a visible arrow and a screen-reader-only project title, wraps on narrow cards and
-keeps the site's focus ring. `cover` and `coverDark` are local WebP files kept small on purpose:
-the card uses pre-sized plain `img` elements (not `next/image`) and swaps them with `dark:` utilities,
-which follow `[data-theme="dark"]` rather than only the OS. Set the intrinsic width and height.
+The roof shows the links and the project sign. Cover fields are optional for older project cards.
 
 **Naming rule (2026-09-27): the name depends on the group** (`employer`).
 - **SoluLab:** the real product name (Neel is not under NDA with SoluLab), e.g. "DocTrace — File-less Records on
@@ -156,7 +153,8 @@ Example:
 
 ```mdx
 ---
-title: "Custody Platform Evaluation"
+title: "Project Scales — Custody Platform Evaluation"
+employer: "Tech Alchemy"
 excerpt: "A side-by-side architecture and cost review of two custody providers."
 chain: "Ethereum, Bitcoin, Polygon"
 stack: ["Fireblocks SDK", "BitGo SDK", "Node.js", "PostgreSQL"]
@@ -175,12 +173,12 @@ Explain the architecture and decisions.
 Notes:
 
 - The slug comes from the filename.
-- Projects are list-only right now; there is no individual project page helper.
-- Projects are sorted by `date` descending.
-- Write a `## Outcome` section as a bullet list of concrete results (numbers beat adjectives). The first two
-  bullets show on the project card as "what shipped" (three on the homepage). Projects without one simply
-  show no outcome block.
-- Add the new slug to `PROJECT_CATEGORIES` in `components/project-browser.tsx`, or it only appears under "All work".
+- Add one line to `stories` in `lib/city.ts` with the public sign name, slug, kinds and short description.
+  Keep street order. The line sets the house number and creates a static page at `/projects/<slug>`.
+  Set `employer` and `date` in the file. Add a matching drawing in `components/site/city/objects.tsx`.
+- Start the story with a `##` heading. Each level two heading outside code fences starts a floor.
+  Put the title description after an em dash or colon. Write Markdown with GFM tables.
+  Keep outcomes concrete. Run the city tests to check the street layout and directory.
 
 ## Drafts
 
