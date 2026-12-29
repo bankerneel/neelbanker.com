@@ -13,6 +13,7 @@ import '@/components/site/writing/writing.css'
 import '@/components/site/writing/article.css'
 
 type Props = {params: Promise<{slug:string}>}
+export const dynamicParams=false
 export function generateStaticParams(){
   return getAllArticleMeta().map(({slug})=>({slug}))
 }

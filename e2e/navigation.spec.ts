@@ -64,6 +64,11 @@ test.describe('theme', () => {
   test('a notFound() page still gets a theme', async ({ page }) => {
     await gotoHydrated(page, '/writing/not-a-real-slug')
     await expect(page.locator('html')).toHaveAttribute('data-theme', /^(light|dark)$/)
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+    await page.locator('#theme').click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+    await gotoHydrated(page, '/missing')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   })
 })
 
@@ -71,13 +76,15 @@ test.describe('writing archive filter', () => {
   test('filters by pillar and keeps the choice in the URL', async ({ page }) => {
     await gotoHydrated(page, '/writing')
     const filters = page.getByRole('group', { name: 'Filter by topic' })
-    const ai = filters.getByRole('button', { name: 'AI' })
+    const ai = filters.getByRole('button', { name: 'AI', exact: true })
     await waitForHydration(ai)
     await ai.click()
     await expect(page).toHaveURL(/\?pillar=ai$/)
-    await expect(filters.getByRole('button', { name: 'AI' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(filters.getByRole('button', { name: 'AI', exact: true })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByText(/^\d+ of \d+ articles$/)).toBeVisible()
 
+    await expect(page.locator('.ln-entry:visible:not([data-pillar=ai])')).toHaveCount(0)
+    await expect(page.locator('.ln-entry:visible').first()).toBeVisible()
     await gotoHydrated(page, '/writing?pillar=leadership')
     await expect(filters.getByRole('button', { name: 'Leadership' })).toHaveAttribute('aria-pressed', 'true')
   })
