@@ -10,10 +10,11 @@ try{localStorage.setItem('nb-theme',g('t','light'))}catch(e){}
 var f=q.get('f')?q.get('f').split(',').map(Number):Array.from({length:n},function(_,i){return n>1?a+(b-a)*i/(n-1):a});
 f.forEach(function(v,i){
   var c=document.createElement('div');c.className='c';c.style.cssText='width:'+w*s+'px;height:'+h*s+'px';
-  c.innerHTML='<b></b>';var fr=document.createElement('iframe');fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+s+')';
+  c.innerHTML='<b></b>';var fr=document.createElement('iframe');if(!q.get('live'))fr.setAttribute('aria-hidden','true');fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+s+')';
   c.appendChild(fr);document.getElementById('g').appendChild(c);
   fr.onload=function(){setTimeout(function(){
     var W=fr.contentWindow,D=W.document,dive=D.getElementById('dive'),y;
+    var css=D.createElement('style');css.textContent='html{scrollbar-width:none}';D.head.appendChild(css);W.dispatchEvent(new W.Event('resize'));
     function go(){var top=dive&&!q.get('all')?dive.offsetHeight-D.querySelector('.dv-stage').offsetHeight:D.documentElement.scrollHeight-h;y=Math.round(v*top);W.scrollTo({top:y,behavior:'instant'});}
     /* bar=57: as on a phone with its address bar hidden, where the small screen height is 57 less */
     if(q.get('bar')){var pr=W.HTMLElement.prototype,real=Object.getOwnPropertyDescriptor(pr,'offsetHeight').get;
