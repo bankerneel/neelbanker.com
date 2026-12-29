@@ -5,7 +5,7 @@
 /* Throwaway test page: the real site in same-origin frames at phone size. Never merged.
    ?p=/about&t=dark&w=393&h=742&s=.55&n=16 plus a,b (part of the page, 0..1), or f=list of fractions. */
 var q=new URLSearchParams(location.search),g=function(k,d){return q.get(k)||d};
-var p=g('p','/'),w=+g('w',393),h=+g('h',742),s=+g('s',.55),n=+g('n',16),a=+g('a',0),b=+g('b',1),out=[];
+var p=g('p','/'),w=+g('w',384),h=+g('h',783),s=+g('s',.55),n=+g('n',16),a=+g('a',0),b=+g('b',1),out=[];
 try{localStorage.setItem('nb-theme',g('t','light'))}catch(e){}
 var f=q.get('f')?q.get('f').split(',').map(Number):Array.from({length:n},function(_,i){return n>1?a+(b-a)*i/(n-1):a});
 f.forEach(function(v,i){
@@ -15,6 +15,9 @@ f.forEach(function(v,i){
   fr.onload=function(){setTimeout(function(){
     var W=fr.contentWindow,D=W.document,dive=D.getElementById('dive'),y;
     function go(){var top=dive&&!q.get('all')?dive.offsetHeight-D.querySelector('.dv-stage').offsetHeight:D.documentElement.scrollHeight-h;y=Math.round(v*top);W.scrollTo({top:y,behavior:'instant'});}
+    /* bar=57: as on a phone with its address bar hidden, where the small screen height is 57 less */
+    if(q.get('bar')){var pr=W.HTMLElement.prototype,real=Object.getOwnPropertyDescriptor(pr,'offsetHeight').get;
+      Object.defineProperty(pr,'offsetHeight',{configurable:true,get:function(){return real.call(this)-(this.style.height==='100svh'?+q.get('bar'):0)}});W.dispatchEvent(new W.Event('resize'));}
     /* arrive in small steps, the way a thumb does: from below when up=1 */
     go();setTimeout(function(){W.scrollTo({top:y+(q.get('up')?140:-140),behavior:'instant'});setTimeout(go,120);},200);
     c.firstChild.textContent=v.toFixed(3);
