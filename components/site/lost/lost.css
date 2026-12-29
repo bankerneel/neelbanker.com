@@ -1,10 +1,10 @@
 .lost{
   --land:#acf0cc;--water:#84cdff;--road:#fffaf0;--lemon:#ffdb35;--coral:#ff8267;
-  --pad:clamp(16px,3.2vw,64px);
 }
+.lost,.lost + footer{--pad:clamp(16px,3.2vw,64px)}
 [data-theme=dark] .lost{
-  --land:oklch(27% .048 163);--water:oklch(32% .064 246);
-  --road:oklch(24% .025 295);--lemon:oklch(32% .061 89);--coral:oklch(31% .083 25);
+  --land:oklch(27% .048 163);--water:oklch(39% .085 246);
+  --road:oklch(24% .025 295);--lemon:oklch(44% .089 84);--coral:oklch(42% .118 27);
 }
 .lost-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad) 24px}
 .lost .big{font-size:min(6.6vw,118px);margin:0}
