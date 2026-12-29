@@ -90,13 +90,18 @@ for (const route of ['/writing/cross-chain-credential-verification']) {
   })
 }
 
-test('the inner pages play the light version of the film', async ({ page }) => {
-  test.setTimeout(120_000) // two routes, each compiled on demand by the dev server
+test('newsletter opens on scroll and stays open with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  for (const route of ['/newsletter']) {
-    await gotoHydrated(page, route)
-    await expect(page.locator('header.intro-motion'), route).toHaveCount(1)
-    await expect(page.locator('.film-progress'), route).toHaveCount(1)
+  await gotoHydrated(page, '/newsletter')
+  const first = page.locator('#fit')
+  await expect(first).toHaveCSS('opacity', '0')
+  await page.evaluate(() => scrollTo(0, document.querySelector('#fit')!.getBoundingClientRect().top))
+  await expect(first).toHaveCSS('transform', 'none')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.evaluate(() => scrollTo(0, 0))
+  for (const panel of await page.locator('.nl-fold').all()) {
+    await expect(panel).toHaveCSS('opacity', '1')
+    await expect(panel).toHaveCSS('transform', 'none')
   }
 })
 

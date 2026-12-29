@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-29
 
+## Newsletter in Zoom
+
+- The blue full stop opens into a stamped letter at `/newsletter`. The sign-up fold posts JSON or a native form to the same route. Tests mock subscriptions and delivery.
+
 ## Resources in Zoom
 
 - Both guides open on the desk at `/resources` and read as sections without JavaScript. The library slips use the download API. Both A4 files now contain the guide text and embedded site fonts.
