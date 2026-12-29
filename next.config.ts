@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: { globalNotFound: true },
   async rewrites() {
     return {
       // The homepage is a self-contained page (public/home/): its own markup, styles and classic scripts,

@@ -1,5 +1,9 @@
 # Memory
 
+## 404 in Zoom
+
+With two root layouts, the old catch-all returned 404 but left the map out of the initial HTML. Use the global fallback and restrict slug routes to generated paths. Suggestions compare the pathname with server links locally. This replaces the earlier Glyph Drift guidance.
+
 ## Newsletter
 
 The Brief uses single opt-in with a welcome email. There is no confirmation link or separate confirmation page. The prior page described weekly delivery and linked to Writing without listing past articles.

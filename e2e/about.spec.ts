@@ -6,8 +6,10 @@ test('says who Neel is today, with accurate titles', async ({ page }) => {
   await page.goto('/about')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('I can build any part of it')
   const text = await page.locator('main').innerText()
-  expect(text).not.toMatch(/principal|ranked|15\+/i)
-  for (const line of ['Technical Architect, Hashirai', 'Blockchain Architect, Tech Alchemy']) {
+  // The project story ranks mentors. The medal must never claim a rank.
+  expect(text.replace('The first version ranked mentors with a single score.', '')).not.toMatch(/principal|ranked|15\+/i)
+  await expect(page.locator('.study')).not.toContainText(/rank|first place|#1/i)
+  for (const line of [/^Technical Architect\s*,\s*Hashirai$/, /^Blockchain Architect\s*,\s*Tech Alchemy$/]) {
     await expect(page.getByRole('heading', { name: line })).toBeVisible()
   }
 })

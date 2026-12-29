@@ -48,3 +48,9 @@ html[data-flip]::view-transition-old(root){animation-name:page-out;animation-tim
 html[data-flip]::view-transition-new(root){animation-name:page-in;animation-delay:.34s;animation-timing-function:cubic-bezier(0,.4,.3,1)}
 @keyframes page-out{to{transform:perspective(1800px) rotateY(-90deg)}}
 @keyframes page-in{from{transform:perspective(1800px) rotateY(90deg)}}
+/* Keep the map's navigation targets clear at the narrowest widths. */
+.site-head:has(+ .lost) a,.lost + footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+@media(max-width:640px){
+  .site-head:has(+ .lost){flex-wrap:wrap;row-gap:0;padding-block:4px}
+  .site-head:has(+ .lost) nav{order:1;width:100%;justify-content:space-between;gap:4px}
+}

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-29
 
+## 404 in Zoom
+
+- The global 404 zooms from a halftone to a site map. Missing pages, articles and projects serve the map in the 404 HTML. The particle version is retired. Browser review is pending.
+
 ## Newsletter in Zoom
 
 - The blue full stop opens into a stamped letter at `/newsletter`. The sign-up fold posts JSON or a native form to the same route. Tests mock subscriptions and delivery.

@@ -244,15 +244,13 @@ silently dropped by Turbopack in dev):
   on phones. The pinned track is 340svh on desktop and 220svh on phones, with vh fallbacks and `touch-action: pan-y`.
   There is no scroll hijacking. Canvas labels are clamped inside the drawing rect so phone labels do not clip.
 - Decorative canvases start only after first paint plus `requestIdleCallback` (`lib/idle.ts`), never ahead of LCP.
-  The 404 particles sit directly on the site background with no box, use `--dm-*` fills in both themes, and use
-  normal alpha blending in light mode and additive blending only in dark mode.
 - Budgets (measured 2026-09-27, 375px, CPU 4×, slow 4G): TBT unchanged at 86 ms, CLS 0, +2.5 KB JS,
   motion CSS 3.5 KB gz, 0 janky frames. A GSAP hook (+141 ms TBT, headline ~1s late) and a Three.js sky
   (+133 KB, −27% scroll fps) were built, measured and rejected — don't reintroduce them.
 
-### Hero systems on the homepage and 404 (2026-11-22, PR 21)
+### Hero systems on the homepage (2026-11-22, PR 21)
 
-Three new scenes sit on top of the film. All three keep the Dream Bazaar rules: colours come only from
+Two scenes sit on top of the film. Both keep the Dream Bazaar rules: colours come only from
 `--dm-*` tokens, there is no CDN and no external font, and decorative layers are `aria-hidden` while the
 real content stays in the HTML.
 
@@ -278,19 +276,6 @@ real content stays in the HTML.
   the drawing rect. Reduced motion drops the pin, hides the chip and readout, shows all three links and paints
   one still web3 frame. The blockchain readout may read the Ethereum head from the browser once every 12 s with
   a 3 s timeout, and stays labelled simulated on failure. Never call that RPC from a shell.
-- **Glyph Drift on the 404 only** (`components/particles/slot.tsx`, `components/particles/glyph-drift/`,
-  `app/(bazaar)/particles-404.css`): a transparent, full width slot above the destination links, with no border, tone
-  or shadow, so the sky and the arch show through. The only visible 404 is the particle glyphs. A visually
-  hidden `h1` says Page not found for assistive tech, and the handwritten line stays. three.js and the scene
-  are dynamic imported after the slot comes within 200px of the viewport, the main thread is idle after first
-  paint and a 5.2 s delay keeps the three.js parse outside the TBT window, so they are absent from every
-  route's initial bundle. The slot is `aria-hidden`, cycles the
-  words 404 and LOST, and reduced motion paints one still frame with no loop. Colours come from `--dm-ink`,
-  `--dm-accent-ink`, `--dm-terra`, `--dm-rose`, `--dm-lilac` and `--dm-sky`. Light mode uses normal alpha
-  blending because additive blending disappears on a pale ground; additive is used only in dark mode.
-  `/page-not-found-preview` renders this page with status 200 for tooling and previews; the real 404 still
-  returns 404. Ember Field and the rejected Particle Lab homepage placement are not shipped.
-
 Measured 2026-11-22 from clean production builds of `origin/dev` (32e68dd) and the PR 21 head (1f5feb7), Edge
 on this shared host, CPU 4x on both widths and slow 4G on the phone run. Each value is the median of 5 runs with
 BEFORE and AFTER interleaved and their order alternated, which removes the time drift seen in a first pass on
@@ -353,7 +338,9 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
   card with View Transitions and falls back to a plain switch.
 - Every page works without JavaScript and with reduced motion: write the full text in the server HTML first, then let a
   client part take over. Each page gets one idea of its own (home zooms, About turns a card), in the same colours and type.
-- Unmatched addresses go through `app/(bazaar)/[...missing]/page.tsx`, because a global 404 needs a single root layout.
+- `app/global-not-found.tsx` uses the Zoom layout and `app/(site)/lost.tsx` across both roots. Keep
+  `globalNotFound` enabled and `dynamicParams=false` on articles and projects so missing slugs serve the full HTML map.
+  Keep the 200 preview at `/page-not-found-preview`. Check map links against the sitemap in `__tests__/lost.test.tsx`.
 - Facts about Neel used by `/about` live in `lib/about.ts`. His title is Technical Architect at Hashirai and Blockchain
   Architect at Tech Alchemy, never "Principal". The gold medal is shown without a rank.
 - On `/about`, the stage releases its pin during the final gather. Keep the ace face through the end and
