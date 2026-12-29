@@ -25,9 +25,9 @@
     var W = 1290, H = 900, bleed = 0, phone = false, tablet = false, geo = null, theme = THEMES.light, dark = false, ctx = null, dpr = 1;
 
     /* ---------- layout ---------- */
-    function layout(vw, vh, isPhone, below) {
+    function layout(vw, vh, isPhone, hidden) {
       /* the picture runs on under a hidden browser bar; nothing is placed there */
-      bleed = below || 0;
+      bleed = hidden || 0;
       cached=null;needsSize=true; W = Math.max(280, vw); H = Math.max(360, vh); phone = isPhone;
       tablet = phone && W >= 600 && window.innerHeight > window.innerWidth;
       var art = phone ? { x: 16, y: H * .49, w: W - 32, h: H * .51 - 16 } : { x: W * .40, y: 84, w: W * .60 - 44, h: H - 128 };
