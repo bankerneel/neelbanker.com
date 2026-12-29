@@ -218,7 +218,7 @@ vercel --prod
 
 ## Maintenance Notes
 
-- Replace placeholder PDFs in `public/resources/` with production assets.
+- Publish each guide by moving its PDF from `content/resources/` to `public/resources/` and removing `comingSoon` from its MDX.
 - Keep Cal.com link/namespace in sync with the real booking setup.
 - Validate all route inputs with Zod and avoid exposing raw error details in API responses.
 - Escape user input before interpolating into HTML emails.

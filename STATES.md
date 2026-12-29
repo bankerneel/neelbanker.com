@@ -12,11 +12,11 @@ Last updated: 2026-12-29
 
 ## Resources in Zoom
 
-- Both guides open on the desk at `/resources` and read as sections without JavaScript. The library slips use the download API. Both A4 files now contain the guide text and embedded site fonts.
+- Both guides are tagged Coming soon. Their PDFs are under `content/resources/` and the download API refuses requests before contacting Resend.
 
 ## Speaking in Zoom
 
-- The server programme and CSS theatre now serve `/speaking`. Review camera stops, seats and lights in a browser.
+- The fourth spotlight is for NIT Jamshedpur at `/speaking#consensus`. About and the résumé link there while the recording is unavailable.
 
 ## File Purpose
 

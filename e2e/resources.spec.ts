@@ -1,17 +1,25 @@
 import { test, expect } from '@playwright/test'
+import { getAllResourceMeta } from '../lib/mdx'
 import { gotoHydrated } from './helpers'
 
-test('both books read in full without scripts', async ({browser}) => {
+const books = getAllResourceMeta()
+test('only published books open without scripts', async ({browser}) => {
   const page = await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:700}})
   await page.goto('/resources')
-  await expect(page.getByRole('table')).toBeVisible()
-  await expect(page.getByText('Events',{exact:true})).toBeVisible()
-  await expect(page.getByRole('checkbox')).toHaveCount(2)
+  for (const book of books) {
+    const article = page.locator('article').filter({hasText:book.title})
+    await expect(article.locator('form')).toHaveCount(book.comingSoon ? 0 : 1)
+    if (book.comingSoon) {
+      await expect(article.getByText('Coming soon')).toBeVisible()
+      await expect(article.locator('a,button,input,.bk-reader')).toHaveCount(0)
+    }
+  }
   await page.close()
 })
 
 for (const reducedMotion of ['reduce','no-preference'] as const) {
   test('turn the checklist by corner and keyboard with '+reducedMotion, async ({page}) => {
+    test.skip(books.find(book => book.slug === 'smart-contract-security-checklist')?.comingSoon === true,'Checklist is closed')
     await page.emulateMedia({reducedMotion})
     await page.route('**/api/download',route => route.fulfill({status:500,json:{}}))
     await gotoHydrated(page,'/resources')
@@ -40,13 +48,14 @@ for (const reducedMotion of ['reduce','no-preference'] as const) {
 test('covers, illustrations and stationery fit the desk', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'})
   await gotoHydrated(page,'/resources')
-  await page.locator('.bk-desk[data-ready]').waitFor()
+  await expect(page.locator('.bk-credit b')).toHaveCount(books.filter(book => book.comingSoon).length)
+  await expect(page.locator('main form')).toHaveCount(books.filter(book => !book.comingSoon).length)
   await page.evaluate(() => document.fonts.ready)
   for (const [width,height] of [[1440,813],[1366,700],[1024,768],[500,900],[360,740],[320,640],[2000,1200]]) {
     await page.setViewportSize({width,height})
     const bounds = await page.evaluate(() => {
       const desk = document.querySelector('.bk-desk')!.getBoundingClientRect()
-      const art = document.querySelectorAll('.bk-book, .bk-face svg, .bk-tools svg')
+      const art = document.querySelectorAll('.bk-book, .bk-face svg, .bk-credit b, .bk-tools svg')
       return Array.from(art).flatMap(piece => {
         const rect = piece.getBoundingClientRect()
         if (!rect.width) return []

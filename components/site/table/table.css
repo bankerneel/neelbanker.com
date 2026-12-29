@@ -112,6 +112,8 @@
 .study .dates{margin-top:auto}
 .study>div:first-child p{margin-bottom:8px}
 .talks{grid-column:1}
+.talks ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1280px){.talks ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .talks a{display:block;height:100%;text-decoration:none}
 .talks h4,.talks p{margin:14px;overflow-wrap:anywhere}
 .talks a:hover h4,.talks a:focus-visible h4{text-decoration:underline;text-underline-offset:3px}

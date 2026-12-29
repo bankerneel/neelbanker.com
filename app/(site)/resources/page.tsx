@@ -14,17 +14,25 @@ export const metadata = {
 }
 
 export default function Resources() {
+  const books = guides()
+  const available = books.filter(book => !book.comingSoon).length
   return <>
     <a className="skip" href="#available">Skip to books</a>
     <SiteHeader current="/resources"/>
     <main className="bk">
       <div className="bk-intro">
         <h1 className="big">Resources<i/></h1>
-        <p>{library.intro}</p>
+        <p>{available === 0 ? library.writing : available === books.length ? library.intro : library.mixed}</p>
       </div>
-      <div className="bk-desk" id="available">
+      <div className="bk-desk" id="available" data-closed={!available || undefined}>
         <Stationery/>
-        {guides().map(({slug, title, vault, pages}, index) =>
+        {books.map(({slug, title, vault, pages, comingSoon}, index) => comingSoon ?
+          <article key={slug} id={slug} className={vault ? 'bk-vault' : 'bk-check'}>
+            <div className="bk-book">
+              <h2 className="dv-sr">{title}</h2>
+              <Cover {...{title, vault, index}} stamp={library.pending}/>
+            </div>
+          </article> :
           <article key={slug} className={vault ? 'bk-vault' : 'bk-check'}>
             <a className="bk-book" href={'#'+slug} aria-label={'Open '+title}>
               <Cover {...{title, vault, index}}/>
@@ -46,7 +54,7 @@ export default function Resources() {
               <button className="bk-corner" aria-label="Turn page"/>
             </section>
           </article>)}
-        <Reader/>
+        {available > 0 && <Reader/>}
       </div>
     </main>
     <SiteFooter/>

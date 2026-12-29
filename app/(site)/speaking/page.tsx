@@ -41,7 +41,7 @@ export default function Speaking() {
               <p>{talk.description}</p>
               <ul aria-label="Topics">{talk.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
               <div className="sp-actions">
-                <a className="btn" href={talk.youtubeUrl} target="_blank" rel="noopener noreferrer">{copy.watch} ↗</a>
+                {talk.youtubeUrl ? <a className="btn" href={talk.youtubeUrl} target="_blank" rel="noopener noreferrer">{copy.watch} ↗</a> : <span>{copy.pending}</span>}
                 {talk.eventUrl && <a href={talk.eventUrl} target="_blank" rel="noopener noreferrer">{copy.event} ↗</a>}
                 <a href="#talks">{copy.programme} ↑</a>
               </div>

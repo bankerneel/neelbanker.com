@@ -3,8 +3,11 @@ import matter from 'gray-matter'
 import { getAllResourceMeta } from './mdx'
 
 export const library = {
-  title: 'Free Resources',
-  description: 'Free guides and playbooks on blockchain architecture and smart contract security.',
+  title: 'Resources',
+  description: 'My guides to blockchain custody and smart contract security.',
+  pending: 'Coming soon',
+  writing: 'Two guides are on their way.',
+  mixed: 'One guide is ready to read. The other is on its way.',
   intro: 'Open either guide to read it for free. I’ve included a PDF at the end.',
 }
 

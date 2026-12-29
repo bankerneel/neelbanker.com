@@ -131,7 +131,7 @@ export const resume = {
     { name: 'Best Team Lead of the Year', from: 'SoluLab', year: '2021 and 2022' },
     { name: 'Gold medal, MTech in Information Technology', from: 'Rai University', year: '' },
   ],
-  talks: TALKS.map(({ title, venue, youtubeUrl }) => ({ title, venue, href: youtubeUrl })),
+  talks: TALKS.map(({ title, venue, youtubeUrl, poster }) => ({ title, venue, href: youtubeUrl ?? `/speaking#${poster}` })),
   learning: 'Solidity security, Ethereum internals and Rust, online, 2021 to 2022.',
   languages: 'Gujarati (native), English and Hindi (full professional proficiency)',
 }

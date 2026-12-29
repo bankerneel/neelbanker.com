@@ -8,7 +8,7 @@ for (const [width,height] of [[1440,813],[1366,700],[1024,768],[500,900],[360,74
     await gotoHydrated(page,'/speaking')
     const hall = page.locator('.sp-hall')
     await expect(hall).toHaveAttribute('data-distance','hall')
-    for (const id of ['frame','chain','ship','invite']) {
+    for (const id of ['frame','chain','ship','consensus','invite']) {
       await page.locator(`#talks a[href="#${id}"]`).focus()
       await page.keyboard.press('Enter')
       await expect(hall).toHaveAttribute('data-focus',id)
@@ -42,6 +42,9 @@ test('scrolling takes the camera through the stage to the set', async ({page}) =
 test('the programme works without scripts', async ({browser,baseURL}) => {
   const page = await browser.newPage({javaScriptEnabled:false,baseURL})
   await page.goto('/speaking')
+  await page.locator('#talks a[href="#consensus"]').click()
+  await expect(page.locator('#consensus h2')).toBeInViewport()
+  await expect(page.locator('#consensus .sp-actions span')).toHaveText('Recording not out yet')
   await page.locator('#talks a[href="#invite"]').click()
   await expect(page.locator('#invite h2')).toBeInViewport()
   await expect(page.locator('article a[href*="youtube.com"]')).toHaveCount(3)

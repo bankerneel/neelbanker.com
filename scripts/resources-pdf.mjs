@@ -36,6 +36,6 @@ for (const file of readdirSync('content/resources').filter(name => name.endsWith
   <header>Neel Banker</header>${renderToStaticMarkup(content)}</html>`
   await page.setContent(input)
   await page.evaluate(() => document.fonts.ready)
-  await page.pdf({path:'public'+data.fileUrl, format:'A4', printBackground:true})
+  await page.pdf({path:'content'+data.fileUrl, format:'A4', printBackground:true})
 }
 await browser.close()

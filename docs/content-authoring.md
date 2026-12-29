@@ -95,7 +95,7 @@ fileUrl: "/resources/smart-contract-launch-checklist.pdf"
 Add the resource overview here.
 ```
 
-Also add the downloadable file to `public/resources/`.
+For an unfinished guide set `comingSoon: true` and keep the PDF in `content/resources/`. To publish, move the PDF to `public/resources/` and remove the flag.
 
 Notes:
 
@@ -217,7 +217,7 @@ Before committing content:
 
 1. Confirm the frontmatter keys match the examples above.
 2. Confirm the pillar is one of `blockchain`, `ai`, or `leadership` when required.
-3. Confirm any `fileUrl` points to a file that exists in `public/resources/`.
+3. Confirm each published `fileUrl` points to a file that exists in `public/resources/`.
 4. Run `npx vitest run __tests__/lib/writing-zooms.test.ts __tests__/writing-scenes.test.tsx` for articles.
 5. Run `npm run lint`.
 

@@ -77,6 +77,7 @@ export function getAllResourceMeta(): ResourceMeta[] {
       title: data.title,
       description: data.description,
       fileUrl: data.fileUrl,
+      comingSoon: data.comingSoon === true,
       subscribeOptIn: true,
     } satisfies ResourceMeta
   })

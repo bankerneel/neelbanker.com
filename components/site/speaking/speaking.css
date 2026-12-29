@@ -15,14 +15,16 @@
 }
 .sp [data-scene=frame]{--tone:#ffda29;--beam:#fff4a6}
 .sp [data-scene=chain]{--tone:#70efbf;--beam:#a6ffe2}
+.sp [data-scene=consensus]{--tone:#c4adff;--beam:#e7dbff}
 .sp [data-scene=ship]{--tone:#ff9077;--beam:#ffd2b6}
-.sp [data-scene=invite]{--tone:#c3adff;--beam:#eedbff}
+.sp [data-scene=invite]{--tone:#ffacd5;--beam:#ffe0f2}
 [data-theme=dark] .sp [data-scene=frame]{--beam:#ffe48241}
 [data-theme=dark] .sp [data-scene=chain]{--beam:#6fffc444}
+[data-theme=dark] .sp [data-scene=consensus]{--beam:#c7a2ff48}
 [data-theme=dark] .sp [data-scene=ship]{--beam:#ff997946}
-[data-theme=dark] .sp [data-scene=invite]{--beam:#c7a2ff48}
+[data-theme=dark] .sp [data-scene=invite]{--beam:#ffaad544}
 body:has(.sp) .site-head a,body:has(.sp) footer a,.sp a {
-  display:inline-flex;align-items:center;min-height:44px
+  display:inline-flex;align-items:center;min-height:44px;min-width:44px
 }
 body:has(.sp) footer{margin:40px var(--pad,4vw);padding-bottom:24px}
 .sp > header,.sp-track{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:4vw}
@@ -65,28 +67,37 @@ body:has(.sp) footer{margin:40px var(--pad,4vw);padding-bottom:24px}
 .sp-world,.sp-window svg{position:absolute;inset:0;width:100%;height:100%}
 .sp-window svg{stroke:var(--rim);stroke-width:3.5;stroke-linejoin:round}
 .sp-prop{stroke:#101116}
-.sp-hall[data-focus=frame]{--pan:25%;--turn:-33deg}
-.sp-hall[data-focus=chain]{--pan:0%;--turn:20deg}
-.sp-hall[data-focus=ship]{--pan:-25%;--turn:33deg}
-.sp-hall[data-focus=invite]{--pan:0%;--turn:-20deg}
+.sp-hall:is([data-focus=frame],:not([data-focus]):has(+ .sp-script #frame:target)){--pan:30%;--turn:-33deg}
+.sp-hall:is([data-focus=chain],:not([data-focus]):has(+ .sp-script #chain:target)){--pan:10%;--turn:20deg}
+.sp-hall:is([data-focus=ship],:not([data-focus]):has(+ .sp-script #ship:target)){--pan:-10%;--turn:33deg}
+.sp-hall:is([data-focus=consensus],:not([data-focus]):has(+ .sp-script #consensus:target)){--pan:-30%;--turn:-33deg}
+.sp-hall:is([data-focus=invite],:not([data-focus]):has(+ .sp-script #invite:target)){--pan:0%;--turn:-20deg}
 .sp-hall[data-distance=stage]{--depth:260px;--shift:3%;--offset:calc(var(--pan)*.35)}
-.sp-hall[data-distance=set]{--depth:665px;--shift:8%;--offset:var(--pan)}
+/* A native hash jump can frame the set before hydration or without scripts. */
+.sp-hall:not([data-focus]):has(+ .sp-script :is(article,section):target),
+.sp-hall[data-distance=set]{--depth:710px;--shift:6.7%;--offset:var(--pan)}
 .sp-world{transform:perspective(1000px) translateZ(var(--depth,0px)) translate(var(--offset,0%),var(--shift,0%))}
 .sp-row{--speed:1.1;transform:perspective(1000px) translateZ(calc(var(--depth,0px)*var(--speed)))}
 .sp-row:nth-child(3){--speed:1.22}
-.sp-row:nth-child(4){--speed:1.32}
+.sp-row:nth-child(4){--speed:1.28}
 .sp-turn{transform:perspective(200px) rotateY(var(--turn,0deg))}
 .sp-world [data-scene=invite],.sp-hall[data-focus=invite] svg[data-scene]:not([data-scene=invite]){opacity:0}
 .sp-hall[data-focus=invite] [data-scene=invite]{opacity:1}
+.sp-hall:not([data-focus]):has(+ .sp-script #frame:target) svg[data-scene]:not([data-scene=frame]),
+.sp-hall:not([data-focus]):has(+ .sp-script #chain:target) svg[data-scene]:not([data-scene=chain]),
+.sp-hall:not([data-focus]):has(+ .sp-script #ship:target) svg[data-scene]:not([data-scene=ship]),
+.sp-hall:not([data-focus]):has(+ .sp-script #consensus:target) svg[data-scene]:not([data-scene=consensus]),
 .sp-hall[data-distance=set][data-focus=frame] svg[data-scene]:not([data-scene=frame]),
 .sp-hall[data-distance=set][data-focus=chain] svg[data-scene]:not([data-scene=chain]),
+.sp-hall[data-distance=set][data-focus=consensus] svg[data-scene]:not([data-scene=consensus]),
 .sp-hall[data-distance=set][data-focus=ship] svg[data-scene]:not([data-scene=ship]){opacity:0}
 .sp-hall:not([data-focus]):has(+ .sp-script #invite:target) [data-scene=invite]{opacity:1}
-.sp-hall:not([data-focus]):has(+ .sp-script #invite:target) [data-scene=chain]{opacity:0}
+.sp-hall:not([data-focus]):has(+ .sp-script #invite:target) svg[data-scene]:not([data-scene=invite]){opacity:0}
 .sp-light{transform-origin:0 50px}
-.sp-hall:is([data-focus=frame],[data-focus=chain],[data-focus=ship]) .sp-light{opacity:.25;transform:rotate(14deg)}
+.sp-hall:is([data-focus=frame],[data-focus=chain],[data-focus=ship],[data-focus=consensus]) .sp-light{opacity:.25;transform:rotate(14deg)}
 .sp-hall[data-focus=frame] [data-scene=frame] .sp-light,
 .sp-hall[data-focus=chain] [data-scene=chain] .sp-light,
+.sp-hall[data-focus=consensus] [data-scene=consensus] .sp-light,
 .sp-hall[data-focus=ship] [data-scene=ship] .sp-light{opacity:1;transform:rotate(0deg)}
 @media(prefers-reduced-motion:no-preference){
   .sp-hall[data-live] :is(.sp-world,.sp-row,.sp-turn,.sp-light){transition:transform .86s cubic-bezier(.4,0,.15,1),opacity .5s}
@@ -94,12 +105,15 @@ body:has(.sp) footer{margin:40px var(--pad,4vw);padding-bottom:24px}
   .sp-hall[data-live][data-focus=frame] [data-scene=frame] .sp-light,
   .sp-hall[data-live][data-focus=chain] [data-scene=chain] .sp-light,
   .sp-hall[data-live][data-focus=ship] [data-scene=ship] .sp-light,
+  .sp-hall[data-live][data-focus=consensus] [data-scene=consensus] .sp-light,
   .sp-hall[data-live][data-focus=invite] [data-scene=invite] .sp-light{animation:sp-swing .85s ease-out}
   .sp-hall[data-live][data-focus=ship] .sp-lift{animation:sp-load 2.4s ease-in-out 2 alternate}
   .sp-hall[data-live][data-focus=chain] .sp-blocks{animation:sp-float 2s ease-in-out 2 alternate}
   .sp-hall[data-live][data-focus=frame] .sp-frames{animation:sp-float 1.7s ease-in-out 2 alternate}
+  .sp-hall[data-live][data-focus=consensus] .sp-vote{animation:sp-vote 1.5s ease-in-out 2}
   .sp nav b{transition:transform .25s}
 }
+@keyframes sp-vote{40%{transform:translateY(10px) rotate(-12deg)}75%{transform:rotate(6deg)}}
 @keyframes sp-swing{from{transform:rotate(-19deg)}65%{transform:rotate(4deg)}}
 @keyframes sp-load{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(14px)}}
 @keyframes sp-float{to{transform:translateY(-7px)}}
@@ -115,7 +129,7 @@ body:has(.sp) footer{margin:40px var(--pad,4vw);padding-bottom:24px}
   .sp-script :is(article,section){min-height:calc(100svh - var(--height) - 48px);padding:26px 0 54px}
   .sp h2{font-size:clamp(30px,7.8vw,44px)}
 }
-@media(max-width:540px){
+@media(max-width:620px){
   body:has(.sp) .site-head{flex-wrap:wrap;gap:0}
   body:has(.sp) .site-head nav{order:3;width:100%;justify-content:space-between;gap:4px}
 }

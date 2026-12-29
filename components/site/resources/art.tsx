@@ -62,12 +62,12 @@ export function Illustration({vault}:{vault:boolean}) {
   </svg>
 }
 
-export function Cover({title,vault,index}:{title:string;vault:boolean;index:number}) {
-  return <span className="bk-face" aria-hidden="true">
-    <span className="bk-spine"><b>NB</b><span>{vault?'Custody':'Security'}</span>0{index+1}</span>
-    <strong>{title}</strong>
+export function Cover({title,vault,index,stamp}:{title:string;vault:boolean;index:number;stamp?:string}) {
+  return <span className="bk-face" aria-hidden={stamp ? undefined : true}>
+    <span className="bk-spine" aria-hidden="true"><b>NB</b><span>{vault?'Custody':'Security'}</span>0{index+1}</span>
+    <strong aria-hidden="true">{title}</strong>
     <Illustration vault={vault}/>
-    <span className="bk-credit">Neel Banker <span>↗</span></span>
+    <span className="bk-credit">Neel Banker {stamp ? <b>{stamp}</b> : <span>↗</span>}</span>
   </span>
 }
 

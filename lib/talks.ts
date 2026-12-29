@@ -1,10 +1,10 @@
 export interface TalkMeta {
   title: string
-  poster: 'frame' | 'chain' | 'ship'
+  poster: 'frame' | 'chain' | 'ship' | 'consensus'
   venue: string
   type: string
   description: string
-  youtubeUrl: string
+  youtubeUrl?: string
   eventUrl?: string
   topics: string[]
 }
@@ -40,5 +40,14 @@ export const TALKS: TalkMeta[] = [
       'I showed how to package a React.js app for development, staging and production with Docker and Docker Compose.',
     youtubeUrl: 'https://www.youtube.com/watch?v=rvjnvZ6utpM',
     topics: ['Docker', 'Docker Compose', 'Multi-stage Builds', 'DevOps'],
+  },
+  {
+    title: 'Blockchain: Contract to Consensus',
+    poster: 'consensus',
+    venue: 'Society of Computer Applications at NIT Jamshedpur',
+    type: 'Online guest lecture · June 2023',
+    description:
+      'I explained what a blockchain is and how public, private, consortium and hybrid chains differ. I covered consensus, DeFi and first smart contracts using ERC-721 and ERC-1155.',
+    topics: ['PoW', 'PoS', 'DPoS', 'PBFT', 'DeFi', 'ERC-721', 'ERC-1155'],
   },
 ]

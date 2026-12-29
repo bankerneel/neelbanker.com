@@ -22,9 +22,9 @@ function mount(desk: HTMLElement) {
   observer.observe(desk)
   desk.dataset.ready = ''
 
-  for (const article of desk.querySelectorAll('article')) {
+  for (const reader of desk.querySelectorAll<HTMLElement>('.bk-reader')) {
+    const article = reader.closest('article')!
     const cover = article.querySelector('a')!
-    const reader = article.querySelector('section')!
     const pages = Array.from(reader.querySelectorAll<HTMLElement>('.bk-page'))
     const back = reader.querySelector<HTMLButtonElement>('[data-back]')!
     const next = reader.querySelector<HTMLButtonElement>('[data-next]')!

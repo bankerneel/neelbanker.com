@@ -10,7 +10,7 @@ The Brief uses single opt-in with a welcome email. There is no confirmation link
 
 ## Resources
 
-Reading is open. Email is for PDF delivery only, with separate newsletter consent. The provider comparison describes one workload. Check with the author before updating any figures.
+A guide marked `comingSoon: true` has a closed cover, no reader or slip, and a 409 from the download API. Published guides are open to read. Email is for PDF delivery only, with separate newsletter consent. The provider comparison describes one workload. Check with the author before updating any figures.
 
 ## File Role
 
@@ -19,7 +19,7 @@ Reading is open. Email is for PDF delivery only, with separate newsletter consen
 
 ## Speaking
 
-- Camera distance follows the server programme. Keep recording links direct and load no YouTube assets on Speaking.
+- Camera distance follows the server programme. Use the talk hash for unrecorded links. Keep recording links direct and load no YouTube assets on Speaking.
 
 ## Product / Brand
 
