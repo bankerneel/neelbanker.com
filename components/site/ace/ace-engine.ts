@@ -118,7 +118,10 @@ export function mountAce(track: HTMLElement) {
     wipes.forEach(el => el.style.transform = `scaleX(${wipe})`)
     if (active !== index) {
       active = index
-      copies.forEach((copy, i) => copy.classList.toggle('ac-live', i === index))
+      copies.forEach((copy, i) => {
+        copy.inert = i !== index
+        copy.classList.toggle('ac-live', i === index)
+      })
       nav.forEach((button, i) => {
         button.tabIndex = i === Math.min(3, index) ? 0 : -1
         if (i === index) button.setAttribute('aria-current', 'step')
@@ -130,6 +133,7 @@ export function mountAce(track: HTMLElement) {
     }
     if (copies[index]) {
       copies[index].style.opacity = String(text)
+      copies[index].inert = text <= 0
       copies[index].classList.toggle('ac-live', text > 0)
     }
     count.style.opacity = index === 3 ? String(text) : '0'
@@ -220,7 +224,8 @@ export function mountAce(track: HTMLElement) {
     active = -1
     const height = stage.clientHeight
     const heights = copies.map(el => el.offsetHeight)
-    const tops = heights.map(n => n + 76)
+    const header = stage.querySelector('header')?.offsetHeight || 68
+    const tops = heights.map(n => n + header + 8)
     tops[0] += 22
     if (width < 900 ? Math.max(...tops) > height - 166 : Math.max(...heights) > height - 144) pinned = false
     track.classList.toggle('ac-pin', pinned)
@@ -233,7 +238,7 @@ export function mountAce(track: HTMLElement) {
     wipes[0].style.width = x + .5 + 'px'
     wipes[1].style.width = width - x + .5 + 'px'
     if (!pinned) {
-      copies.forEach(el => el.style.removeProperty('opacity'))
+      copies.forEach(el => { el.inert = false; el.style.removeProperty('opacity') })
       progress = 0
     } else if (before && scrollY > offset && progress < 1) {
       window.scrollTo({ top: offset + trackAt(progress) * distance, behavior: 'instant' })
@@ -358,7 +363,7 @@ export function mountAce(track: HTMLElement) {
     stage.classList.remove('ac-gather')
     track.classList.remove('ac-ready', 'ac-pin')
     track.style.removeProperty('--screens')
-    copies.forEach(el => el.classList.remove('ac-live'))
+    copies.forEach(el => { el.inert = false; el.classList.remove('ac-live') })
     all('.ac-selected').forEach(el => el.classList.remove('ac-selected'))
     all('[data-group] button').forEach(el => {
       el.removeAttribute('tabindex')

@@ -1,5 +1,5 @@
 .sp {
-  --pad:clamp(16px,4vw,76px);
+  --pad:var(--page-edge);
   --line:var(--ink);
   --wall:#aac1ff; --deck:#ffe6ae; --pit:#675799; --runner:#ed6b51;
   --curtain:#fa735e; --seat:#ff927c; --seat-side:#ad374a; --rig:#464370;
@@ -23,10 +23,9 @@
 [data-theme=dark] .sp [data-scene=consensus]{--beam:#c7a2ff48}
 [data-theme=dark] .sp [data-scene=ship]{--beam:#ff997946}
 [data-theme=dark] .sp [data-scene=invite]{--beam:#ffaad544}
-body:has(.sp) .site-head a,body:has(.sp) footer a,.sp a {
+.sp a {
   display:inline-flex;align-items:center;min-height:44px;min-width:44px
 }
-body:has(.sp) footer{margin:40px var(--pad,4vw);padding-bottom:24px}
 .sp > header,.sp-track{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:4vw}
 .sp > header{align-items:center;margin:1vw 0 clamp(32px,4vw,72px)}
 .sp .big{font-size:min(11.5vw,228px);margin:0}
@@ -118,18 +117,14 @@ body:has(.sp) footer{margin:40px var(--pad,4vw);padding-bottom:24px}
 @keyframes sp-load{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(14px)}}
 @keyframes sp-float{to{transform:translateY(-7px)}}
 @media(max-width:899px){
-  .sp{--height:min(57.5vw,36svh,calc(62.5vw - 20px))}
+  .sp{--height:min(56vw,36svh,calc(62.5vw - 30px))}
   .sp > header,.sp-track{display:block}
   .sp .big{font-size:20vw;margin:22px 0}
   .sp header p{font-size:clamp(19px,4vw,26px)}
   .sp-hall{top:0;padding:14px 0 24px;z-index:1;background:var(--bg)}
-  .sp-window{height:var(--height);width:calc(var(--height)*1.6);margin:auto;box-shadow:7px 7px var(--line)}
+  .sp-window{height:var(--height);width:calc(var(--height)*1.6);margin:auto;position:relative;left:-3.5px;box-shadow:7px 7px var(--line)}
   .sp-script{max-width:620px;margin:12px auto}
   .sp-script > *{scroll-margin-top:calc(var(--height) + 48px)}
   .sp-script :is(article,section){min-height:calc(100svh - var(--height) - 48px);padding:26px 0 54px}
   .sp h2{font-size:clamp(30px,7.8vw,44px)}
-}
-@media(max-width:620px){
-  body:has(.sp) .site-head{flex-wrap:wrap;gap:0}
-  body:has(.sp) .site-head nav{order:3;width:100%;justify-content:space-between;gap:4px}
 }

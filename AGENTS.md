@@ -5,6 +5,10 @@ Current stack: Next.js 16 App Router · Tailwind v4 · shadcn/ui · MDX · Resen
 
 ---
 
+## Current Zoom rules (2026-12-29)
+
+The public site uses `app/(site)` and the static `public/home`. The Bazaar routes, prototypes and old film are retired. Historical directions below apply only where compatible with Zoom. Use `--page-edge` and `--header-height` in `public/site/site.css`. Keep four header links and end the footer with Go to top. Project titles use a colon between the approved name and subtitle. Preserve codenames, URLs, code, Newsletter copy and closed books. Use British prose and curly punctuation. Share posters use local HostS. For this inspection use source, calculations and unit tests only. The owner handles visual preview.
+
 ## Critical: Next.js 16 patterns
 
 - All request APIs are **async**: `await cookies()`, `await headers()`, `await params`, `await searchParams`

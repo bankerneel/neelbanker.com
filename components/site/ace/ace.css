@@ -1,7 +1,7 @@
 #ace-track{
   --blue:#193fff;--blue-rim:#91a5ff;--on-blue:white;--gold:#ffda29;--black:#101116;--pink:#f6b4ed;--mint:#70f1bf;
   --team:var(--pink);--team-t:var(--black);--shade:var(--black);--paper:white;
-  --pad:clamp(20px,5vw,72px);--head:68px;--gap:clamp(12px,1.8vh,24px);
+  --pad:var(--page-edge);--head:var(--header-height);--gap:clamp(12px,1.8vh,24px);
   --body:clamp(16px,min(1.46vw,2.32vh),24px);
   --title:clamp(40px,min(5.7vw,9.1vh),112px);
   --hero:clamp(50px,min(7.25vw,11.5vh),154px)
@@ -20,7 +20,7 @@
 [data-theme=dark] .ac-nav button[aria-current]{background:var(--on,var(--letter));border-color:var(--on,var(--letter));color:var(--black)}
 [data-theme=dark] .ac-count{color:var(--pink)}
 #ace-track :focus-visible{outline-color:currentColor}
-#ace-track .site-head{padding:0 var(--pad);height:var(--head);position:relative;z-index:4}
+#ace-track .site-head{position:relative;z-index:4}
 .ac-stage{position:relative}
 .ac-copy{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:6vw var(--pad);font-size:var(--body);line-height:1.33}
 .ac-copy>div:first-child,.ac-answers>div{display:grid;gap:var(--gap);align-content:start;min-width:0}
@@ -164,7 +164,7 @@
   .ac-copy{line-height:1.25}
 }
 @media(max-width:899px){
-  #ace-track{--head:56px;--gap:12px;--pad:5vw;--body:17px;--hero:min(10vw,8vh);--title:6vh}
+  #ace-track{--gap:12px;--body:17px;--hero:min(10vw,8vh);--title:6vh}
   .ac-copy{grid-template-columns:1fr;padding-block:44px}
   .ac-copy p{max-width:none}
   .ac-still{width:min(46%,27vh)}
@@ -176,10 +176,7 @@
   .ac-nav span{bottom:64px;left:50%;transform:translateX(-50%)}
 }
 @media(max-width:599px){
-  #ace-track{--body:clamp(14px,1.85svh,16px);--pad:16px;--gap:clamp(6px,1svh,10px);--hero:min(12vw,6svh);--title:min(9vw,4.6svh)}
-  #ace-track .site-head,#ace-track .site-head nav{gap:12px}
-  #ace-track .site-head a{display:flex;align-items:center;min-height:44px}
-  #ace-track .site-head nav a:is([href="/about"],[href="/work-with-me"]){display:none}
+  #ace-track{--body:clamp(14px,1.85svh,16px);--gap:clamp(6px,1svh,10px);--hero:min(12vw,6svh);--title:min(9vw,4.6svh)}
   .ac-copy{line-height:1.21}
   .ac-copy h3{font-size:1.23em}
   .ac-copy .btn{display:flex;align-items:center;padding:7px 14px;min-height:44px}

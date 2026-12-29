@@ -39,6 +39,7 @@ function readArticle(dir: 'writing' | 'drafts', file: string): Article {
   return {
     slug: file.replace(/\.mdx$/, ''),
     title: data.title,
+    seoTitle: data.seoTitle,
     date: data.date,
     pillar: data.pillar,
     excerpt: data.excerpt,

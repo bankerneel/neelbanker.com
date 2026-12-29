@@ -1,5 +1,5 @@
 .wk-work {
-  --wk-pad:clamp(16px,4vw,76px); --wk-black:#101116; --wk-blue:#193fff; --wk-yellow:#ffda29;
+  --wk-pad:var(--page-edge); --wk-black:#101116; --wk-blue:#193fff; --wk-yellow:#ffda29;
   --wk-mint:#70f1bf; --wk-coral:#ff816c; --wk-pink:#ffadcf; --wk-sky:#81cdff; --wk-violet:#bca2ff;
   --wk-rim:#101116; --wk-metal:#dce2f3; --wk-stage:#e9edff;
   --wk-pin:0px; --wk-line:3px solid var(--wk-rim);
@@ -10,7 +10,6 @@
   --rule:#727e94; --wk-blue:#2f41a0; --wk-yellow:#f0d050; --wk-mint:#65cfaa; --wk-coral:#ef8877;
   --wk-pink:#dc9dbc; --wk-sky:#88b6e3; --wk-rim:#929bad; --wk-metal:#262d42; --wk-stage:#101424;
 }
-.wk-work+footer {margin:32px 4vw}
 .wk-intro {padding:2vw var(--wk-pad) 24px; display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:14px 4vw}
 .wk-intro .big {font-size:6.95vw; margin:0}
 .wk-intro p {font-size:clamp(21px,1.95vw,36px); line-height:1.25; max-width:41ch}
@@ -130,10 +129,10 @@
   .wk-stamp {position:sticky; top:12svh}
 }
 .wk-pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
-.wk-work :is(input:not([type=range]),select,textarea) {display:block; width:100%; min-width:0; font:inherit; color:var(--ink); background:var(--bg); padding:10px; border:2px solid; border-radius:0; resize:vertical}
+.wk-work :is(input:not([type=range],[hidden]),select,textarea) {display:block; width:100%; min-width:0; font:inherit; color:var(--ink); background:var(--bg); padding:10px; border:2px solid; border-radius:0; resize:vertical}
 .wk-work :is(label,button) {font-weight:700}
 .wk-sheet select {cursor:pointer}
-.wk-sheet button:disabled {cursor:wait; opacity:.7}
+.wk-sheet button:disabled {cursor:wait; border-style:dashed}
 .wk-error {color:#a1200e; font-weight:700}
 [data-theme=dark] .wk-error {color:#ffaf9e}
 .wk-work [aria-invalid=true] {border-style:dashed!important}
@@ -162,9 +161,6 @@
   .wk-board {margin-top:60px}
 }
 @media(max-width:600px) {
-  .site-head:has(+.wk-work) {flex-wrap:wrap; gap:0 12px; padding-block:4px}
-  .site-head:has(+.wk-work) nav {order:3; width:100%; justify-content:space-between}
-  .site-head:has(+.wk-work) :is(a,button),.wk-work+footer a {display:inline-flex; align-items:center; min-height:44px; margin-block:0}
   .wk-intro {padding-block:0 12px}
   .wk-links {column-gap:14px}
   .wk-pair {grid-template-columns:minmax(0,1fr)}

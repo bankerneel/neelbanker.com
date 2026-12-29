@@ -11,6 +11,7 @@ import '@/components/site/writing/archive.css'
 
 const description='Read any article at the distance you like: in one sentence, in two minutes or less, or in full.'
 export const metadata={title:'Writing',description,alternates:{canonical:'/writing'},
+  twitter:{card:'summary_large_image' as const,title:'Writing',description,images:['/opengraph-image']},
   openGraph:{title:'Writing',description,url:'/writing',images:['/opengraph-image']}}
 
 export default function Writing(){
@@ -59,6 +60,6 @@ export default function Writing(){
       <p className="ln-mail">New articles go out in The Architect’s Brief. <a href="/newsletter">Get it by email</a></p>
       <Archive/>
     </main>
-    <SiteFooter/>
+    <SiteFooter current="/writing"/>
   </>
 }

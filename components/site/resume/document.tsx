@@ -114,11 +114,11 @@ export function Document() {
           ))}
         </ul>
       </section>
-      <section>
-        <h3 data-move="">{h.education}</h3>
+      <section className="rs-education" data-move="">
+        <h3>{h.education}</h3>
         {r.education.map((e, i) => (
           <div key={e.degree}>
-            <p data-move="">
+            <p className="rs-degree">
               <b>{e.degree}</b> {e.school} <time>{dates(e)}</time>
             </p>
             {!i && (

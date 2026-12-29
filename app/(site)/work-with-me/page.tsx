@@ -10,6 +10,7 @@ import '@/components/site/work/work.css'
 const {title, description} = work
 export const metadata = {
   title, description, alternates:{canonical:'/work-with-me'},
+  twitter:{card:'summary_large_image' as const,title,description,images:['/opengraph-image']},
   openGraph:{title, description, url:'/work-with-me', images:['/opengraph-image']},
 }
 
@@ -20,8 +21,9 @@ function Links({links}:{links:string[][]}) {
 
 export default function WorkWithMe() {
   return <>
+    <a className="skip" href="#content">Skip to content</a>
     <SiteHeader current="/work-with-me"/>
-    <main className="wk-work">
+    <main id="content" tabIndex={-1} className="wk-work">
       <div className="wk-intro">
         <h1 className="big">{work.heading}<i/></h1>
         <p>{work.summary}</p>
@@ -66,6 +68,6 @@ export default function WorkWithMe() {
       </section>
       <Links links={work.links}/>
     </main>
-    <SiteFooter/>
+    <SiteFooter current="/work-with-me"/>
   </>
 }

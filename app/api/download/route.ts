@@ -40,13 +40,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'This guide is coming soon.' }, { status: 409 })
     }
 
-    // Optionally subscribe to newsletter (explicit opt-in only — GDPR compliant)
+    // Optionally subscribe to newsletter (explicit opt-in only, GDPR compliant)
     if (optIn && NEWSLETTER_AUDIENCE_ID) {
       await resend.contacts.create({
         email,
         audienceId: NEWSLETTER_AUDIENCE_ID,
         unsubscribed: false,
-      }).catch(() => null) // Don't block download on subscribe failure
+      }).catch(() => null) // Don’t block download on subscribe failure
     }
 
     // Send download link by email

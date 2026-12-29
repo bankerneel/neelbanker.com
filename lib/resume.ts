@@ -88,7 +88,7 @@ export const resume = {
           ],
         },
         {
-          title: 'Blockchain Developer', start: JOBS[2].start, end: '2021-03',
+          title: JOBS[2].title, start: JOBS[2].start, end: '2021-03',
           lines: [
             { text: 'I designed networks and set up public and private blockchains on AWS and Azure.', topics: ['devops', 'architecture', 'blockchain'], page: true },
             { text: 'I wrote and audited smart contracts for international clients.', topics: ['blockchain'] },

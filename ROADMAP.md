@@ -8,6 +8,8 @@
 
 ## Now
 
+- Owner preview of portrait landing scenes, the shared frame, deck, printing and both themes. Confirm whether the existing Cal event is configured for 45 minutes.
+
 - Review the Zoom resume on phones and desktop, including keyboard navigation and print preview on A4 and Letter.
 
 - Review Writing in both themes, including mobile width, zoom restoration, Back, reduced motion, print and scripts disabled.

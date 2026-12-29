@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-29
 
+## Inspection round 1
+
+All public routes now share the Zoom frame. The static landing page has portrait scene adjustments. Resume spacing, reading surfaces, project summaries, metadata, links and contact errors have been reviewed. Old preview routes and their components are removed. The server-rendering tests cover all 49 sitemap destinations and the missing-page preview. Visual, interaction and print checks remain with the owner.
+
 ## 404 in Zoom
 
 - The global 404 zooms from a halftone to a site map. Missing pages, articles and projects serve the map in the 404 HTML. The particle version is retired. Browser review is pending.

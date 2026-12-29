@@ -15,7 +15,7 @@ afterEach(() => {
 
 it('serves the complete copy, stops and jump destinations without scripts', () => {
   const doc = new DOMParser().parseFromString(renderToStaticMarkup(<Work/>),'text/html')
-  expect(metadata.title).toBe('Work With Me')
+  expect(metadata.title).toBe('Work with me')
   expect(doc.querySelector('h1')?.textContent).toBe('Work with me')
   expect(doc.body.textContent).toContain(work.summary)
   for (const s of services) {
@@ -60,7 +60,7 @@ it('links validation messages without submitting', () => {
 })
 
 it('preselects from query and links, preserves a failed sheet and focuses success', async () => {
-  const fetch = vi.fn().mockResolvedValueOnce({ok:false,json:async()=>({error:'Try again'})}).mockResolvedValueOnce({ok:true})
+  const fetch = vi.fn().mockResolvedValueOnce({ok:false,json:async()=>({error:'Try again'})}).mockResolvedValueOnce({ok:true,json:async()=>({ok:true})})
   vi.stubGlobal('fetch',fetch)
   history.replaceState(null,'','/?service=role')
   render(<><button data-service="audit">Audit</button><ContactForm/></>)
@@ -82,7 +82,7 @@ it('preselects from query and links, preserves a failed sheet and focuses succes
   expect(stamp.querySelectorAll('polygon')).toHaveLength(18)
   fireEvent.click(screen.getByText('Audit'))
   expect(screen.getByRole('combobox')).toHaveValue('Smart Contract Audit')
-  for (const [label,value] of [['Name','Test'],['Email','test@example.com'],["Brief description of what you're building",'Hello there!']])
+  for (const [label,value] of [['Name','Test'],['Email','test@example.com'],["Brief description of what you’re building",'Hello there!']])
     fireEvent.change(screen.getByLabelText(label),{target:{value}})
   fireEvent.click(screen.getByText(/Send message/))
   expect(await screen.findByRole('alert')).toHaveTextContent('Try again')

@@ -1,6 +1,6 @@
 ---
-title: "Keystone Bridge — Fabric–Polygon Cross-Chain Credentials"
-excerpt: "Commit-reveal pattern bridging Hyperledger Fabric (private) and Polygon Amoy (public) for academic credential verification. Anchors private-chain state to a public blockchain without exposing raw data."
+title: "Keystone Bridge: Fabric and Polygon credentials"
+excerpt: "I linked Hyperledger Fabric to Polygon Amoy with a commit-reveal scheme so people can verify academic credentials publicly without exposing private data."
 chain: "Hyperledger Fabric + Polygon Amoy"
 stack: ["Go (Chaincode)", "Solidity", "JavaScript SDK", "Truffle", "Polygon", "Hyperledger Fabric"]
 date: "2025-08-01"
@@ -9,28 +9,28 @@ employer: "Personal"
 
 ## Problem
 
-Universities want their credentials verifiable on public blockchains — so anyone with a phone can verify a degree. But all the actual data lives in a private Fabric network run by the institution. How do you bridge private-chain state to a public chain without exporting sensitive data?
+Universities want their credentials verifiable on public blockchains, so anyone with a phone can verify a degree. But all the actual data lives in a private Fabric network run by the institution. How do you bridge private-chain state to a public chain without exporting sensitive data?
 
 ## Approach
 
-Implement a commit-reveal pattern across chains. The private chain commits a cryptographic hash commitment. A lightweight oracle bridge relays the commitment to a Solidity contract on Polygon. Verifiers interact with the public chain only — they never touch Fabric.
+Implement a commit-reveal pattern across chains. The private chain commits a cryptographic hash commitment. A lightweight oracle bridge relays the commitment to a Solidity contract on Polygon. Verifiers interact with the public chain only: they never touch Fabric.
 
 ## Three-Transaction Flow
 
-**Step 1 — Commit (Fabric → Oracle):**
+**Step 1: Commit (Fabric → Oracle):**
 ```
 Institution issues credential on Fabric
 Chaincode emits: CommitEvent { hash, nonce, timestamp }
 Oracle service (Node.js) picks up event
 ```
 
-**Step 2 — Relay (Oracle → Polygon):**
+**Step 2: Relay (Oracle → Polygon):**
 ```
 Oracle signs and submits: CredentialRegistry.commit(hash, nonce)
 Polygon contract stores commitment with block timestamp
 ```
 
-**Step 3 — Reveal + Verify (Public):**
+**Step 3: Reveal + Verify (Public):**
 ```
 Verifier calls: CredentialRegistry.verify(hash, metadata)
 Contract checks: hash matches commitment AND timestamp within validity window
@@ -39,13 +39,13 @@ Returns: verified / revoked / not-found
 
 ## Latency Tradeoff
 
-End-to-end verification: ~16 seconds.
+End-to-end verification: about 16 seconds.
 
-- Fabric block: ~2s
-- Oracle relay: ~3s
-- Polygon finality: ~11s (Amoy testnet)
+- Fabric block: about 2 seconds
+- Oracle relay: about 3 seconds
+- Polygon finality: about 11 seconds (Amoy testnet)
 
-For credential verification this is acceptable. For real-time use cases (DeFi, payments) this model wouldn't work — but for a graduation certificate, 16 seconds is fine.
+For credential verification this is acceptable. For real-time use cases (DeFi, payments) this model wouldn’t work, but for a graduation certificate, 16 seconds is fine.
 
 ## Solidity Registry Contract
 
@@ -71,9 +71,9 @@ function verify(bytes32 hash, bytes32 nonce) external view returns (bool valid) 
 ## Outcome
 
 - End-to-end verification flow working on Fabric v2.4 + Polygon Amoy
-- Full implementation documented as a Gist (see project link)
-- Revocation works non-destructively — sets `revoked = true` without deleting history
+- Documented the full implementation
+- Revocation works non-destructively: sets `revoked = true` without deleting history
 
 ## Lessons
 
-The oracle is the single point of trust. In production, this must be a multi-sig committee with threshold signing — not a single key. The commit-reveal pattern is sound; the oracle trust model is where most cross-chain bridges get exploited.
+The oracle is the single point of trust. In production, this must be a multi-sig committee with threshold signing, not a single key. The commit-reveal pattern is sound; the oracle trust model is where most cross-chain bridges get exploited.

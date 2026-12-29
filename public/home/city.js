@@ -6,7 +6,7 @@
     var T=window.THREE, cv=document.createElement('canvas'), S=geo.map.s;
     var side=Math.ceil(S*ratio), render, gl;
     cv.width=cv.height=side;
-    if(!T || !(gl=cv.getContext('webgl2',{alpha:true,preserveDrawingBuffer:true,antialias:true})||cv.getContext('webgl',{alpha:true,preserveDrawingBuffer:true,antialias:true})))return;
+    if(!T || !(gl=cv.getContext('webgl2',{alpha:true,preserveDrawingBuffer:true,antialias:true})))return;
     render=new T.WebGLRenderer({canvas:cv,context:gl,alpha:true,preserveDrawingBuffer:true,antialias:true});
     var lost=false;
     cv.addEventListener('webglcontextlost',function(e){e.preventDefault();lost=true;window.dispatchEvent(new Event('resize'));});
@@ -99,7 +99,7 @@
       var reveal=ramp(c,.08,.29),pull=Math.max(ramp(c,.86,1.52),ramp(q.n,1,4)),stack=Math.max(ramp(c,2,2.29),(q.n-10)/40),fold=ramp(c,3.28,3.52),award=ramp(c,3,3.065)*(1-fold);
       var x=doc.x,z=doc.z,dy=mix(.155,.013888,fold),base=.02;
       var lean=ramp(c,.26,.62),az=mix(-.71,.56,stack)-1.07*fold, el=mix(1.57,.56,lean)+pull*.46-stack*.77+fold*.29;
-      var firstX=x,firstZ=z+.115-.012*reveal;
+      var firstZ=z+.115-.012*reveal;
       var roofY=base+floors*dy;
       var span=mix(mix(.052,.082+.031*lean,reveal),.54,pull)+stack*.43-.32*fold;
       look(x,mix(mix(.060-.012*reveal,base+.025+dy*2*stack,pull),roofY+.043,award),

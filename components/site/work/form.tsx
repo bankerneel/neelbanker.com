@@ -38,9 +38,13 @@ export function ContactForm({intro,mail}:{intro?:React.ReactNode, mail?:React.Re
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
+    const node = event.currentTarget as HTMLFormElement
+    if (new FormData(node).get('website')) return
     const parsed = contactFormSchema.safeParse(form)
     if (!parsed.success) {
-      setErrors(parsed.error.flatten().fieldErrors)
+      const issues = parsed.error.flatten().fieldErrors
+      setErrors(issues)
+      node.querySelector<HTMLElement>('[name="'+Object.keys(issues)[0]+'"]')?.focus()
       return
     }
     setState('loading')
@@ -49,11 +53,11 @@ export function ContactForm({intro,mail}:{intro?:React.ReactNode, mail?:React.Re
       const response = await fetch('/api/contact', {
         method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(form),
       })
-      if (response.ok) {
+      const payload = await response.json()
+      if (response.ok && payload?.ok === true) {
         setState('done')
         return
       }
-      const payload = await response.json()
       setFailure(typeof payload?.error === 'string' ? payload.error : sheet.error)
     } catch {
       setFailure(sheet.error)
@@ -65,7 +69,7 @@ export function ContactForm({intro,mail}:{intro?:React.ReactNode, mail?:React.Re
     const id = uid + key
     const error = errors[key]?.[0]
     const props = {
-      id, required:key !== 'company' && key !== 'source', value:form[key],
+      id, name:key, required:key !== 'company' && key !== 'source', value:form[key],
       'aria-invalid':!!error, 'aria-describedby':error ? id+'-error' : undefined,
       onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>) => update(key,e.target.value),
     }
@@ -73,7 +77,7 @@ export function ContactForm({intro,mail}:{intro?:React.ReactNode, mail?:React.Re
       <label htmlFor={id}>{sheet[key]}</label>
       {key === 'service' ? <select {...props}>
         <option value="">{sheet.select}</option>
-        {options.map(s => <option key={s.id}>{s.option}</option>)}
+        {options.map(s => <option key={s.id} value={s.option}>{s.id === 'cto' ? 'Fractional CTO / advisor' : s.title}</option>)}
       </select> : key === 'description' ? <textarea rows={5} {...props}/> :
         <input type={key === 'email' ? 'email' : 'text'} autoComplete={autoComplete} {...props}/>}
       {error && <div className="wk-error" id={id+'-error'}>{error}</div>}
@@ -86,7 +90,8 @@ export function ContactForm({intro,mail}:{intro?:React.ReactNode, mail?:React.Re
       <div className="wk-board">
         {state === 'done' ? <div ref={status} tabIndex={-1} role="status" className="wk-sheet">
             <h3>{sheet.received}</h3><p>{sheet.thanks}</p>
-          </div> : <form onSubmit={submit} noValidate className="wk-sheet">
+          </div> : <form action="/api/contact" method="post" onSubmit={submit} noValidate className="wk-sheet">
+            <input type="text" name="website" hidden tabIndex={-1} autoComplete="off"/>
             <div className="wk-pair">{field('name','name')}{field('email','email')}</div>
             {field('company','organization')}
             {field('service')}

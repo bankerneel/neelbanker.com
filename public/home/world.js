@@ -22,12 +22,17 @@
   var ID={hashirai:0,alchemy:1,solu:2,own:3,decision:4,reason:5,record:6,atlas:7,ember:8,herald:9,enclave:10,beacon:11,doc:12,keystone:13,sentinel:14,tokens:15,clean:16};
   function World(measure) {
     var city,failed=false,needsSize=true, cached=null, lastStudy,lastGate,lastSkill,lastVersion,lastC,lastAngle,lastTilt,lastDark,lastN,lastF1,lastF2,lastF3;
-    var W = 1290, H = 900, phone = false, geo = null, theme = THEMES.light, dark = false, ctx = null, dpr = 1;
+    var W = 1290, H = 900, phone = false, tablet = false, geo = null, theme = THEMES.light, dark = false, ctx = null, dpr = 1;
 
     /* ---------- layout ---------- */
     function layout(vw, vh, isPhone) {
       cached=null;needsSize=true; W = Math.max(280, vw); H = Math.max(360, vh); phone = isPhone;
+      tablet = phone && W >= 600 && window.innerHeight > window.innerWidth;
       var art = phone ? { x: 16, y: H * .49, w: W - 32, h: H * .51 - 16 } : { x: W * .40, y: 84, w: W * .60 - 44, h: H - 128 };
+      if (tablet) {
+        var top = Math.min(280, H * .34);
+        art = { x: W * .06, y: top, w: W * .88, h: H - top - 16 };
+      }
       var S = Math.min(art.w, art.h), mx = art.x + (art.w - S) / 2, my = art.y + (art.h - S) / 2;
       geo = { art: art, map: { x: mx, y: my, s: S }, tiles: tiles(mx, my, S) };
       geo.ccs = geo_ccs; geo.solu = geo_solu;
@@ -101,7 +106,7 @@
     function M(m) { screenScale=Math.hypot(m[2],m[3]);ctx.setTransform(m[0] * dpr, m[1] * dpr, m[2] * dpr, m[3] * dpr, m[4] * dpr, m[5] * dpr); }
     function box(c, x, y, w, h) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
     function text(s, x, y, px, c, al, wt, max) { px=Math.max(13,px); ctx.font = (wt || 700) + ' ' + px + 'px HostS, Helvetica, Arial, sans-serif'; ctx.textAlign = al || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = c; if (max) { var w = ctx.measureText(s).width; if (w > max) ctx.font = (wt || 700) + ' ' + Math.max(13,px * max / w) + 'px HostS, Helvetica, Arial, sans-serif'; } ctx.fillText(s, x, y); }
-    function path(c, w, pts, close) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'miter'; ctx.beginPath(); pts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); if (close) ctx.closePath(); ctx.stroke(); }
+    function path(c, w, pts, close) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'miter'; ctx.beginPath(); pts.forEach(function (p, i) { if(i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); if (close) ctx.closePath(); ctx.stroke(); }
     function arrow(c, w, x1, y1, x2, y2, s) { var a = Math.atan2(y2 - y1, x2 - x1); path(c, w, [[x1, y1], [x2, y2]]); path(c, w, [[x2 - s * Math.cos(a - .7), y2 - s * Math.sin(a - .7)], [x2, y2], [x2 - s * Math.cos(a + .7), y2 - s * Math.sin(a + .7)]]); }
     function dot(c, x, y, r) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, TAU); ctx.fill(); }
 
@@ -130,7 +135,7 @@
         });
         dot('#ffffff',.5,.62,.155);box('#c9ccd3',.494,.465,.012,.31);
       },
-      lot: function(c,l){box(c,.41,.41,.18,.18);},
+      lot: function(c){box(c,.41,.41,.18,.18);},
       // Who Ate My Tokens: the 5-hour window as a striped sky. It fills the whole roof.
       sky: function () {
         ['#f7d5bd','#9fcde3','#b9d3d2','#ecd29e','#f2a263','#c45d61','#7d466a','#1e2349'].forEach(function(s,i){box(s,i/8,0,i<7?.13:.125,1);});
@@ -261,7 +266,7 @@
               ctx.fillStyle = st.id==='tower'&&(b===geo_solu||b.order===projects(st.career)-1||b.study!=null&&b.study===st.study)?C.yellow:st.travel&&lit?'#ffdc55':lit ? (on ? '#ffe89a' : 'rgba(255,255,255,.07)') : 'rgba(0,0,0,.16)';
               var u0 = (j + .25) / cols, u1 = (j + .72) / cols, v0 = (r + .25) / rows, v1 = (r + .7) / rows;
               ctx.beginPath();
-              [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].forEach(function (w, h) { var X = lerp(lerp(a0[0], d0[0], w[0]), lerp(a1[0], d1[0], w[0]), w[1]), Y = lerp(lerp(a0[1], d0[1], w[0]), lerp(a1[1], d1[1], w[0]), w[1]); h ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+              [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].forEach(function (w, h) { var X = lerp(lerp(a0[0], d0[0], w[0]), lerp(a1[0], d1[0], w[0]), w[1]), Y = lerp(lerp(a0[1], d0[1], w[0]), lerp(a1[1], d1[1], w[0]), w[1]); if(h) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); });
               ctx.closePath(); ctx.fill();
             }
           }
@@ -278,7 +283,7 @@
             box(C.red,end[0]-len,end[1]-len*(.55+.55*Math.max(st.gate||0,seg(st.career,4.96,4.985))),len*2.2,len*.25);
           }
         }
-        if (b === geo_ccs) st.after && st.after(mul(m, [P[0], P[1], P[2], P[3], P[4], P[5] - z1 * up]));
+        if (b === geo_ccs && st.after) st.after(mul(m, [P[0], P[1], P[2], P[3], P[4], P[5] - z1 * up]));
       });
     }
     function drawFlow(m, st) {
@@ -294,13 +299,13 @@
       /* it stops at the danger box until the visitor has scrolled a little: that is the point */
       var p = st.p, gateAt = (len[0] + len[1] + (f.F[1].y - ym) + f.F[1].h * .5) / tot, s = p < .5 ? p / .5 * gateAt : p < .72 ? gateAt : lerp(gateAt, 1, (p - .72) / .28), dd = s * tot, q = W0[0];
       for (i = 0; i < len.length; i++) { if (dd <= len[i]) { q = [lerp(W0[i][0], W0[i + 1][0], dd / (len[i] || 1)), lerp(W0[i][1], W0[i + 1][1], dd / (len[i] || 1))]; break; } dd -= len[i]; q = W0[i + 1]; }
-      B.forEach(function (b, i) { var hit = q[1] >= b.y - 2 && p > 0; box(b.gate ? theme.gate : theme.box, b.x, b.y, b.w, b.h); if (hit) box(b.gate ? C.yellow : C.blue, b.x, b.y, phone ? 4 : 7, b.h); text(b.s, b.x + b.w / 2, b.y + b.h / 2 + px * .35, px, b.gate ? theme.gateT : theme.boxT, 'center', 700, b.w - 26); });
+      B.forEach(function (b) { var hit = q[1] >= b.y - 2 && p > 0; box(b.gate ? theme.gate : theme.box, b.x, b.y, b.w, b.h); if (hit) box(b.gate ? C.yellow : C.blue, b.x, b.y, phone ? 4 : 7, b.h); text(b.s, b.x + b.w / 2, b.y + b.h / 2 + px * .35, px, b.gate ? theme.gateT : theme.boxT, 'center', 700, b.w - 26); });
       f.F.forEach(function (b) { box(C.yellow, b.x, b.y, b.w, b.h); var cx = b.danger ? b.x + (b.w - f.door.w - 8) / 2 : b.x + b.w / 2, mw = b.danger ? b.w - f.door.w - 26 : b.w - 16; text(b.s, cx, b.y + b.h * .45, px, C.ink, 'center', 700, mw); text(b.u, cx, b.y + b.h * .8, Math.max(13, px * .84), C.ink, 'center', 500, mw); });
       if (p > .01 && p < .995) {
         if(q[1]>=f.F[1].y && q[1]<=f.F[1].y+f.F[1].h)q[0]=f.F[1].x;
         var r = phone ? 7 : 11; dot(C.ink, q[0], q[1], r + 3); dot(p >= .5 && p < .72 ? C.pink : C.white, q[0], q[1], r); }
     }
-    function drawYes(m, st) {
+    function drawYes(m) {
       M(m); var y = geo.yes; ctx.font = '600 ' + y.fs + 'px JbmS, Menlo, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = theme.t[4];
       '"yes"'.split('').forEach(function (c, i) { ctx.fillText(c, y.x + i * y.fs * .6, y.y); });
     }
@@ -311,8 +316,9 @@
       var all = n * (n - 1) / 2, a = intra + Tn * (Tn - 1) / 2, b = n + Tn * (Tn - 1) / 2, c = n + Tn;
       return { n: n, teams: Tn, all: all, now: Math.round(lerp(lerp(lerp(all, a, ease(s.f1)), b, ease(s.f2)), c, ease(s.f3))) };
     }
-    function drawPeople(m, s) {
+    function drawPeople(m, s, caption) {
       M(m); var a = phone ? { x: 14, y: H * .55, w: W - 28, h: H * .45 - 14 } : { x: W * .40, y: 60, w: W * .6 - 30, h: H - 110 };
+      if (tablet && caption) a = { x: W*.06, y: caption, w: W*.88, h: H-caption-16 };
       if (s.solo) { a = { x: 0, y: 0, w: W, h: H }; }
       var cx = a.x + a.w / 2, cy = a.y + a.h / 2, R = Math.min(a.w, a.h) / 2, n = Math.max(1, s.n), N = Math.ceil(n - .001), rr = (n - 1) * .165, k = R / (rr + .62), Tn = team(Math.round(n)), f1 = ease(s.f1), f2 = ease(s.f2), f3 = ease(s.f3), P = [], ink = theme.people, i, j;
       var TC = dark ? [C.red, C.yellow, C.mint, '#7f95ff', C.white] : [C.red, C.blue, C.green, C.ink, '#8a2be2'];
@@ -339,14 +345,14 @@
     }
 
     /* ---------- the camera ---------- */
-    function childOf(i, st) { return [geo.c0, geo.c1, geo.c2, geo.c3, geo.c4][i]; }
-    function clipFor(i, m, st) { /* the way in is shaped: a square full stop, a round eye. It opens as it nears. */
+    function childOf(i) { return [geo.c0, geo.c1, geo.c2, geo.c3, geo.c4][i]; }
+    function clipFor(i, m) { /* the way in is shaped: a square full stop, a round eye. It opens as it nears. */
       var w = Math.hypot(m[0], m[1]), u = ease(seg(Math.log(Math.max(1e-6, w)), Math.log(.06), Math.log(.62)));
       if (i === 1) { var s = Math.min(W, H); return function () { var hw = lerp(s, W, u) / 2, hh = lerp(s, H, u) / 2; ctx.beginPath(); ctx.rect(W / 2 - hw, H / 2 - hh, hw * 2, hh * 2); ctx.clip(); }; }
       if (i === 5) return function () { ctx.beginPath(); ctx.arc(W / 2, H / 2, lerp(Math.min(W, H) / 2, Math.hypot(W, H) / 2 + 2, u), 0, TAU); ctx.clip(); };
       return function () { ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); };
     }
-    function next(i, st) { return i + 1; }
+    function next(i) { return i + 1; }
     function roof(context,b,show){
       var keep=ctx;
       ctx=context;
@@ -407,6 +413,11 @@
         clearance=lerp(clearance,H*.44,ease(seg(c,1.76,2)));
         size=lerp(size,Math.min(W,H-clearance-4),close);
         y=lerp(y,clearance+(H-clearance-size)*.23,close);
+      }
+      if(tablet && st.caption && st.id!=='tower'){
+        size=Math.min(W*.88,h-16);
+        y=top+(h-size)/2;
+        left=(W-size)/2;w=size;top=y;h=size;
       }
       // The projection is in picture pixels, independent of the backing
       // canvas resolution. At zero tilt this returns the exact flat tile map.
@@ -482,7 +493,7 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
             angled=true;return true;
           }
         }
-      }catch(error){console.warn('City in 2D',error.message);}
+      }catch{failed=true;}
       if(!city)failed=true;return false;
     }
     function drawLevel(i, m, st, clip) {
@@ -546,7 +557,7 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
             }
             var ringX=x+r*1.08*(ease(seg(st.p,.32,.5))*2-1);
             if(st.p<.65){ctx.strokeStyle=C.red;ctx.lineWidth=r*.12;ctx.beginPath();ctx.ellipse(ringX,y+r*(.7-.8*Math.abs(Math.sin((st.p-.18)*9))),r*.69,r*.18,0,0,TAU);ctx.stroke();}
-          }else if(st.id==='tower')drawMap(m,st);else if(st.career<3.25)drawPeople(m,st.people);
+          }else if(st.id==='tower')drawMap(m,st);else if(st.career<3.25)drawPeople(m,st.people,st.caption);
           else drawMap(m,st);
         }
       }else if(i===1 || (i===5 && st.career>=3.78)){
@@ -602,6 +613,12 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
       }
       st.tilt = { a: a, m: P, up: up };
       if (t > 0 && ch) { var k1 = W / ch.w, r = Math.pow(k1, t), fx = ch.x * k1 / (k1 - 1), fy = ch.y * k1 / (k1 - 1); m = [r, 0, 0, r, fx * (1 - r), fy * (1 - r)]; }
+      // Centre the stop by 2x, with identical positions on the way back.
+      if (i===0 && phone && window.innerHeight>window.innerWidth && t>0) {
+        var lock=ease(seg(r,1,2));
+        m[4]=lerp(m[4],W/2-r*geo.stop.cx,lock);
+        m[5]=lerp(m[5],H/2-r*geo.stop.cy,lock);
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if(st.travel){
         // Same square aperture and map as o0, with the ruler outside the drawing.

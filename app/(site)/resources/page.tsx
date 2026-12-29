@@ -10,6 +10,7 @@ import '@/components/site/resources/books.css'
 const { title, description } = library
 export const metadata = {
   title, description, alternates: { canonical: '/resources' },
+  twitter:{card:'summary_large_image' as const,title,description,images:['/opengraph-image']},
   openGraph: { title, description, url: '/resources', images: ['/opengraph-image'] },
 }
 
@@ -57,6 +58,6 @@ export default function Resources() {
         {available > 0 && <Reader/>}
       </div>
     </main>
-    <SiteFooter/>
+    <SiteFooter current="/resources"/>
   </>
 }

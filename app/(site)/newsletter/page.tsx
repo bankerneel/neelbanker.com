@@ -8,6 +8,7 @@ import '@/components/site/newsletter/letter.css'
 const { title, description } = b
 export const metadata = {
   title, description, alternates: { canonical: '/newsletter' },
+  twitter:{card:'summary_large_image' as const,title,description,images:['/opengraph-image']},
   openGraph: { title, description, url: '/newsletter', images: ['/opengraph-image'] },
 }
 
@@ -48,6 +49,6 @@ export default function Newsletter() {
       </article>
       <LetterMotion/>
     </main>
-    <SiteFooter/>
+    <SiteFooter current="/newsletter"/>
   </>
 }

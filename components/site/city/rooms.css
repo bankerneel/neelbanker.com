@@ -84,7 +84,7 @@
 .rm-story code{font:400 .88em/1.6 JbmS,monospace;background:var(--district);padding:.08em .24em}
 .rm-story pre,.rm-scroll{max-width:100%;overflow:auto}
 .rm-story pre{background:#101116;color:#f5f4ee;padding:20px;line-height:1.4}
-.rm-story pre code{background:none;padding:0;white-space:pre}
+.rm-story pre code{background:none;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .rm-story table{border-collapse:collapse;font-size:16px;text-align:left;min-width:100%;overflow-wrap:normal}
 .rm-story :is(th,td){border:1px solid;padding:10px 14px}
 .rm-story th{background:var(--district)}

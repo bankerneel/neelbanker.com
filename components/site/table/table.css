@@ -2,7 +2,7 @@
   --blue:#193fff; --blue-rim:#91a5ff; --on-blue:#ffffff; --gold:#ffda29;
   --black:#101116; --pink:#f6b4ed; --mint:#70f1bf; --paper:#ffffff;
   --coral:#ff795f; --green:#004d3c; --lead:#005947; --shade:#101116;
-  --pad:clamp(20px,5vw,72px); --gap:clamp(14px,1.6vw,24px);
+  --pad:var(--page-edge); --gap:clamp(14px,1.6vw,24px);
   position:relative; overflow-x:clip; padding-inline:var(--pad);
   font-size:clamp(16px,1.2vw,20px); line-height:1.26
 }
@@ -90,7 +90,6 @@
   .contact{grid-area:4/2;align-self:stretch;margin-top:calc(clamp(26px,2.4vw,40px) * 1.02 + 16px)}
 }
 #story ol,.study,.study ul,.talks ul{display:grid;gap:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr))}
-#story{width:92%}
 #story .face{display:flex;align-items:center;gap:14px;padding:16px}
 #story svg{flex:0 0 23%;width:23%}
 #story li:first-child,.study li:first-child,.talks li:nth-child(2){--slant:-1.2deg}
@@ -163,18 +162,19 @@
 .held .reverse span{font-size:3em;line-height:1;justify-self:end}
 .fan a:focus-visible{outline:none}
 .fan a:focus-visible :is(.face,.reverse){outline:3px solid currentColor;outline-offset:-7px}
-#move+footer{margin:0;padding:22px clamp(20px,5vw,72px) 36px;border-color:var(--ink);background:var(--bg)}
 @media(min-width:900px){
-  .fan{height:calc(max(310px,min(25vw,450px)) + 6vw)}
+  .fan{height:calc(max(334px,26vw) + 6vw)}
   .fan li{position:absolute;left:var(--left);width:var(--slot);inset-block:0}
   .fan a{height:100%;position:relative;transform-style:preserve-3d}
   .held{
-    width:17cqw;height:max(310px,25cqw);position:absolute;left:var(--center);
+    width:17cqw;height:max(334px,26cqw);position:absolute;left:var(--center);
     transform:translate(calc(-50% + var(--shift,0px)),var(--lift,var(--drop))) rotate(var(--angle));
     transition:transform .32s cubic-bezier(.18,.78,.19,1)
   }
-  .held .face{padding-inline:6% 19%;display:flex;flex-direction:column}
+  .held .face{padding-inline:6% 26%;display:flex;flex-direction:column}
   .held svg{height:39%;min-height:54px;margin:6% 0 10%;flex-shrink:1}
+  .held p{font-size:clamp(15px,1.2vw,18px)}
+  .held h3{font-size:clamp(18px,2vw,36px)}
   .held h3,.held p{flex:none;overflow-wrap:anywhere}
   .turn{transition:transform .31s cubic-bezier(.6,0,.35,1)}
   .fan li:is(.chosen,:focus-within){z-index:2}
@@ -192,7 +192,7 @@
   .night-card span{padding:12px;gap:6px}
   .held{--angle:0deg;transform:translate(calc(-50% + var(--shift,0px)),var(--lift,var(--drop))) rotate(calc(var(--lean,1) * var(--rest,0deg)))}
   @media(prefers-reduced-motion:no-preference){.fan li.chosen{--lean:0}}
-  .held .face{padding-inline:5% 15%}
+  .held .face{padding-inline:5% 23%}
   .held svg{height:32%;margin:4% 0 7%}
   .held p{line-height:1.14}
   .held h3{letter-spacing:-.06em}
@@ -218,7 +218,6 @@
   .ruler{display:none}
   .contact svg{width:52px}
   .contact a:first-of-type{font-size:clamp(20px,6vw,32px)}
-  #story{width:auto}
   #story ol,.study,.talks ul{display:flex;flex-direction:column}
   #story svg{max-width:90px}
   .study ul{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -253,8 +252,6 @@
   .night-card svg{grid-row:span 2}
 }
 @media(max-width:599px){
-  .table-zone{--pad:16px}
-  #move+footer{padding-inline:16px}
   .job-blue .face{display:block}
   .job-blue h4{padding-right:46px}
   .job-green .face>div:not(.strip){padding-inline:9px}

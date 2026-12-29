@@ -34,8 +34,8 @@ export async function POST(req: NextRequest) {
     const welcome = await resend.emails.send({
       from: NEWSLETTER_FROM_EMAIL,
       to: email,
-      subject: "You're subscribed to The Architect's Brief",
-      html: `<p>Welcome! You're subscribed to <strong>The Architect's Brief</strong>.</p>
+      subject: "You’re subscribed to The Architect’s Brief",
+      html: `<p>Welcome! You’re subscribed to <strong>The Architect’s Brief</strong>.</p>
              <p>Each week I share one insight on blockchain architecture, AI × Web3 or engineering leadership.</p>
              <p>Your first issue will arrive shortly.</p>
              <p>Neel</p>`,

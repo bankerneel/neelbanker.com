@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-/** Shared by both root layouts, so titles, icons and social tags change in one place. */
+/** Shared by the Zoom routes, so titles, icons and social tags change in one place. */
 export const siteMetadata: Metadata = {
   metadataBase: new URL('https://neelbanker.com'),
   title: { default: 'Neel Banker, technical architect', template: '%s | Neel Banker' },
@@ -20,7 +20,7 @@ export const siteMetadata: Metadata = {
     locale: 'en_US',
     url: 'https://neelbanker.com',
     siteName: 'Neel Banker',
-    // app/opengraph-image.tsx sits above both root layouts, so it has to be named here.
+    // app/opengraph-image.tsx sits outside the route group, so it has to be named here.
     images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image' },
