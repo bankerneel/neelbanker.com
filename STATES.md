@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-29
 
+## Phone round 1
+
+The landing zoom keeps every name inside its tile, places each picture below its words and hides the next scene until the code has gone. The stage uses the tallest browser height, so nothing jumps or shows a pale strip when the address bar hides. The scroll prompt keeps clear of words and pictures. Projects and Resume lost two empty strips on phones. Checked in Chrome frames at 384 wide in light and dark, then 360 and 412, plus the landing page at 820 and 1440. Not yet checked: the fixes on a real phone, Safari.
+
 ## Inspection round 1
 
 All public routes now share the Zoom frame. The static landing page has portrait scene adjustments. Resume spacing, reading surfaces, project summaries, metadata, links and contact errors have been reviewed. Old preview routes and their components are removed. The server-rendering tests cover all 49 sitemap destinations and the missing-page preview. All ten pages were then checked in Chrome at phone, tablet, laptop and 1920 widths, in light and dark. Article share pictures now live at `/writing/<slug>/share.png`, a fixed address. Not yet checked: Safari, real phones, sending the forms, booking, the print window and the landing page's 3D on a real graphics card.

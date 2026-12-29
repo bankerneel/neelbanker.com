@@ -3,7 +3,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var X = window.ZoomMath, clamp = X.clamp, lerp = X.lerp, ease = X.ease, seg = X.seg, root = document.documentElement;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  var dive = $('#dive'), stage = $('.dv-stage'), cv = $('#world'), g2 = cv.getContext('2d'), panels = $$('.lv'), W = 0, H = 0, dpr = 1, phone = false, D = 0, dirty = true, raf = 0, tweens = {}, man = null, loupe = null, ran = null;
+  var dive = $('#dive'), stage = $('.dv-stage'), cv = $('#world'), g2 = cv.getContext('2d'), panels = $$('.lv'), W = 0, H = 0, bleed = 0, frameKey = '', dpr = 1, phone = false, D = 0, dirty = true, raf = 0, tweens = {}, man = null, loupe = null, ran = null;
 
   /* The dive, in screens of scroll. h = hold on a level, z = zoom to the next, then people, then all the way out. */
   var SEG = [['h0',.45],['z0',.7],['h1',1.55],['z1',.85],['h2',1.35],['z2',.7],['h3',1.55],['z3',.7],['h4',1],['z4',.8],
@@ -32,7 +32,13 @@
     var keep = lv.style.transform; lv.style.transform = 'none'; var a = el.getBoundingClientRect(), b = lv.getBoundingClientRect(); lv.style.transform = keep;
     return a.width ? { x: a.left - b.left, y: a.top - b.top, w: a.width } : null;
   }
-  var world = window.ZoomWorld(measure);
+  /* where a scene's words start and end, so the picture can keep clear of them */
+  function edges(selector){
+    var el=$(selector),lv=el&&el.closest('.lv');if(!lv||!el.offsetHeight)return null;
+    var keep=lv.style.transform;lv.style.transform='none';var a=el.getBoundingClientRect(),b=lv.getBoundingClientRect();lv.style.transform=keep;
+    return {top:a.top-b.top,bottom:a.bottom-b.top};
+  }
+  var world = window.ZoomWorld(measure,edges);
 
   function stateAt(d) {
     var k = 0; while (k < SEG.length - 1 && d >= AT[SEG[k][0]][1]) k++; var id = SEG[k][0], p = clamp((d - AT[id][0]) / SEG[k][1], 0, 1);
@@ -250,12 +256,13 @@
      s.loupe = loupe && !s.city && s.shown < 3 && (s.t < .05 || s.t > .97) ? loupe : null;
     var mats=world.frame(g2,dpr,s,th); G=world.themes;
     panels.forEach(function (p) {
-      var i=+p.dataset.l, m=mats[i>=5?5:i], k=m?m[0]:0, show=i===s.shown && k>.72 && k<1.18 && !(s.out&&i===1);
+      var i=+p.dataset.l, m=mats[i>=5?5:i], k=m?m[0]:0, /* words wait until their own ground is solid */ show=i===s.shown && k>(i>1&&i<5?.82:.72) && k<1.18 && !(s.out&&i===1);
       if(!show && p.contains(document.activeElement))document.activeElement.blur();
       p.style.visibility = show ? 'visible' : 'hidden'; if (show) p.style.transform = 'matrix(' + m.map(function (v) { return +v.toFixed(5); }).join(',') + ')';
       var act = show; if (p._act !== act) { p._act = act; p.classList.toggle('dv-live', act); if ('inert' in p) p.inert = !act; }
     });
-    var level=s.shown>=9?1:s.shown>=5?5:s.shown;
+    /* the menu keeps the old scene's colour until the next one has reached it */
+    var level=s.id==='o0'?(s.t>.94?1:0):s.shown>=9?1:s.shown>=5?5:s.id[0]==='z'?s.level+(s.t>.94?1:0):s.shown;
     stage.style.setProperty('--hc',s.fore||G[th].t[level]);stage.style.setProperty('--hg',s.ground||G[th].g[level]);
     stage.classList.toggle('dv-era',!!s.ground);
     stage.classList.toggle('dv-wipe',!!s.ground&&s.wipe<1);
@@ -270,18 +277,27 @@
     ruler.style.setProperty('--p',pos/4); ruler.setAttribute('aria-valuenow',pos.toFixed(2)); ruler.setAttribute('aria-valuetext',lab);
     marks.forEach(function(b,i){b.classList.toggle('dv-on',i===(timeMode?(lab==='Today'?0:+lab.slice(-4)>=2026?1:+lab.slice(-4)>=2024?2:+lab.slice(-4)>=2021?3:4):Math.round(pos)));});
   }
-  function size() {
-    var old=D, preserve=W && D>0 && D<TOTAL;
-    stage.style.height='100svh';
-    var strip = $('.dv-strip'); phone = window.innerWidth < 900 || window.innerHeight > window.innerWidth; W = (root.clientWidth || window.innerWidth) - (phone ? 0 : (strip && strip.offsetWidth) || 150); H = (stage.clientHeight||window.innerHeight) - (phone ? (strip && strip.offsetHeight) || 62 : 0); dpr = Math.min(2, window.devicePixelRatio || 1,4096/W,4096/H,Math.sqrt(15000000/(W*H)));
+  /* A phone's browser bar comes and goes while scrolling. The scene is laid out for the small screen and stays put,
+     the picture runs on below it, and the ruler sits on the edge you can see. */
+  var probe=document.createElement('div');
+  probe.setAttribute('aria-hidden','true');probe.style.cssText='position:absolute;top:0;width:0;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  function screenHeight(unit){probe.style.height='0';probe.style.height='100'+unit;var h=probe.offsetHeight;probe.style.height='0';return h||window.innerHeight;}
+  function size(quiet) {
+    var old=D, preserve=W && D>0 && D<TOTAL, small=screenHeight('svh'), full=Math.max(small,screenHeight('lvh'));
+    var key=[root.clientWidth,window.innerWidth,small,full,window.devicePixelRatio].join();
+    if(quiet===true&&key===frameKey){onscroll();wake();return;}
+    frameKey=key;bleed=full-small;[750,730,650].forEach(function(n){root.classList.toggle('low'+n,small<=n);});stage.style.height=full+'px';root.style.setProperty('--bleed',bleed+'px');
+    var strip = $('.dv-strip'); phone = window.innerWidth < 900 || matchMedia('(orientation:portrait)').matches; W = (root.clientWidth || window.innerWidth) - (phone ? 0 : (strip && strip.offsetWidth) || 150); H = small - (phone ? (strip && strip.offsetHeight) || 62 : 0); dpr = Math.min(2, window.devicePixelRatio || 1,4096/W,4096/(H+bleed),Math.sqrt(15000000/(W*(H+bleed))));
     openStudies.hidden=!phone;
-    ruler.setAttribute('aria-orientation',phone?'horizontal':'vertical');root.style.setProperty('--vw', W + 'px'); root.style.setProperty('--vh', H + 'px'); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; world.layout(W, H, phone); minis.forEach(function (m) { m.size(); }); if(preserve && dive.offsetHeight)window.scrollTo(0,toY(old));onscroll(); wake();
+    ruler.setAttribute('aria-orientation',phone?'horizontal':'vertical');root.style.setProperty('--vw', W + 'px'); root.style.setProperty('--vh', H + 'px'); cv.width = Math.round(W * dpr); cv.height = Math.round((H + bleed) * dpr); cv.style.width = W + 'px'; cv.style.height = H + bleed + 'px'; world.layout(W, H, phone, bleed); minis.forEach(function (m) { m.size(); }); if(preserve && dive.offsetHeight)window.scrollTo(0,toY(old));onscroll(); wake();
   }
 
   /* ---------- scroll is depth ---------- */
   function span() { return Math.max(1, dive.offsetHeight - (stage.offsetHeight || window.innerHeight)); }
   function toY(d) { return dive.offsetTop + d / TOTAL * span(); }
   function onscroll() { var previous=D; if (dive.offsetHeight) D = clamp((window.scrollY - dive.offsetTop) / span(), 0, 1) * TOTAL; if(man && !tweens.n && Math.abs(D-man.at)>.19)man=null;
+    stage.classList.toggle('dv-pin',phone&&D<TOTAL);
     tag.style.opacity=0; idle(); if (loupe && D !== loupe.d) loupe = null; after(); if(previous!==D)wake(); }
   dive.style.setProperty("--distance", 'calc(' + (TOTAL * 100) + 'vh + 100vh)');
   var trip = 0; function stopTrip() { if (trip) { cancelAnimationFrame(trip); trip = 0; } }
@@ -336,13 +352,15 @@
         stage.classList.add('dv-start');$('#announce').textContent=first.textContent;return;
       }
       if(!next[beat])return;
-      var active=panels[beat],text=active.querySelector('.dv-code')||active.querySelector('.dv-say,.dv-tx');
+      var active=panels[beat],code=phone&&active.querySelector('.dv-src'),text=code||active.querySelector('.dv-code')||active.querySelector('.dv-say,.dv-tx');
       var edge=text&&text.getBoundingClientRect(),rect=stage.getBoundingClientRect();
       prompt.style.bottom='';
-      if(edge&&edge.bottom>rect.top+H-40&&edge.right>rect.left+W*.48){
+      /* on a phone the map and the chart reach the ruler, so there it sits in the gap under the words */
+      if(phone&&(beat===1||beat===2)&&edge)prompt.style.bottom=(H-(edge.bottom-rect.top+36)+64+bleed)+'px';
+      else if(edge&&edge.bottom>rect.top+H-40&&(code||edge.right>rect.left+W*.48)){
         var room=edge.top-rect.top;
-        if(room<100)return;
-        prompt.style.bottom=(H-room+(phone?62:0)+2)+'px';
+        if(code||room<100)return;
+        prompt.style.bottom=(H-room+(phone?62:0)+2+bleed)+'px';
       }
       prompt.textContent='Keep scrolling: '+next[beat];prompt.hidden=false;
       if(!calm.matches)stage.classList.add('dv-nudge');
@@ -636,7 +654,7 @@
     tween('iris', 0, 2, 1000, function (v) { if (v >= 1 && !done) { done = true; theme(t); i.style.background = t === 'dark' ? '#ffda29' : '#101116'; } i.style.transform = 'scale(' + (v < 1 ? Math.pow(R, v) - 1 + .001 : Math.max(0, Math.pow(R, 2 - v) - 1) * .12).toFixed(3) + ')'; if (v >= 2) i.style.display = 'none'; });
   });
 
-  window.addEventListener('scroll', onscroll, { passive: true }); window.addEventListener('resize', size); if (calm.addEventListener) calm.addEventListener('change', function(){finish();stopTrip();delete tweens.iris;$('#iris').style.display='none';idle();wake();});
+  window.addEventListener('scroll', onscroll, { passive: true }); window.addEventListener('resize', function(){size(true);}); if (calm.addEventListener) calm.addEventListener('change', function(){finish();stopTrip();delete tweens.iris;$('#iris').style.display='none';idle();wake();});
   window.__page = { night:night,sections: panels.map(function(p){return p.id;}).concat(['check','tools','jobs','writing','talk']), theme: theme,
     seek: function (id, p) { if(preview){preview=null;overlay.hidden=true;}var r = RANGE[id]; if (r) { D=lerp(r[0],r[1]-.00001,p); man = null; dirty = false; draw(); } else { if(id==="tools")diskAt(p); forced = id; far($('#' + id), p); minis.forEach(function (m) { m.z = p; m.draw(); }); } } };
   theme(root.dataset.theme || 'light'); size(); window.addEventListener('load',function(){size();restore();});

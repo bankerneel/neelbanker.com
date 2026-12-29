@@ -8,12 +8,14 @@
 .lv{padding:64px 6vw}.lv .dv-tx,.lv .dv-tx0{max-width:760px}.lv p{margin-top:18px}.lv h1{font-size:clamp(44px,8vw,110px);font-weight:800}.lv h2{font-size:clamp(34px,5vw,60px)}.dv-stop{display:inline-block;width:.17em;height:.17em;margin-left:.05em}.dv-door{display:none}#tag,.dv-strip,canvas#world{display:none}
 html:not(.js) .dv-stop{background:var(--acc)}html:not(.js) .dv-code{overflow:auto}html:not(.js) .dv-q2,html:not(.js) form,html:not(.js) .dv-sl,html:not(.js) .dv-hint{display:none}
 .dv-ln,pre code{display:block}
+/* .low750, .low730 and .low650 are set by main.js from the height with the browser bar showing, so nothing
+   jumps when a phone hides its bar. */
 /* ---- the dive ---- */
 .js .dv-stage{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--hg,var(--bg));--hc:var(--ink)}
 .js canvas#world{display:block;position:absolute;left:0;top:0;cursor:crosshair}
-.js .dv-view{position:absolute;left:0;top:0;width:var(--vw);height:var(--vh);overflow:hidden}
+.js .dv-view{position:absolute;left:0;top:0;width:var(--vw);height:calc(var(--vh) + var(--bleed,0px));overflow:hidden}
 .js .lv{position:absolute;left:0;top:0;width:var(--vw);height:var(--vh);padding:0;transform-origin:0 0;visibility:hidden;pointer-events:none}.js .lv.dv-live a,.js .lv.dv-live button,.js .lv.dv-live input,.js .lv.dv-live label,.js .lv.dv-live p,.js .lv.dv-live h1,.js .lv.dv-live h2,.js .lv.dv-live pre{pointer-events:auto}
-.js header{position:absolute;z-index:5;left:0;top:0;width:var(--vw);color:var(--hc);pointer-events:none}.js header a{pointer-events:auto}
+.js header{position:absolute;z-index:5;left:0;top:0;width:var(--vw);color:var(--hc);background:var(--hg);pointer-events:none}.js header a{pointer-events:auto}
 #sentence{color:#101116}#work{color:#101116}#system{color:#101116}#function{color:#fff}#line{color:#fff}#people{color:#101116}
 [data-theme=dark] #sentence{color:#f5f4ee}[data-theme=dark] #work{color:#ffe98a}[data-theme=dark] #system{color:#ffcabd}[data-theme=dark] #function{color:#d9fff0}[data-theme=dark] #line{color:#fff}[data-theme=dark] #people{color:#fbdcf7}
 html:not(.js) .lv{color:inherit!important}
@@ -22,7 +24,7 @@ html:not(.js) .lv{color:inherit!important}
 .js .dv-tx{position:absolute;left:44px;top:50%;transform:translateY(-50%);width:calc(var(--vw) * .33);max-width:430px}.js .lv h2{font-size:clamp(34px,calc(var(--vw) * .046),62px)}
 .js #function .dv-tx{width:calc(var(--vw) * .27);max-width:350px}.js #function .dv-tx h2{font-size:clamp(30px,calc(var(--vw) * .036),48px)}.js #function p{font-size:16px;margin-top:12px}
 .js .dv-code{position:absolute;left:calc(var(--vw) * .315);right:26px;top:50%;transform:translateY(-50%)}pre{font:400 clamp(13px,calc(var(--vw) * .0109),16px)/1.95 JbmS,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}pre code{font:inherit}.js .dv-ln{position:relative;padding:0 8px;border-left:4px solid transparent}.js .dv-ln.dv-on{background:rgba(112,241,191,.13);border-color:#70f1bf}.js .dv-ln.dv-dec{background:#70f1bf;color:#101116}.js .dv-door{display:block;position:absolute;left:28ch;top:50%;width:44px;height:30px;margin-top:-15px}.dv-src{font-size:14px!important}
-form label{font-weight:700;font-size:16px}.dv-row{display:flex;gap:8px;margin:8px 0}.dv-row input{width:100%;min-width:0;background:transparent;border:2px solid currentColor;padding:9px 12px;font:600 18px JbmS,monospace}.dv-row .btn{background:#70f1bf;border-color:#70f1bf;color:#101116;padding:9px 18px}.dv-ck{display:flex;gap:8px;align-items:center;font-weight:500!important}.dv-ck input{width:18px;height:18px;accent-color:#70f1bf}form{margin-top:16px}
+form label{font-weight:700;font-size:16px}.dv-row{display:flex;gap:8px;margin:8px 0}.dv-row input{width:100%;min-width:0;background:transparent;border:2px solid currentColor;padding:9px 12px;font:600 18px JbmS,monospace}.dv-row .btn{flex:none;background:#70f1bf;border-color:#70f1bf;color:#101116;padding:9px 18px}.dv-ck{display:flex;gap:8px;align-items:center;font-weight:500!important}.dv-ck input{width:18px;height:18px;accent-color:#70f1bf}form{margin-top:16px}
 .js .dv-q{position:absolute;left:calc(var(--vw) * .05);top:calc(var(--vh) * .6 - var(--vw) * .3);margin:0;font:600 calc(var(--vw) * .045)/1 JbmS,monospace}.js .dv-q code{font:inherit}.js .dv-nj{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.js .dv-q2{position:absolute;right:calc(var(--vw) * .02);top:calc(var(--vh) * .6 - var(--vw) * .04);margin:0;font:600 calc(var(--vw) * .045)/1 JbmS,monospace}.js .dv-say{position:absolute;left:calc(var(--vw) * .05);bottom:5%;max-width:640px}.dv-say h2{color:#70f1bf}html:not(.js) .dv-say h2{color:inherit}.dv-say p{margin-top:12px!important}
 .dv-num{font-size:20px;line-height:1.35}.dv-num b{font-size:42px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.js .dv-num #why{display:block;min-height:2.7em}.dv-sl{display:block;margin-top:12px;font-weight:700}.dv-sl input{display:block;width:100%;height:32px;margin:0;accent-color:#ff5438;cursor:ew-resize}.dv-fix{margin-top:10px}.dv-fix li+li{margin-top:8px}.dv-fix button{display:block;width:100%;text-align:left;background:transparent;border:2px solid currentColor;padding:9px 13px;font-size:16px;line-height:1.35;cursor:pointer}.dv-fix button[aria-pressed=true]{background:#101116;color:#fff;border-color:#101116}[data-theme=dark] .dv-fix button[aria-pressed=true]{background:#f6b4ed;color:#101116;border-color:#f6b4ed}.js #people .dv-tx h2{font-size:clamp(32px,calc(var(--vw) * .04),54px)}.js #people .dv-tx p{margin-top:12px}
 .js #tag{display:block;position:absolute;left:0;top:0;z-index:6;font-size:14px;font-weight:700;color:var(--hc);opacity:0;pointer-events:none}
@@ -139,20 +141,20 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js .dv-q2{top:52%}
  .js .dv-say{bottom:4%}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:750px){
- .js .dv-tx,.js #function .dv-tx{top:52px}
- .js .dv-tx h2,.js #function .dv-tx h2,.js #people .dv-tx h2,.js .dv-say h2{font-size:23px}
- .js .lv .dv-tx p,.js #people .dv-tx p,.js .dv-say p,.js #function p{font-size:13px;line-height:1.18;margin-top:4px}
- .js .dv-lead p,.js .dv-lead p:first-child{font-size:13px;margin-top:5px}
- .btn{font-size:14px;padding:7px 12px}
- .js .dv-num b{font-size:20px}
- .js .dv-tx strong{margin-bottom:3px;font-size:13px}
- .js .dv-fix button{padding:2px}
- .js .dv-sl input{height:22px}
- .js #code{max-height:calc(var(--vh) - 326px)}
- .js .dv-ck,.js form label{font-size:13px}
- .js .dv-q2{top:49%}
- .js #system .dv-d{display:none}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low750) .dv-tx,.js:where(.low750) #function .dv-tx{top:52px}
+ .js:where(.low750) .dv-tx h2,.js:where(.low750) #function .dv-tx h2,.js:where(.low750) #people .dv-tx h2,.js:where(.low750) .dv-say h2{font-size:23px}
+ .js:where(.low750) .lv .dv-tx p,.js:where(.low750) #people .dv-tx p,.js:where(.low750) .dv-say p,.js:where(.low750) #function p{font-size:13px;line-height:1.18;margin-top:4px}
+ .js:where(.low750) .dv-lead p,.js:where(.low750) .dv-lead p:first-child{font-size:13px;margin-top:5px}
+ :where(.low750) .btn{font-size:14px;padding:7px 12px}
+ .js:where(.low750) .dv-num b{font-size:20px}
+ .js:where(.low750) .dv-tx strong{margin-bottom:3px;font-size:13px}
+ .js:where(.low750) .dv-fix button{padding:2px}
+ .js:where(.low750) .dv-sl input{height:32px}
+ .js:where(.low750) #code{max-height:calc(var(--vh) - 326px)}
+ .js:where(.low750) .dv-ck,.js:where(.low750) form label{font-size:13px}
+ .js:where(.low750) .dv-q2{top:49%}
+ .js:where(.low750) #system .dv-d{display:none}
 }
 @media((max-width:899px) or (orientation:portrait)){
  .js .dv-strip{padding-inline:32px}
@@ -165,11 +167,11 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js .dv-strip{padding-inline:24px}
  #ruler button{width:52px;margin-left:-26px}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:650px){
- .js .dv-say h2{font-size:21px}
- .js .dv-say{bottom:2%}
- .js .dv-tx h2{font-size:22px}
- .js .dv-fix button{font-size:13px;line-height:1}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low650) .dv-say h2{font-size:21px}
+ .js:where(.low650) .dv-say{bottom:2%}
+ .js:where(.low650) .dv-tx h2{font-size:22px}
+ .js:where(.low650) .dv-fix button{font-size:13px;line-height:1}
 }
 
 #ruler i{position:absolute;left:0;width:12px;height:1.5px;background:var(--ink);pointer-events:none}
@@ -223,7 +225,9 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js #hashirai .dv-tx{top:54px;max-height:calc(var(--vh)*.55);overflow:auto}
  .js #code{max-height:calc(var(--vh)*.44)}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:750px){.js #code{max-height:calc(var(--vh) - 348px)}}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low750) #code{max-height:calc(var(--vh) - 348px)}
+}
 @media(min-width:900px) and (orientation:landscape){.js .dv-tx{max-height:calc(var(--vh) - 110px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){.dv-start .dv-stop:before,.dv-start .dv-stop:after{animation:none}}
 html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
@@ -254,8 +258,8 @@ html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
  .js #people .dv-tx{max-height:calc(var(--vh)*.47)}
  .js #idle{max-width:96%;font-size:13px;white-space:normal;text-align:center;width:max-content}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:750px){
- .js #function .dv-tx{max-height:259px}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low750) #function .dv-tx{max-height:259px}
 }
 @media(prefers-reduced-motion:reduce){.dv-nudge #world,.dv-nudge #thumb:after{animation:none}}
 @media((max-width:899px) or (orientation:portrait)){
@@ -271,10 +275,10 @@ html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
  .js .lv:not(#sentence):not(#line){display:flex;align-items:center;padding-top:calc(var(--vh)*.06)}
  .js .lv .dv-tx{position:relative;top:auto!important;transform:none;flex:none}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:730px){
- .js #hashirai .dv-tx{max-height:calc(var(--vh)*.61)}
- #ledger #entries{max-height:calc(var(--vh)*.25);overflow:auto}
- #integrity{font-weight:700}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low730) #hashirai .dv-tx{max-height:calc(var(--vh)*.61)}
+ :where(.low730) #ledger #entries{max-height:calc(var(--vh)*.25);overflow:auto}
+ :where(.low730) #integrity{font-weight:700}
 }
 @media(min-width:900px) and (orientation:landscape){
  .js .dv-fix button{min-height:42px}
@@ -508,4 +512,20 @@ html:not(.js) #cases .cs li:first-child:before{content:"40+";position:absolute;r
 }
 @media((max-width:899px) or (orientation:portrait)){
  .js .lv .dv-tx,.js .dv-tx0,.js #function .dv-tx{left:0;width:var(--vw);max-width:none;padding-inline:var(--page-edge)}
+}
+
+/* Under a hidden browser bar: the scene keeps its place and the ruler moves to the edge of the screen. */
+.js .dv-pin .dv-strip{position:fixed;bottom:0}
+.js .dv-strip{padding-bottom:calc(20px + var(--bleed,0px))}
+.js .dv-trips{bottom:calc(18px + var(--bleed,0px))}
+.js #idle{bottom:calc(7px + var(--bleed,0px))}
+@media((max-width:899px) or (orientation:portrait)){
+ .js .dv-strip{padding-bottom:0}
+ .js #idle{bottom:calc(65px + var(--bleed,0px))}
+ .js .dv-q{top:max(15%,calc(var(--header-height) + 10px))}
+ /* The code scene is one column: words, a gap, then the code in the space that is left. */
+ .js #function{display:flex;flex-direction:column;gap:12px;padding:calc(var(--header-height) + 6px) var(--page-edge) 6px}
+ .js #function .dv-tx{position:static;flex:0 1 auto;min-height:0;width:auto;max-height:none;padding:0}
+ .js #function .dv-code{position:relative;left:0;right:auto;bottom:auto;flex:1 1 0;min-height:104px;display:flex;flex-direction:column}
+ .js #function #code{flex:0 1 auto;min-height:0;max-height:none}
 }

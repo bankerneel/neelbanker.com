@@ -20,12 +20,14 @@
     return {link:a,kind:a.parentNode.dataset.kind,n:a.querySelector('b').textContent,line:a.querySelector('span').textContent};
   });
   var ID={hashirai:0,alchemy:1,solu:2,own:3,decision:4,reason:5,record:6,atlas:7,ember:8,herald:9,enclave:10,beacon:11,doc:12,keystone:13,sentinel:14,tokens:15,clean:16};
-  function World(measure) {
+  function World(measure, edges) {
     var city,failed=false,needsSize=true, cached=null, lastStudy,lastGate,lastSkill,lastVersion,lastC,lastAngle,lastTilt,lastDark,lastN,lastF1,lastF2,lastF3;
-    var W = 1290, H = 900, phone = false, tablet = false, geo = null, theme = THEMES.light, dark = false, ctx = null, dpr = 1;
+    var W = 1290, H = 900, bleed = 0, phone = false, tablet = false, geo = null, theme = THEMES.light, dark = false, ctx = null, dpr = 1;
 
     /* ---------- layout ---------- */
-    function layout(vw, vh, isPhone) {
+    function layout(vw, vh, isPhone, hidden) {
+      /* the picture runs on under a hidden browser bar; nothing is placed there */
+      bleed = hidden || 0;
       cached=null;needsSize=true; W = Math.max(280, vw); H = Math.max(360, vh); phone = isPhone;
       tablet = phone && W >= 600 && window.innerHeight > window.innerWidth;
       var art = phone ? { x: 16, y: H * .49, w: W - 32, h: H * .51 - 16 } : { x: W * .40, y: 84, w: W * .60 - 44, h: H - 128 };
@@ -33,6 +35,13 @@
         var top = Math.min(280, H * .34);
         art = { x: W * .06, y: top, w: W * .88, h: H - top - 16 };
       }
+      // Words come first. The picture takes what is left below them.
+      function below(a, words) {
+        var e = phone && edges(words);if (!e) return a;
+        var y = Math.max(a.y, e.bottom + 10);return { x: a.x, y: y, w: a.w, h: a.y + a.h - y };
+      }
+      var steps = below(art, '#system .dv-tx');
+      art = below(art, '#work .dv-tx');
       var S = Math.min(art.w, art.h), mx = art.x + (art.w - S) / 2, my = art.y + (art.h - S) / 2;
       geo = { art: art, map: { x: mx, y: my, s: S }, tiles: tiles(mx, my, S) };
       geo.ccs = geo_ccs; geo.solu = geo_solu;
@@ -42,7 +51,9 @@
       var cw = W > H ? side * W / H : side; geo.c0 = { x: geo.stop.cx - cw / 2, y: geo.stop.cy - cw * H / W / 2, w: cw };
       var t = geo.ccs, iw = Math.min(t.w * .86, t.w * .74 * W / H); geo.c1 = { x: t.x + (t.w - iw) / 2, y: t.y + t.w * .97 - iw * H / W, w: iw, z: t.z1 };
       var s = geo.solu, sw = Math.min(s.w * .9, s.w * .8 * W / H); geo.cOut = { x: s.x + (s.w - sw) / 2, y: s.y + s.w * .96 - sw * H / W, w: sw };
-      geo.flow = flow(art);
+      geo.flow = flow(steps);
+      var head = phone && edges('#sentence h1'), lead = phone && edges('.dv-lead');
+      geo.lens = head && lead ? { top: head.bottom + 18, bottom: lead.top - 12 } : null;
       var d = measure('door') || { x: W * .74, y: H * .5, w: 44 }; geo.c3 = { x: d.x, y: d.y, w: d.w };
       geo.c2 = { x: geo.flow.door.x, y: geo.flow.door.y, w: geo.flow.door.w };
       /* the giant yes: JetBrains Mono, advance .6em, five characters with the quotes. The eye of the e is known from the font. */
@@ -106,6 +117,13 @@
     function M(m) { screenScale=Math.hypot(m[2],m[3]);ctx.setTransform(m[0] * dpr, m[1] * dpr, m[2] * dpr, m[3] * dpr, m[4] * dpr, m[5] * dpr); }
     function box(c, x, y, w, h) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
     function text(s, x, y, px, c, al, wt, max) { px=Math.max(13,px); ctx.font = (wt || 700) + ' ' + px + 'px HostS, Helvetica, Arial, sans-serif'; ctx.textAlign = al || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = c; if (max) { var w = ctx.measureText(s).width; if (w > max) ctx.font = (wt || 700) + ' ' + Math.max(13,px * max / w) + 'px HostS, Helvetica, Arial, sans-serif'; } ctx.fillText(s, x, y); }
+    /* a name on a tile: always inside it, and never larger than the tile allows */
+    function tileText(b, s, y, size, c, max) {
+      ctx.font='700 100px HostS, Helvetica, Arial, sans-serif';
+      var px=Math.min(b.w*size,b.w*max/ctx.measureText(s).width*100);
+      ctx.font='700 '+px+'px HostS, Helvetica, Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle=c;
+      ctx.fillText(s,b.x+b.w/2,b.y+b.w*y);
+    }
     function path(c, w, pts, close) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'miter'; ctx.beginPath(); pts.forEach(function (p, i) { if(i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); if (close) ctx.closePath(); ctx.stroke(); }
     function arrow(c, w, x1, y1, x2, y2, s) { var a = Math.atan2(y2 - y1, x2 - x1); path(c, w, [[x1, y1], [x2, y2]]); path(c, w, [[x2 - s * Math.cos(a - .7), y2 - s * Math.sin(a - .7)], [x2, y2], [x2 - s * Math.cos(a + .7), y2 - s * Math.sin(a + .7)]]); }
     function dot(c, x, y, r) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, TAU); ctx.fill(); }
@@ -189,7 +207,7 @@
       }
       if(b.art==='sky'){
         ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.w,b.w);ICON.sky();ctx.restore();
-        if(b.w*scale>=86){text('Who Ate',b.x+b.w/2,b.y+b.w*.82,b.w*.13,C.white,'center',700);text('My Tokens',b.x+b.w/2,b.y+b.w*.955,b.w*.13,C.white,'center',700);}
+        if(b.w*scale>=86){tileText(b,'Who Ate',.82,.13,C.white,.9);tileText(b,'My Tokens',.955,.13,C.white,.9);}
         return;
       }
       if(!b.base && b.w*scale<86){
@@ -209,10 +227,10 @@
         return;
       }
       if (b.art === 'ring') {
-        if(b.w*scale>=112)text(b.n,b.x+b.w/2,b.y+b.w*.18,b.w*.108,t,'center',700,b.w*.9);
+        if(b.w*scale>=112)tileText(b,b.n,.18,.108,t,.9);
         ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.w,b.w);ICON.ring(t,.045);ctx.restore();return;
       }
-      text(b.n, b.x + b.w / 2, b.y + b.w * .22, b.w * .155, t, 'center', 700, b.w * .88);
+      tileText(b, b.n, .22, .155, t, .88);
       ctx.save(); ctx.translate(b.x, b.y); ctx.scale(b.w, b.w); ICON[b.art](t, .042); ctx.restore();
     }
     function shade(hex, k) { var n = parseInt(hex.slice(1), 16), f = function (v) { return Math.round(clamp(v * k, 0, 255)); }; return 'rgb(' + f(n >> 16) + ',' + f(n >> 8 & 255) + ',' + f(n & 255) + ')'; }
@@ -346,11 +364,12 @@
 
     /* ---------- the camera ---------- */
     function childOf(i) { return [geo.c0, geo.c1, geo.c2, geo.c3, geo.c4][i]; }
+    function under(m) { return bleed * ease(seg(m[0], .6, 1)); }
     function clipFor(i, m) { /* the way in is shaped: a square full stop, a round eye. It opens as it nears. */
-      var w = Math.hypot(m[0], m[1]), u = ease(seg(Math.log(Math.max(1e-6, w)), Math.log(.06), Math.log(.62)));
-      if (i === 1) { var s = Math.min(W, H); return function () { var hw = lerp(s, W, u) / 2, hh = lerp(s, H, u) / 2; ctx.beginPath(); ctx.rect(W / 2 - hw, H / 2 - hh, hw * 2, hh * 2); ctx.clip(); }; }
-      if (i === 5) return function () { ctx.beginPath(); ctx.arc(W / 2, H / 2, lerp(Math.min(W, H) / 2, Math.hypot(W, H) / 2 + 2, u), 0, TAU); ctx.clip(); };
-      return function () { ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); };
+      var w = Math.hypot(m[0], m[1]), low = under(m), u = ease(seg(Math.log(Math.max(1e-6, w)), Math.log(.06), Math.log(.62)));
+      if (i === 1) { var s = Math.min(W, H); return function () { var hw = lerp(s, W, u) / 2, hh = lerp(s, H, u) / 2; ctx.beginPath(); ctx.rect(W / 2 - hw, H / 2 - hh, hw * 2, hh * 2 + low); ctx.clip(); }; }
+      if (i === 5) return function () { ctx.beginPath(); ctx.arc(W / 2, H / 2, lerp(Math.min(W, H) / 2, Math.hypot(W, H + low * 2) / 2 + 2, u), 0, TAU); ctx.clip(); };
+      return function () { ctx.beginPath(); ctx.rect(0, 0, W, H + low); ctx.clip(); };
     }
     function next(i) { return i + 1; }
     function roof(context,b,show){
@@ -498,22 +517,27 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
     }
     function drawLevel(i, m, st, clip) {
       var w = Math.hypot(m[0], m[1]) * W; if (w < 1.5) return; ctx.save(); M(m); if (clip) clip();
-      box(i===5&&st.ground?st.before:theme.g[i],0,0,W,H);
+      var foot=H+under(m);
+      box(i===5&&st.ground?st.before:theme.g[i],0,0,W,foot);
       if(i===5&&st.ground){
         // The new era slides out from its caption, so no loose shape ever sits behind the city.
         var from=phone?st.caption||Math.min(H*.46,258):Math.round(W*.39);
-        if(phone)box(st.ground,0,0,W,lerp(from,H,st.wipe));
-        else box(st.ground,0,0,lerp(from,W,st.wipe),H);
+        if(phone)box(st.ground,0,0,W,lerp(from,foot,st.wipe));
+        else box(st.ground,0,0,lerp(from,W,st.wipe),foot);
       } st.mats[i] = m;
       var c = childOf(i, st), nx = next(i, st), more = c && w * c.w / W > 1.5;
       function kid(mm) {
         if(!more)return;
+        // On a phone the code fills the width, so its way in stays shut until the code has gone.
+        var open=phone&&nx===4?ease(seg(mm[0],1.18,1.45)):1;
+        if(!open)return;
         var cm=mul(mm,T(c.x,c.y,c.w/W)),alpha=1;
         if(nx===2||nx===3||nx===4){
-          alpha=ease(seg(cm[0],nx===2?.72:.35,.97));
+          alpha=ease(seg(cm[0],nx===2?.5:.35,.8));
           if(nx!==2&&alpha<1){
             M(mm);
             var h=c.w*H/W;
+            ctx.save();ctx.globalAlpha*=open;
             box(theme.g[nx],c.x,c.y,c.w,h);
             ctx.font='700 '+Math.min(c.w*.59,h*.72)+'px HostS';
             ctx.save();ctx.globalAlpha*=1-alpha;
@@ -524,7 +548,7 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
               var r=Math.min(c.w,h)*.32;
               path(C.mint,r*.34,[[-r,0],[-r*.3,r*.65],[r,-r*.76]]);
             }
-            ctx.restore();
+            ctx.restore();ctx.restore();
           }
         }
         if(!alpha)return;
@@ -636,7 +660,7 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
       return st.mats;
     }
     function lens(m, st) { /* the enlarged look into the full stop, folds back into it when the zoom starts */
-      var v = ease(st.lens), s = phone ? Math.min(W - 32,Math.max(236,H*.32)) : Math.min(W * .30, H * .42), X = phone ? (W - s) / 2 : W * .93 - s, Y = phone ? H * .36 : H * .90 - s, st0 = geo.stop, r = m[0], sx = r * (st0.cx - st0.side / 2) + m[4], sy = r * (st0.cy - st0.side / 2) + m[5], ss = r * st0.side;
+      var v = ease(st.lens), s = phone ? Math.min(W - 32,Math.max(236,H*.32),geo.lens ? Math.max(120,geo.lens.bottom-geo.lens.top) : W) : Math.min(W * .30, H * .42), X = phone ? (W - s) / 2 : W * .93 - s, Y = phone ? (geo.lens ? clamp(H*.36,geo.lens.top,Math.max(geo.lens.top,geo.lens.bottom-s)) : H * .36) : H * .90 - s, st0 = geo.stop, r = m[0], sx = r * (st0.cx - st0.side / 2) + m[4], sy = r * (st0.cy - st0.side / 2) + m[5], ss = r * st0.side;
       var x = lerp(sx, X, v), y = lerp(sy, Y, v), w = lerp(ss, s, v); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = dark ? 'rgba(127,149,255,.16)' : '#e4ebff'; ctx.strokeStyle = dark ? '#7f95ff' : C.blue; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(sx, sy + ss); ctx.lineTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(sx + ss, sy + ss); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, w); ctx.clip(); var k = w / (geo.map.s * 1.03), mm = T(x + w / 2 - (geo.map.x + geo.map.s / 2) * k, y + w / 2 - (geo.map.y + geo.map.s / 2) * k, k), keep = st.mats, tl = st.tilt; st.mats = {}; st.tilt = { a: 0 }; M(mm); box(theme.g[1], -W, -H, W * 3, H * 3); drawMap(mm, st);  st.mats = keep; st.tilt = tl; ctx.restore();
