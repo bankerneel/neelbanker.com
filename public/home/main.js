@@ -352,12 +352,12 @@
         stage.classList.add('dv-start');$('#announce').textContent=first.textContent;return;
       }
       if(!next[beat])return;
-      var active=panels[beat],text=active.querySelector('.dv-code')||active.querySelector('.dv-say,.dv-tx');
+      var active=panels[beat],code=phone&&active.querySelector('.dv-src'),text=code||active.querySelector('.dv-code')||active.querySelector('.dv-say,.dv-tx');
       var edge=text&&text.getBoundingClientRect(),rect=stage.getBoundingClientRect();
       prompt.style.bottom='';
-      if(edge&&edge.bottom>rect.top+H-40&&edge.right>rect.left+W*.48){
+      if(edge&&edge.bottom>rect.top+H-(phone?97:40)&&(code||edge.right>rect.left+W*.48)){
         var room=edge.top-rect.top;
-        if(room<100)return;
+        if(code||room<100)return;
         prompt.style.bottom=(H-room+(phone?62:0)+2+bleed)+'px';
       }
       prompt.textContent='Keep scrolling: '+next[beat];prompt.hidden=false;
