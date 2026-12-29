@@ -4,6 +4,8 @@
 <script>
 /* Throwaway test page: the real site in same-origin frames at phone size. Never merged.
    ?p=/about&t=dark&w=393&h=742&s=.55&n=16 plus a,b (part of the page, 0..1), or f=list of fractions. */
+/* a closed root keeps the frames out of the browser's text snapshot */
+var host=document.getElementById('g'),root=host;if(!/live/.test(location.search)){root=host.attachShadow({mode:'closed'});root.innerHTML='<style>'+document.querySelector('style').textContent.replace('#g{',':host{')+'</style>';}
 var q=new URLSearchParams(location.search),g=function(k,d){return q.get(k)||d};
 var p=g('p','/'),w=+g('w',384),h=+g('h',783),s=+g('s',.55),n=+g('n',16),a=+g('a',0),b=+g('b',1),out=[];
 try{localStorage.setItem('nb-theme',g('t','light'))}catch(e){}
@@ -11,7 +13,7 @@ var f=q.get('f')?q.get('f').split(',').map(Number):Array.from({length:n},functio
 f.forEach(function(v,i){
   var c=document.createElement('div');c.className='c';c.style.cssText='width:'+w*s+'px;height:'+h*s+'px';
   c.innerHTML='<b></b>';var fr=document.createElement('iframe');if(!q.get('live'))fr.setAttribute('aria-hidden','true');fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+s+')';
-  c.appendChild(fr);document.getElementById('g').appendChild(c);
+  c.appendChild(fr);root.appendChild(c);
   fr.onload=function(){setTimeout(function(){
     var W=fr.contentWindow,D=W.document,dive=D.getElementById('dive'),y;
     var css=D.createElement('style');css.textContent='html{scrollbar-width:none}';D.head.appendChild(css);W.dispatchEvent(new W.Event('resize'));
