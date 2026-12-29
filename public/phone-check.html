@@ -33,7 +33,7 @@ f.forEach(function(v,i){
         if(e.matches('button,input,select,summary,nav a')&&r.height<40)bad.push('SMALL '+tag(e)+' '+Math.round(r.height));
         if(own&&parseFloat(st.fontSize)<12)bad.push('TINY '+tag(e)+' '+st.fontSize);
       });
-      out.push('#'+v.toFixed(3)+' page '+D.documentElement.scrollWidth+'x'+D.documentElement.scrollHeight+'\n'+bad.slice(0,60).join('\n'));
+      out.push('#'+v.toFixed(3)+' page '+D.documentElement.scrollWidth+'x'+D.documentElement.scrollHeight+'\n'+bad.slice(0,40).join('\n'));
       document.getElementById('o').textContent=out.join('\n');
     },900);
   },700)};
