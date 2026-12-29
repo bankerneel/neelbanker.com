@@ -6,8 +6,8 @@
   max-width:1660px; padding:var(--lift) 5% 0; margin:auto;
 }
 [data-theme=dark] .nl {
-  --paper:oklch(27% .034 270); --sky:oklch(32% .075 248); --sun:oklch(32% .06 87);
-  --mint:oklch(29% .055 170); --rose:oklch(30% .065 23); --red:#ff9182; --shade:#05060a;
+  --paper:oklch(27% .034 270); --sky:oklch(32% .075 248); --sun:oklch(41% .082 80);
+  --mint:oklch(38% .07 170); --rose:oklch(30% .065 23); --red:#ff9182; --shade:#05060a;
 }
 .nl-intro {position:sticky;top:8svh;align-self:start;min-width:0}
 .nl-label,.nl form label {font:600 14px/1.4 JbmS,monospace;text-transform:uppercase;letter-spacing:.08em}
@@ -89,3 +89,6 @@
 .nl-paper:not([data-closed]) [role=status] button {display:none}
 
 .nl [role=status]:focus-visible {outline-offset:6px}
+/* Small objects keep their bright colours in the dark, so the letter stays as lively as in the light. */
+[data-theme=dark] .nl-stamp {color:#15151a;--paper:#f6efda;--sky:#83bdea;--sun:#f5cf3a;--mint:#7fd6b2;--rose:#f59f8a;--acc:#4a63d8}
+[data-theme=dark] .nl li:before {--mint:#7fd6b2;--sky:#83bdea;--rose:#f59f8a}

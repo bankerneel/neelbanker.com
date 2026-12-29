@@ -1,5 +1,5 @@
 export const brief = {
-  title: "The Architect's Brief",
+  title: 'The Architect’s Brief',
   description: 'Weekly newsletter on Blockchain Architecture, AI × Web3, and Engineering Leadership.',
   label: 'Free weekly newsletter',
   intro: 'I share one architecture lesson each week from the software I build.',
