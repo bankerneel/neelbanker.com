@@ -47,7 +47,7 @@ export const TALKS: TalkMeta[] = [
     venue: 'Society of Computer Applications at NIT Jamshedpur',
     type: 'Online guest lecture · June 2023',
     description:
-      'I explained what a blockchain is and how public, private, consortium and hybrid chains differ. I covered consensus, DeFi and first smart contracts using ERC-721 and ERC-1155.',
+      'I explained what a blockchain is and how public, private, consortium and hybrid chains differ. I covered consensus, DeFi and first smart contracts using ERC‑721 and ERC‑1155.',
     topics: ['PoW', 'PoS', 'DPoS', 'PBFT', 'DeFi', 'ERC-721', 'ERC-1155'],
   },
 ]
