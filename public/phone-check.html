@@ -24,6 +24,10 @@ f.forEach(function(v,i){
     /* arrive in small steps, the way a thumb does: from below when up=1 */
     go();setTimeout(function(){W.scrollTo({top:y+(q.get('up')?140:-140),behavior:'instant'});setTimeout(go,120);},200);
     c.firstChild.textContent=v.toFixed(3);
+    /* do=selector;selector|selector : what to press in each frame, in order; "text=field" types */
+    var acts=(q.get('do')||'').split('|')[i];
+    if(acts)acts.split(';').forEach(function(x,k){setTimeout(function(){var m=x.split('::'),e=D.querySelector(m[0]);if(!e){out.push('MISSING '+x);return;}
+      if(m[1]!==undefined){Object.getOwnPropertyDescriptor(W.HTMLInputElement.prototype,'value').set.call(e,m[1]);e.dispatchEvent(new W.Event('input',{bubbles:true}));}else e.click();},900+k*600);});
     if(i===0||q.get('audit'))setTimeout(function(){
       var bad=[];D.querySelectorAll('body *').forEach(function(e){
         var r=e.getBoundingClientRect(),st=W.getComputedStyle(e);if(!r.width||st.visibility==='hidden'||st.display==='none'||e.closest('svg,.sr,.skip,canvas'))return;
