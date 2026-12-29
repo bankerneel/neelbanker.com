@@ -168,7 +168,8 @@
   .ct-find:not([hidden]){row-gap:0;grid-template-columns:minmax(0,1fr) auto max-content}
   .ct-find .ct-clear[hidden]{display:none}
   .ct-find button[aria-controls]{padding-inline:5px}
-  .ct-clear{grid-column:3;grid-row:2}
+  .ct-find:has(.ct-clear:not([hidden])){grid-template-columns:minmax(0,1fr) auto max-content auto}
+  .ct-find .ct-clear{grid-column:4;grid-row:1;padding-inline:0;font-size:14px}
   #ct-options div{margin-top:12px;gap:4px}
   #ct-options{grid-column:1/-1;grid-row:3}
   [aria-expanded=false]+#ct-options{display:none}
