@@ -216,8 +216,9 @@
 [data-theme=dark] :is(.ct-city,.rm-house) [data-company=personal],[data-theme=dark] .rm-house[data-company=personal]{--wall:#3a3218;--rim:#f0d050;--paint:#f0d050}
 [data-theme=dark] :is(.ct-city,.rm-house) [data-company=solulab],[data-theme=dark] .rm-house[data-company=solulab]{--wall:#0d3a30;--rim:#3f8f78;--paint:#70f1bf}
 [data-theme=dark] :is(.ct-city,.rm-house) [data-company=hashirai]{--wall:#2f41a0;--rim:#7485d8}
-.ct-find .ct-clear[hidden]{display:block;visibility:hidden}
 @media(min-width:900px){
+  /* Clear keeps its place in the row. Phones have no room to spare, so there it appears when it is needed. */
+  .ct-find .ct-clear[hidden]{display:block;visibility:hidden}
   .ct-find input{grid-row:1/3}
   .ct-find output,.ct-clear{grid-column:3;justify-self:center}
   .ct-clear{grid-row:2}
