@@ -203,7 +203,7 @@ them. framer-motion was removed — don't reintroduce it. The old `FadeUp` / `co
 (2026-09-27): it hid content until hydration. Use the film's vocabulary below instead.
 
 **Where motion goes (Neel's do / don't, 2026-09-27):**
-- **Do** — `/` (the full film) and a lighter set on `/about`, `/writing`, `/resources`,
+- **Do** — `/` (the full film) and a lighter set on `/about`, `/writing`,
   `/speaking`, `/newsletter`: `PageIntro motion` (arch rises, sun drops, kicker pops, h1 slams in, wall settles,
   `hook-deal-any` lists are dealt), `FilmProgress`, title `sd-slam` + `Scribbled` underlines, night bands with
   `spotlight`, `rv-*` / `sd-*` card entrances, the living sky (`data-sky-window` sections), `<MotionStage />`.
@@ -389,6 +389,10 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
 ### Speaking in Zoom
 
 - Keep `lib/talks.ts` in stage order and match each poster to a prop in `components/site/speaking/sets.tsx`. Preserve `#talks`, `#invite` and direct recording links.
+
+### Resources in Zoom
+
+- Keep the server books and downloads in sync. Edit `content/resources/*.mdx`, check the page breaks in `lib/resources.ts`, then run `npm run resources:pdf` with Playwright Chromium installed. Keep both PDFs in `public/resources/` and mock all submissions.
 
 ### Resume in Zoom
 

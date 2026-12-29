@@ -93,7 +93,7 @@ for (const route of ['/writing/cross-chain-credential-verification']) {
 test('the inner pages play the light version of the film', async ({ page }) => {
   test.setTimeout(120_000) // two routes, each compiled on demand by the dev server
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  for (const route of ['/resources', '/newsletter']) {
+  for (const route of ['/newsletter']) {
     await gotoHydrated(page, route)
     await expect(page.locator('header.intro-motion'), route).toHaveCount(1)
     await expect(page.locator('.film-progress'), route).toHaveCount(1)

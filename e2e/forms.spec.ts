@@ -70,11 +70,15 @@ test.describe('resource download', () => {
     await page.route('**/api/download', (route) =>
       route.fulfill({ json: { url: '/resources/blockchain-custody-guide.pdf' } }),
     )
-    // The card opens the file in a new tab; close it so it can't interfere.
+    // The slip opens the file in a new tab; close it so it can't interfere.
     context.on('page', (popup) => popup.close())
     await gotoHydrated(page, '/resources')
     const card = page.locator('article').filter({ hasText: 'Blockchain Custody Architecture Guide' })
-    await card.getByLabel('Work email').fill('team@example.com')
+    await page.locator('.bk-desk[data-ready] .bk-book').first().click()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowRight')
+    await expect(card.getByRole('checkbox')).not.toBeChecked()
+    await card.getByLabel('Email').fill('team@example.com')
     await card.getByRole('button', { name: /download guide/i }).click()
     await expect(card.getByRole('status')).toContainText('Download started')
     await expect(card.getByRole('link', { name: /open the file/i })).toHaveAttribute(

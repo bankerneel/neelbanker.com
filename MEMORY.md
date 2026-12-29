@@ -1,5 +1,9 @@
 # Memory
 
+## Resources
+
+Reading is open. Email is for PDF delivery only, with separate newsletter consent. The provider comparison describes one workload. Check with the author before updating any figures.
+
 ## File Role
 
 - Use this file for durable project memory, not turn-by-turn status updates.
