@@ -262,7 +262,7 @@
       var act = show; if (p._act !== act) { p._act = act; p.classList.toggle('dv-live', act); if ('inert' in p) p.inert = !act; }
     });
     /* the menu keeps the old scene's colour until the next one has reached it */
-    var level=s.shown>=9?1:s.shown>=5?5:s.id[0]==='z'?s.level+(s.t>.88?1:0):s.shown;
+    var level=s.id==='o0'?(s.t>.94?1:0):s.shown>=9?1:s.shown>=5?5:s.id[0]==='z'?s.level+(s.t>.94?1:0):s.shown;
     stage.style.setProperty('--hc',s.fore||G[th].t[level]);stage.style.setProperty('--hg',s.ground||G[th].g[level]);
     stage.classList.toggle('dv-era',!!s.ground);
     stage.classList.toggle('dv-wipe',!!s.ground&&s.wipe<1);

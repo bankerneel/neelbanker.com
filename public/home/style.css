@@ -522,6 +522,7 @@ html:not(.js) #cases .cs li:first-child:before{content:"40+";position:absolute;r
 @media((max-width:899px) or (orientation:portrait)){
  .js .dv-strip{padding-bottom:0}
  .js #idle{bottom:calc(65px + var(--bleed,0px))}
+ .js .dv-q{top:max(15%,calc(var(--header-height) + 10px))}
  /* The code scene is one column: words, a gap, then the code in the space that is left. */
  .js #function{display:flex;flex-direction:column;gap:12px;padding:calc(var(--header-height) + 6px) var(--page-edge) 6px}
  .js #function .dv-tx{position:static;flex:0 1 auto;min-height:0;width:auto;max-height:none;padding:0}
