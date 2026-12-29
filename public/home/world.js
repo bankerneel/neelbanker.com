@@ -533,7 +533,7 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
         if(!open)return;
         var cm=mul(mm,T(c.x,c.y,c.w/W)),alpha=1;
         if(nx===2||nx===3||nx===4){
-          alpha=ease(seg(cm[0],nx===2?.72:.35,.97));
+          alpha=ease(seg(cm[0],nx===2?.5:.35,.8));
           if(nx!==2&&alpha<1){
             M(mm);
             var h=c.w*H/W;

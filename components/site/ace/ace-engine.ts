@@ -113,6 +113,8 @@ export function mountAce(track: HTMLElement) {
     if (!pinned) return
     stage.style.setProperty('--ground', grounds[from])
     stage.style.setProperty('--nav', grounds[wipe > .5 ? Math.min(4, from + 1) : from])
+    /* A phone that hides its browser bar shows a strip of the track under the stage. */
+    track.style.setProperty('--below', grounds[wipe > .5 ? Math.min(4, from + 1) : from])
     stage.style.setProperty('--next', grounds[from + 1] ?? grounds[from])
     stage.style.setProperty('--letter', letters[wipe > .5 ? Math.min(4, from + 1) : from])
     wipes.forEach(el => el.style.transform = `scaleX(${wipe})`)
