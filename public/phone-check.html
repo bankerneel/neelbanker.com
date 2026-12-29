@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Phone check</title>
+<style>body{margin:0;background:#888;font:12px monospace}#g{display:flex;flex-wrap:wrap;gap:6px;padding:4px}.c{position:relative;overflow:hidden;background:#fff}.c iframe{border:0;transform-origin:0 0;display:block;position:absolute;left:0;top:0}.c b{position:absolute;right:0;bottom:0;background:#000;color:#fff;padding:1px 4px;z-index:2}#o{background:#fff;white-space:pre-wrap;padding:6px}</style>
+<div id="g"></div><div id="o" role="log"></div>
+<script>
+/* Throwaway test page: the real site in same-origin frames at phone size. Never merged.
+   ?p=/about&t=dark&w=393&h=742&s=.55&n=16 plus a,b (part of the page, 0..1), or f=list of fractions. */
+var q=new URLSearchParams(location.search),g=function(k,d){return q.get(k)||d};
+var p=g('p','/'),w=+g('w',393),h=+g('h',742),s=+g('s',.55),n=+g('n',16),a=+g('a',0),b=+g('b',1),out=[];
+try{localStorage.setItem('nb-theme',g('t','light'))}catch(e){}
+var f=q.get('f')?q.get('f').split(',').map(Number):Array.from({length:n},function(_,i){return n>1?a+(b-a)*i/(n-1):a});
+f.forEach(function(v,i){
+  var c=document.createElement('div');c.className='c';c.style.cssText='width:'+w*s+'px;height:'+h*s+'px';
+  c.innerHTML='<b></b>';var fr=document.createElement('iframe');fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+s+')';
+  c.appendChild(fr);document.getElementById('g').appendChild(c);
+  fr.onload=function(){setTimeout(function(){
+    var W=fr.contentWindow,D=W.document,dive=D.getElementById('dive'),y;
+    function go(){var top=dive&&!q.get('all')?dive.offsetHeight-D.querySelector('.dv-stage').offsetHeight:D.documentElement.scrollHeight-h;y=Math.round(v*top);W.scrollTo({top:y,behavior:'instant'});}
+    /* arrive in small steps, the way a thumb does: from below when up=1 */
+    go();setTimeout(function(){W.scrollTo({top:y+(q.get('up')?140:-140),behavior:'instant'});setTimeout(go,120);},200);
+    c.firstChild.textContent=v.toFixed(3);
+    if(i===0||q.get('audit'))setTimeout(function(){
+      var bad=[];D.querySelectorAll('body *').forEach(function(e){
+        var r=e.getBoundingClientRect(),st=W.getComputedStyle(e);if(!r.width||st.visibility==='hidden'||st.display==='none'||e.closest('svg,.sr,.skip,canvas'))return;
+        var own=[].some.call(e.childNodes,function(t){return t.nodeType===3&&t.textContent.trim()});
+        if(own&&(r.right>w+1||r.left<-1))bad.push('OUT '+tag(e)+' '+Math.round(r.left)+'..'+Math.round(r.right));
+        if(own&&e.scrollWidth>e.clientWidth+1&&st.display!=='inline')bad.push('WIDE '+tag(e)+' '+e.scrollWidth+'>'+e.clientWidth);
+        if(e.matches('button,input,select,summary,nav a')&&r.height<40)bad.push('SMALL '+tag(e)+' '+Math.round(r.height));
+        if(own&&parseFloat(st.fontSize)<12)bad.push('TINY '+tag(e)+' '+st.fontSize);
+      });
+      out.push('#'+v.toFixed(3)+' page '+D.documentElement.scrollWidth+'x'+D.documentElement.scrollHeight+'\n'+bad.slice(0,60).join('\n'));
+      document.getElementById('o').textContent=out.join('\n');
+    },900);
+  },700)};
+  fr.src=p;
+});
+function tag(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&e.className.baseVal===undefined&&e.className?'.'+String(e.className).split(' ')[0]:'')+' "'+e.textContent.trim().slice(0,28)+'"'}
+</script>
