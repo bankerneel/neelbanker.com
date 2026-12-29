@@ -22,10 +22,12 @@
   var ID={hashirai:0,alchemy:1,solu:2,own:3,decision:4,reason:5,record:6,atlas:7,ember:8,herald:9,enclave:10,beacon:11,doc:12,keystone:13,sentinel:14,tokens:15,clean:16};
   function World(measure) {
     var city,failed=false,needsSize=true, cached=null, lastStudy,lastGate,lastSkill,lastVersion,lastC,lastAngle,lastTilt,lastDark,lastN,lastF1,lastF2,lastF3;
-    var W = 1290, H = 900, phone = false, tablet = false, geo = null, theme = THEMES.light, dark = false, ctx = null, dpr = 1;
+    var W = 1290, H = 900, bleed = 0, phone = false, tablet = false, geo = null, theme = THEMES.light, dark = false, ctx = null, dpr = 1;
 
     /* ---------- layout ---------- */
-    function layout(vw, vh, isPhone) {
+    function layout(vw, vh, isPhone, below) {
+      /* the picture runs on under a hidden browser bar; nothing is placed there */
+      bleed = below || 0;
       cached=null;needsSize=true; W = Math.max(280, vw); H = Math.max(360, vh); phone = isPhone;
       tablet = phone && W >= 600 && window.innerHeight > window.innerWidth;
       var art = phone ? { x: 16, y: H * .49, w: W - 32, h: H * .51 - 16 } : { x: W * .40, y: 84, w: W * .60 - 44, h: H - 128 };
@@ -106,6 +108,13 @@
     function M(m) { screenScale=Math.hypot(m[2],m[3]);ctx.setTransform(m[0] * dpr, m[1] * dpr, m[2] * dpr, m[3] * dpr, m[4] * dpr, m[5] * dpr); }
     function box(c, x, y, w, h) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
     function text(s, x, y, px, c, al, wt, max) { px=Math.max(13,px); ctx.font = (wt || 700) + ' ' + px + 'px HostS, Helvetica, Arial, sans-serif'; ctx.textAlign = al || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = c; if (max) { var w = ctx.measureText(s).width; if (w > max) ctx.font = (wt || 700) + ' ' + Math.max(13,px * max / w) + 'px HostS, Helvetica, Arial, sans-serif'; } ctx.fillText(s, x, y); }
+    /* a name on a tile: always inside it, and never larger than the tile allows */
+    function tileText(b, s, y, size, c, max) {
+      ctx.font='700 100px HostS, Helvetica, Arial, sans-serif';
+      var px=Math.min(b.w*size,b.w*max/ctx.measureText(s).width*100);
+      ctx.font='700 '+px+'px HostS, Helvetica, Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle=c;
+      ctx.fillText(s,b.x+b.w/2,b.y+b.w*y);
+    }
     function path(c, w, pts, close) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'miter'; ctx.beginPath(); pts.forEach(function (p, i) { if(i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); if (close) ctx.closePath(); ctx.stroke(); }
     function arrow(c, w, x1, y1, x2, y2, s) { var a = Math.atan2(y2 - y1, x2 - x1); path(c, w, [[x1, y1], [x2, y2]]); path(c, w, [[x2 - s * Math.cos(a - .7), y2 - s * Math.sin(a - .7)], [x2, y2], [x2 - s * Math.cos(a + .7), y2 - s * Math.sin(a + .7)]]); }
     function dot(c, x, y, r) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, TAU); ctx.fill(); }
@@ -189,7 +198,7 @@
       }
       if(b.art==='sky'){
         ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.w,b.w);ICON.sky();ctx.restore();
-        if(b.w*scale>=86){text('Who Ate',b.x+b.w/2,b.y+b.w*.82,b.w*.13,C.white,'center',700);text('My Tokens',b.x+b.w/2,b.y+b.w*.955,b.w*.13,C.white,'center',700);}
+        if(b.w*scale>=86){tileText(b,'Who Ate',.82,.13,C.white,.9);tileText(b,'My Tokens',.955,.13,C.white,.9);}
         return;
       }
       if(!b.base && b.w*scale<86){
@@ -209,10 +218,10 @@
         return;
       }
       if (b.art === 'ring') {
-        if(b.w*scale>=112)text(b.n,b.x+b.w/2,b.y+b.w*.18,b.w*.108,t,'center',700,b.w*.9);
+        if(b.w*scale>=112)tileText(b,b.n,.18,.108,t,.9);
         ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.w,b.w);ICON.ring(t,.045);ctx.restore();return;
       }
-      text(b.n, b.x + b.w / 2, b.y + b.w * .22, b.w * .155, t, 'center', 700, b.w * .88);
+      tileText(b, b.n, .22, .155, t, .88);
       ctx.save(); ctx.translate(b.x, b.y); ctx.scale(b.w, b.w); ICON[b.art](t, .042); ctx.restore();
     }
     function shade(hex, k) { var n = parseInt(hex.slice(1), 16), f = function (v) { return Math.round(clamp(v * k, 0, 255)); }; return 'rgb(' + f(n >> 16) + ',' + f(n >> 8 & 255) + ',' + f(n & 255) + ')'; }
@@ -346,11 +355,12 @@
 
     /* ---------- the camera ---------- */
     function childOf(i) { return [geo.c0, geo.c1, geo.c2, geo.c3, geo.c4][i]; }
+    function under(m) { return bleed * ease(seg(m[0], .6, 1)); }
     function clipFor(i, m) { /* the way in is shaped: a square full stop, a round eye. It opens as it nears. */
-      var w = Math.hypot(m[0], m[1]), u = ease(seg(Math.log(Math.max(1e-6, w)), Math.log(.06), Math.log(.62)));
-      if (i === 1) { var s = Math.min(W, H); return function () { var hw = lerp(s, W, u) / 2, hh = lerp(s, H, u) / 2; ctx.beginPath(); ctx.rect(W / 2 - hw, H / 2 - hh, hw * 2, hh * 2); ctx.clip(); }; }
-      if (i === 5) return function () { ctx.beginPath(); ctx.arc(W / 2, H / 2, lerp(Math.min(W, H) / 2, Math.hypot(W, H) / 2 + 2, u), 0, TAU); ctx.clip(); };
-      return function () { ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); };
+      var w = Math.hypot(m[0], m[1]), low = under(m), u = ease(seg(Math.log(Math.max(1e-6, w)), Math.log(.06), Math.log(.62)));
+      if (i === 1) { var s = Math.min(W, H); return function () { var hw = lerp(s, W, u) / 2, hh = lerp(s, H, u) / 2; ctx.beginPath(); ctx.rect(W / 2 - hw, H / 2 - hh, hw * 2, hh * 2 + low); ctx.clip(); }; }
+      if (i === 5) return function () { ctx.beginPath(); ctx.arc(W / 2, H / 2, lerp(Math.min(W, H) / 2, Math.hypot(W, H + low * 2) / 2 + 2, u), 0, TAU); ctx.clip(); };
+      return function () { ctx.beginPath(); ctx.rect(0, 0, W, H + low); ctx.clip(); };
     }
     function next(i) { return i + 1; }
     function roof(context,b,show){
@@ -498,22 +508,27 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
     }
     function drawLevel(i, m, st, clip) {
       var w = Math.hypot(m[0], m[1]) * W; if (w < 1.5) return; ctx.save(); M(m); if (clip) clip();
-      box(i===5&&st.ground?st.before:theme.g[i],0,0,W,H);
+      var foot=H+under(m);
+      box(i===5&&st.ground?st.before:theme.g[i],0,0,W,foot);
       if(i===5&&st.ground){
         // The new era slides out from its caption, so no loose shape ever sits behind the city.
         var from=phone?st.caption||Math.min(H*.46,258):Math.round(W*.39);
-        if(phone)box(st.ground,0,0,W,lerp(from,H,st.wipe));
-        else box(st.ground,0,0,lerp(from,W,st.wipe),H);
+        if(phone)box(st.ground,0,0,W,lerp(from,foot,st.wipe));
+        else box(st.ground,0,0,lerp(from,W,st.wipe),foot);
       } st.mats[i] = m;
       var c = childOf(i, st), nx = next(i, st), more = c && w * c.w / W > 1.5;
       function kid(mm) {
         if(!more)return;
+        // On a phone the code fills the width, so its way in stays shut until the code has gone.
+        var open=phone&&nx===4?ease(seg(mm[0],1.18,1.45)):1;
+        if(!open)return;
         var cm=mul(mm,T(c.x,c.y,c.w/W)),alpha=1;
         if(nx===2||nx===3||nx===4){
           alpha=ease(seg(cm[0],nx===2?.72:.35,.97));
           if(nx!==2&&alpha<1){
             M(mm);
             var h=c.w*H/W;
+            ctx.save();ctx.globalAlpha*=open;
             box(theme.g[nx],c.x,c.y,c.w,h);
             ctx.font='700 '+Math.min(c.w*.59,h*.72)+'px HostS';
             ctx.save();ctx.globalAlpha*=1-alpha;
@@ -524,7 +539,7 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
               var r=Math.min(c.w,h)*.32;
               path(C.mint,r*.34,[[-r,0],[-r*.3,r*.65],[r,-r*.76]]);
             }
-            ctx.restore();
+            ctx.restore();ctx.restore();
           }
         }
         if(!alpha)return;

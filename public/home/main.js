@@ -3,7 +3,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var X = window.ZoomMath, clamp = X.clamp, lerp = X.lerp, ease = X.ease, seg = X.seg, root = document.documentElement;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  var dive = $('#dive'), stage = $('.dv-stage'), cv = $('#world'), g2 = cv.getContext('2d'), panels = $$('.lv'), W = 0, H = 0, dpr = 1, phone = false, D = 0, dirty = true, raf = 0, tweens = {}, man = null, loupe = null, ran = null;
+  var dive = $('#dive'), stage = $('.dv-stage'), cv = $('#world'), g2 = cv.getContext('2d'), panels = $$('.lv'), W = 0, H = 0, bleed = 0, frameKey = '', dpr = 1, phone = false, D = 0, dirty = true, raf = 0, tweens = {}, man = null, loupe = null, ran = null;
 
   /* The dive, in screens of scroll. h = hold on a level, z = zoom to the next, then people, then all the way out. */
   var SEG = [['h0',.45],['z0',.7],['h1',1.55],['z1',.85],['h2',1.35],['z2',.7],['h3',1.55],['z3',.7],['h4',1],['z4',.8],
@@ -270,18 +270,27 @@
     ruler.style.setProperty('--p',pos/4); ruler.setAttribute('aria-valuenow',pos.toFixed(2)); ruler.setAttribute('aria-valuetext',lab);
     marks.forEach(function(b,i){b.classList.toggle('dv-on',i===(timeMode?(lab==='Today'?0:+lab.slice(-4)>=2026?1:+lab.slice(-4)>=2024?2:+lab.slice(-4)>=2021?3:4):Math.round(pos)));});
   }
-  function size() {
-    var old=D, preserve=W && D>0 && D<TOTAL;
-    stage.style.height='100svh';
-    var strip = $('.dv-strip'); phone = window.innerWidth < 900 || window.innerHeight > window.innerWidth; W = (root.clientWidth || window.innerWidth) - (phone ? 0 : (strip && strip.offsetWidth) || 150); H = (stage.clientHeight||window.innerHeight) - (phone ? (strip && strip.offsetHeight) || 62 : 0); dpr = Math.min(2, window.devicePixelRatio || 1,4096/W,4096/H,Math.sqrt(15000000/(W*H)));
+  /* A phone's browser bar comes and goes while scrolling. The scene is laid out for the small screen and stays put,
+     the picture runs on below it, and the ruler sits on the edge you can see. */
+  var probe=document.createElement('div');
+  probe.setAttribute('aria-hidden','true');probe.style.cssText='position:absolute;top:0;width:0;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  function screenHeight(unit){probe.style.height='0';probe.style.height='100'+unit;var h=probe.offsetHeight;probe.style.height='0';return h||window.innerHeight;}
+  function size(quiet) {
+    var old=D, preserve=W && D>0 && D<TOTAL, small=screenHeight('svh'), full=Math.max(small,screenHeight('lvh'));
+    var key=[root.clientWidth,window.innerWidth,small,full,window.devicePixelRatio].join();
+    if(quiet===true&&key===frameKey){onscroll();wake();return;}
+    frameKey=key;bleed=full-small;stage.style.height=full+'px';root.style.setProperty('--bleed',bleed+'px');
+    var strip = $('.dv-strip'); phone = window.innerWidth < 900 || matchMedia('(orientation:portrait)').matches; W = (root.clientWidth || window.innerWidth) - (phone ? 0 : (strip && strip.offsetWidth) || 150); H = small - (phone ? (strip && strip.offsetHeight) || 62 : 0); dpr = Math.min(2, window.devicePixelRatio || 1,4096/W,4096/(H+bleed),Math.sqrt(15000000/(W*(H+bleed))));
     openStudies.hidden=!phone;
-    ruler.setAttribute('aria-orientation',phone?'horizontal':'vertical');root.style.setProperty('--vw', W + 'px'); root.style.setProperty('--vh', H + 'px'); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; world.layout(W, H, phone); minis.forEach(function (m) { m.size(); }); if(preserve && dive.offsetHeight)window.scrollTo(0,toY(old));onscroll(); wake();
+    ruler.setAttribute('aria-orientation',phone?'horizontal':'vertical');root.style.setProperty('--vw', W + 'px'); root.style.setProperty('--vh', H + 'px'); cv.width = Math.round(W * dpr); cv.height = Math.round((H + bleed) * dpr); cv.style.width = W + 'px'; cv.style.height = H + bleed + 'px'; world.layout(W, H, phone, bleed); minis.forEach(function (m) { m.size(); }); if(preserve && dive.offsetHeight)window.scrollTo(0,toY(old));onscroll(); wake();
   }
 
   /* ---------- scroll is depth ---------- */
   function span() { return Math.max(1, dive.offsetHeight - (stage.offsetHeight || window.innerHeight)); }
   function toY(d) { return dive.offsetTop + d / TOTAL * span(); }
   function onscroll() { var previous=D; if (dive.offsetHeight) D = clamp((window.scrollY - dive.offsetTop) / span(), 0, 1) * TOTAL; if(man && !tweens.n && Math.abs(D-man.at)>.19)man=null;
+    stage.classList.toggle('dv-pin',phone&&D<TOTAL);
     tag.style.opacity=0; idle(); if (loupe && D !== loupe.d) loupe = null; after(); if(previous!==D)wake(); }
   dive.style.setProperty("--distance", 'calc(' + (TOTAL * 100) + 'vh + 100vh)');
   var trip = 0; function stopTrip() { if (trip) { cancelAnimationFrame(trip); trip = 0; } }
@@ -342,7 +351,7 @@
       if(edge&&edge.bottom>rect.top+H-40&&edge.right>rect.left+W*.48){
         var room=edge.top-rect.top;
         if(room<100)return;
-        prompt.style.bottom=(H-room+(phone?62:0)+2)+'px';
+        prompt.style.bottom=(H-room+(phone?62:0)+2+bleed)+'px';
       }
       prompt.textContent='Keep scrolling: '+next[beat];prompt.hidden=false;
       if(!calm.matches)stage.classList.add('dv-nudge');
@@ -636,7 +645,7 @@
     tween('iris', 0, 2, 1000, function (v) { if (v >= 1 && !done) { done = true; theme(t); i.style.background = t === 'dark' ? '#ffda29' : '#101116'; } i.style.transform = 'scale(' + (v < 1 ? Math.pow(R, v) - 1 + .001 : Math.max(0, Math.pow(R, 2 - v) - 1) * .12).toFixed(3) + ')'; if (v >= 2) i.style.display = 'none'; });
   });
 
-  window.addEventListener('scroll', onscroll, { passive: true }); window.addEventListener('resize', size); if (calm.addEventListener) calm.addEventListener('change', function(){finish();stopTrip();delete tweens.iris;$('#iris').style.display='none';idle();wake();});
+  window.addEventListener('scroll', onscroll, { passive: true }); window.addEventListener('resize', function(){size(true);}); if (calm.addEventListener) calm.addEventListener('change', function(){finish();stopTrip();delete tweens.iris;$('#iris').style.display='none';idle();wake();});
   window.__page = { night:night,sections: panels.map(function(p){return p.id;}).concat(['check','tools','jobs','writing','talk']), theme: theme,
     seek: function (id, p) { if(preview){preview=null;overlay.hidden=true;}var r = RANGE[id]; if (r) { D=lerp(r[0],r[1]-.00001,p); man = null; dirty = false; draw(); } else { if(id==="tools")diskAt(p); forced = id; far($('#' + id), p); minis.forEach(function (m) { m.z = p; m.draw(); }); } } };
   theme(root.dataset.theme || 'light'); size(); window.addEventListener('load',function(){size();restore();});
