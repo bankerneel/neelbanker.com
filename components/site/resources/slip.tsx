@@ -30,7 +30,7 @@ export function Slip({slug}:{slug:string}) {
       <p>Enter your email to open the PDF and get a link in your inbox.</p>
       <input type="hidden" name="slug" value={slug}/>
       <input hidden name="website" tabIndex={-1} autoComplete="off"/>
-      <label>Work email<input name="email" type="email" autoComplete="email" required/></label>
+      <label>Email<input name="email" type="email" autoComplete="email" required/></label>
       <label><input name="optIn" type="checkbox"/>Also send me The Architect’s Brief, a weekly newsletter on blockchain, AI and engineering leadership.</label>
       <button disabled={state==='loading'}>{state==='loading'?'Sending…':'Download guide →'}</button>
     </form>}

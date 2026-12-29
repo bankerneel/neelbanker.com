@@ -78,7 +78,7 @@ test.describe('resource download', () => {
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press('ArrowRight')
     await expect(card.getByRole('checkbox')).not.toBeChecked()
-    await card.getByLabel('Work email').fill('team@example.com')
+    await card.getByLabel('Email').fill('team@example.com')
     await card.getByRole('button', { name: /download guide/i }).click()
     await expect(card.getByRole('status')).toContainText('Download started')
     await expect(card.getByRole('link', { name: /open the file/i })).toHaveAttribute(

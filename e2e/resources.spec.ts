@@ -27,7 +27,7 @@ for (const reducedMotion of ['reduce','no-preference'] as const) {
     await page.mouse.up()
     await expect(book.getByText('Oracle Risk')).toBeVisible()
     await page.keyboard.press('ArrowRight')
-    await book.getByLabel('Work email').fill('test@example.com')
+    await book.getByLabel('Email').fill('test@example.com')
     await book.getByRole('button',{name:/Download guide/}).click()
     await expect(book.getByRole('status')).toContainText('try again')
     await book.getByRole('button',{name:'Previous page'}).click()

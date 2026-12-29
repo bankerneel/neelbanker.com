@@ -19,8 +19,8 @@
 }
 .bk-vault {--jacket:var(--mint);--tilt:-7deg;--band:#3ab494;--mark:var(--red)}
 .bk-check {--jacket:var(--gold);--tilt:6deg;--band:#f4a831;--mark:var(--lilac)}
-[data-theme=dark] .bk-vault {--jacket:oklch(31% .056 172);--band:oklch(25% .04 172)}
-[data-theme=dark] .bk-check {--jacket:oklch(32% .06 80);--band:oklch(26% .04 80)}
+[data-theme=dark] .bk-vault {--jacket:oklch(42% .08 172);--band:oklch(33% .06 172)}
+[data-theme=dark] .bk-check {--jacket:oklch(45% .092 74);--band:oklch(36% .07 74)}
 .bk-book {
   display:block;position:relative;width:var(--size);aspect-ratio:.77;margin:auto;
   color:var(--ink);text-decoration:none;transform:perspective(1500px) rotateX(11deg) rotateZ(var(--tilt));
