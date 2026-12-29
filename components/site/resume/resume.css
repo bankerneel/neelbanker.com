@@ -275,6 +275,8 @@
   [data-docked] .rs-label span {font-size:10px;margin-left:auto;margin-right:0}
   .rs-sheet h3 {font-size:1.4em}
   .rs-sheet .rs-full>ul a {display:flex;align-items:center;min-height:44px}
+  .rs-sheet address span {display:inline-flex;align-items:center;min-height:44px}
+  .rs-degree time {margin:.2em 0 .1em;width:100%}
 }
 @media screen and (max-width:380px) {
   [data-docked] .rs-label span {white-space:normal;max-width:58px}
@@ -284,4 +286,8 @@
 /* The count and Clear only matter once a pen is picked. */
 @media screen {
   .rs-label:not(:has(+ .rs-pens [aria-pressed=true])) :is([aria-live],[data-clear]) {visibility:hidden}
+}
+/* On phones they sit on a line of their own, which would show as an empty strip. */
+@media screen and (max-width:560px) {
+  .rs-label:not(:has(+ .rs-pens [aria-pressed=true])) :is([aria-live],[data-clear]) {display:none}
 }
