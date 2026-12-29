@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-28
 
+## Speaking in Zoom
+
+- The server programme and CSS theatre now serve `/speaking`. Review camera stops, seats and lights in a browser.
+
 ## File Purpose
 
 - `STATES.md`: current snapshot

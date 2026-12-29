@@ -386,6 +386,10 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
 - The server page reads `lib/work.ts`. Keep the dial, service links and sheet in the same order. Scroll drives `components/site/work/pose.ts` and reduced motion selects whole stops.
 - Preserve `#recruiters`, `#book` and `#enquire`. Keep badge input local, load Cal near the calendar and validate the sheet with `lib/contact-schema.ts`.
 
+### Speaking in Zoom
+
+- Keep `lib/talks.ts` in stage order and match each poster to a prop in `components/site/speaking/sets.tsx`. Preserve `#talks`, `#invite` and direct recording links.
+
 ### Resume in Zoom
 
 - `app/(site)/resume` shares one server document across all three zooms. Keep it printable without scripts. One line and One page print the short document on one sheet. Everything prints the full document.
