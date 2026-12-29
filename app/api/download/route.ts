@@ -16,7 +16,13 @@ export async function POST(req: NextRequest) {
   console.log(JSON.stringify({ level: 'info', msg: 'start', route: '/api/download', requestId }))
 
   try {
-    const body = await req.json()
+    const native = req.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')
+    const form = native ? await req.formData() : null
+    const body = form ? {
+      email: form.get('email'), slug: form.get('slug'), optIn: form.get('optIn') === 'on',
+      website: form.get('website'),
+    } : await req.json()
+    if (body?.website) return NextResponse.json({ error: 'Invalid input' }, { status: 400 })
     const parsed = schema.safeParse(body)
     if (!parsed.success) {
       return NextResponse.json({ error: 'Invalid input' }, { status: 400 })
@@ -40,15 +46,17 @@ export async function POST(req: NextRequest) {
     }
 
     // Send download link by email
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: NEWSLETTER_FROM_EMAIL,
       to: email,
       subject: `Your download: ${resource.title}`,
       html: `<p>Thanks for downloading <strong>${resource.title}</strong>.</p>
              <p><a href="https://neelbanker.com${resource.fileUrl}">Click here to download</a></p>
-             <p>— Neel</p>`,
+             <p>Neel</p>`,
     })
 
+    if (error) throw new Error('Delivery failed')
+    if (native) return NextResponse.redirect(new URL(resource.fileUrl, req.url), 303)
     console.log(JSON.stringify({ level: 'info', msg: 'done', route: '/api/download', slug, ms: Date.now() - start }))
     return NextResponse.json({ url: resource.fileUrl })
   } catch (err) {

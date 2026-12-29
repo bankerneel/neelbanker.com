@@ -10,7 +10,7 @@ import { gotoHydrated } from './helpers'
 // Layout is measured at rest: the homepage film (app/(bazaar)/motion.css) moves things
 // through off-screen positions on purpose, so motion is switched off here and
 // checked separately below.
-const ROUTES = ['/home-film-preview', '/writing', '/writing/cross-chain-credential-verification', '/projects', '/work-with-me', '/resume', '/speaking']
+const ROUTES = ['/resources', '/home-film-preview', '/writing', '/writing/cross-chain-credential-verification', '/projects', '/work-with-me', '/resume', '/speaking']
 const WIDTHS = [320, 375, 768, 1024]
 
 

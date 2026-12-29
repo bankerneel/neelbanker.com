@@ -1,6 +1,10 @@
 # States
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
+
+## Resources in Zoom
+
+- Both guides open on the desk at `/resources` and read as sections without JavaScript. The library slips use the download API. Both A4 files now contain the guide text and embedded site fonts.
 
 ## Speaking in Zoom
 

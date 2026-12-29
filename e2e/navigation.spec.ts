@@ -24,7 +24,7 @@ test.describe('mobile menu', () => {
   test.use({ viewport: { width: 375, height: 812 } })
 
   test('opens, navigates, and closes with Escape', async ({ page }) => {
-    await gotoHydrated(page, '/resources')
+    await gotoHydrated(page, '/newsletter')
     const toggle = page.getByRole('button', { name: 'Menu' })
     await toggle.click()
     await expect(page.getByRole('button', { name: /Close/ })).toHaveAttribute('aria-expanded', 'true')
