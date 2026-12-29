@@ -355,7 +355,9 @@
       var active=panels[beat],code=phone&&active.querySelector('.dv-src'),text=code||active.querySelector('.dv-code')||active.querySelector('.dv-say,.dv-tx');
       var edge=text&&text.getBoundingClientRect(),rect=stage.getBoundingClientRect();
       prompt.style.bottom='';
-      if(edge&&edge.bottom>rect.top+H-40&&(code||edge.right>rect.left+W*.48)){
+      /* on a phone the map and the chart reach the ruler, so there it sits in the gap under the words */
+      if(phone&&(beat===1||beat===2)&&edge)prompt.style.bottom=(H-(edge.bottom-rect.top+36)+64+bleed)+'px';
+      else if(edge&&edge.bottom>rect.top+H-40&&(code||edge.right>rect.left+W*.48)){
         var room=edge.top-rect.top;
         if(code||room<100)return;
         prompt.style.bottom=(H-room+(phone?62:0)+2+bleed)+'px';
