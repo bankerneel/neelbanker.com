@@ -4,7 +4,7 @@ import { headingId } from '@/lib/project-sections'
 import remarkGfm from 'remark-gfm'
 
 const components = {
-  table: (props:ComponentProps<'table'>) => <div role="region" aria-label="Table" tabIndex={0}><table {...props}/></div>,
+  table: (props:ComponentProps<'table'>) => <div className="table-wrap"><small>Scroll sideways if the table is wider than the page.</small><div role="region" aria-label="Table" tabIndex={0}><table {...props}/></div></div>,
   Callout: ({type='note',title,children}:{type?:'note'|'tip'|'warning';title?:string;children:ReactNode}) =>
     <aside data-kind={type}><strong>{title || type}</strong>{children}</aside>,
   pre: ({children}:ComponentProps<'pre'>) => {

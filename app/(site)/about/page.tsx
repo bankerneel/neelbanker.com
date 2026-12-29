@@ -8,12 +8,13 @@ import { AWARDS, EDUCATION } from '@/lib/about'
 import '@/components/site/table/table.css'
 
 const description =
-  'Neel Banker is a technical architect in Ahmedabad, India, currently at Hashirai. He builds with AI across frontend, backend, mobile, DevOps, desktop apps and blockchain, and led a team of more than 50 engineers.'
+  'I’m a technical architect in Ahmedabad. I work across frontend, backend, mobile, DevOps, AI and blockchain and have led more than 50 engineers.'
 
 export const metadata: Metadata = {
   title: 'About',
   description,
   alternates: { canonical: '/about' },
+  twitter:{card:'summary_large_image' as const,title:'About',description,images:['/opengraph-image']},
   openGraph: { title: 'About Neel Banker, technical architect', description, url: '/about', type: 'profile', images: ['/opengraph-image'] },
 }
 
@@ -46,9 +47,9 @@ export default function AboutPage() {
 
         <Facts now={new Date().toISOString().slice(0, 7)} />
         <Move />
-        <SiteFooter />
         <TableMount />
       </main>
+      <SiteFooter current="/about" />
     </>
   )
 }

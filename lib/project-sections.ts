@@ -23,8 +23,16 @@ export function articleSections(source: string) {
   })
 }
 
+// Keep published fragment URLs stable when the wording of a heading changes.
+const publishedIds = new Map([
+  ['Peers, Orderers, Channels: the Model That Actually Matters', 'peers-orderers-channels--the-model-that-actually-matters'],
+  ['Hours 1 to 4: Don’t touch the sprint', 'hour-14-dont-touch-the-sprint'],
+  ['Hours 4 to 8: Build your KT checklist', 'hour-48-build-your-kt-checklist'],
+  ['2. Reward maths drift', '2-reward-math-drift'],
+])
+
 export function headingId(heading: string, used: Set<string>) {
-  const base = heading.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, '').replaceAll(' ', '-') || 'section'
+  const base = publishedIds.get(heading) || heading.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, '').replaceAll(' ', '-') || 'section'
   let id = base
   for (let i = 1; used.has(id); i++) id = base + '-' + i
   used.add(id)

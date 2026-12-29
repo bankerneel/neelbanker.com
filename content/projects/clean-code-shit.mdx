@@ -1,6 +1,6 @@
 ---
-title: "Clean Code Shit: A Cleaner That Asks First"
-excerpt: "One Bash command for macOS and Linux that shows what fills a developer's disk, what each item would lose, and clears only the lines you confirm."
+title: "Clean Code Shit: A cleaner that asks first"
+excerpt: "I wrote a Bash command for macOS and Linux that shows what fills your disk, explains what you’d lose and clears only the items you confirm."
 stack: ["Bash", "Bats", "ShellCheck", "Docker", "Rust (2.0, in development)"]
 date: "2026-11-27"
 employer: "Personal"
@@ -24,7 +24,7 @@ Start from `clean.sh`, the script I kept in my home folder, and make it ask. It 
 - One Bash command that runs on bash 3.2, the version macOS ships, with no root
 - Every item is safe, caution or danger. Danger items and stale project folders are never in a preset
 - A standard plan takes `y` or `yes`. If data could be lost, only `yes` typed in full counts, and a blank or failed answer is a no
-- `--list` and `--dry-run` never change anything, and `--yes` refuses danger items, so a scheduled run can't wipe a volume
+- `--list` and `--dry-run` never change anything, and `--yes` refuses danger items, so a scheduled run can’t wipe a volume
 - Every cleaning run writes a private log
 
 ## Outcome

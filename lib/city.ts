@@ -1,3 +1,4 @@
+import { ROLE_BY_EMPLOYER } from './roles'
 import { getProjectBySlug } from './mdx'
 import { splitSections } from './project-sections'
 import { CASE_STUDY_BASE, SOLULAB_CASE_STUDIES } from './solulab-case-studies'
@@ -8,14 +9,14 @@ export const kinds = {
 }
 export const companies = { hashirai: 'Hashirai', 'tech-alchemy': 'Tech Alchemy', solulab: 'SoluLab', personal: 'My own' }
 export const roles = {
-  hashirai: 'Technical Architect', 'tech-alchemy': 'Blockchain Architect',
-  solulab: 'Blockchain Team Lead / Senior Developer', personal: 'Independent build',
+  hashirai: 'Technical Architect', 'tech-alchemy': ROLE_BY_EMPLOYER['Tech Alchemy'],
+  solulab: ROLE_BY_EMPLOYER.SoluLab, personal: ROLE_BY_EMPLOYER.Personal,
 }
 type Kind = keyof typeof kinds
 type Company = keyof typeof companies
 type Address = readonly [string, string, readonly Kind[], string]
 export const stories = [
-  ['Herald','herald-social-post-agent',['ai'],"An agent that drafts a founder's posts and waits for a yes"],
+  ['Herald','herald-social-post-agent',['ai'],"An agent that drafts a founder’s posts and waits for a yes"],
   ['Scales','scales-custody-evaluation',['wallets','leadership'],'Fireblocks against BitGo, with the real costs'],
   ['Clean Code Shit','clean-code-shit',['tools'],'A disk cleaner that asks before it deletes'],
   ['Who Ate My Tokens','wamt-token-observability',['tools','ai'],'Shows which coding agents are using your tokens'],
@@ -46,7 +47,7 @@ export type Place = {
 const site: Place = {
   name: 'Hashirai', sign: 'Hashirai', slug: 'hashirai', number: 1, company: 'hashirai',
   street: '2026', year: 'now', kinds: ['ai'], href: 'https://hashirai.com', stack: [], floors: 1,
-  description: "I'm building this now: a tamper-evident record of what AI agents did and why.",
+  description: "I’m building this now: a tamper-evident record of what AI agents did and why.",
 }
 
 export const quarter = 'SoluLab quarter, 2019 to 2024'

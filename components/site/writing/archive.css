@@ -15,10 +15,11 @@
 .ln-find button:is(:hover,[aria-pressed=true]){background:var(--ink);color:var(--bg)}
 .ln-find [data-topic]:is(:hover,[aria-pressed=true]){background:var(--ln-tone);color:var(--ln-ink)}
 .ln-find output{font-size:14px;min-width:110px;text-align:center}
-.ln-find .ln-clear:not([hidden]){color:var(--acc);text-decoration:underline}
+.ln-find .ln-clear:not([hidden]){text-decoration:underline}
+.ln-find .ln-clear:not(:hover){color:var(--acc)}
 .ln-find p{flex-basis:100%}
 @media(max-width:899px){
- .ln-find:not([hidden]){gap:5px 10px;padding:6px 8px}
+ .ln-find:not([hidden]){gap:5px 10px;padding:6px var(--ln-pad)}
  .ln-find [role=group]{order:2;display:flex;flex-basis:100%;justify-content:space-between;font-size:clamp(13px,3.5vw,16px)}
  .ln-find button{padding:0 5px;min-width:44px}
  .ln-find output{font-size:12px;min-width:0}

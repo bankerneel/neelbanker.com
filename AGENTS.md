@@ -5,6 +5,10 @@ Current stack: Next.js 16 App Router · Tailwind v4 · shadcn/ui · MDX · Resen
 
 ---
 
+## Current Zoom rules (2026-12-29)
+
+The public site uses `app/(site)` and the static `public/home`. The Bazaar routes, prototypes and old film are retired. Historical directions below apply only where compatible with Zoom. Use `--page-edge` and `--header-height` in `public/site/site.css`. Keep four header links and end the footer with Go to top. Project titles use a colon between the approved name and subtitle. Preserve codenames, URLs, code, Newsletter copy and closed books. Use British prose and curly punctuation. Share posters use local HostS. For this inspection use source, calculations and unit tests only. The owner handles visual preview.
+
 ## Critical: Next.js 16 patterns
 
 - All request APIs are **async**: `await cookies()`, `await headers()`, `await params`, `await searchParams`
@@ -15,7 +19,7 @@ Current stack: Next.js 16 App Router · Tailwind v4 · shadcn/ui · MDX · Resen
 - OG images use **Node.js runtime** (not Edge) — `getAllArticleMeta` requires `fs`
 - Root layout currently uses `suppressHydrationWarning` on `<html>` and `<body>` to reduce noise from browser extensions that mutate the DOM before hydration
 - Root OG image is `app/opengraph-image.tsx`
-- Writing detail pages exist at `app/(bazaar)/writing/[slug]/page.tsx` and article OG images at `app/(bazaar)/writing/[slug]/opengraph-image.tsx`
+- Writing detail pages exist at `app/(site)/writing/[slug]/page.tsx` and article OG images at `app/(site)/writing/[slug]/share.png/route.ts`
 
 ## Critical: Tailwind v4
 
@@ -172,7 +176,7 @@ Migration status: every page is on the new system (completed 2026-09-27 on `dev`
 ### Page header pattern
 
 `.hand` kicker in `dm-accent-ink`, rotated −2° → h1 in Archivo 900 uppercase with a `clamp()` size and an
-outlined last word → standfirst on a torn `Scrap`. See `app/(bazaar)/writing/[slug]/page.tsx`. Replaces the old
+outlined last word → standfirst on a torn `Scrap`. See `app/(site)/writing/[slug]/page.tsx`. Replaces the old
 mono-label + h1 pattern.
 
 ### Long-form (MDX)
@@ -419,7 +423,7 @@ The rest of this section describes the previous homepage, kept at `/home-film-pr
   Both engines load on demand and are described in Motion above.
 - The old dark hero, its lazy desktop constellation and `hero-logos` were removed in the redesign.
 - Favicon source is `public/favicon.svg` for every page, `public/home/` included; do not reintroduce `app/favicon.ico`.
-- OG images (`app/opengraph-image.tsx`, `app/(bazaar)/writing/[slug]/opengraph-image.tsx`) share `lib/og.tsx`: the light
+- OG images (`app/opengraph-image.tsx`, `app/(site)/writing/[slug]/share.png/route.ts`) share `lib/og.tsx`: the light
   palette mirrored as hex (Satori can't read CSS variables — keep it in sync with `:root`), and Archivo 900 +
   Caveat fetched from Google Fonts subset to the drawn text, with a default-font fallback if the fetch fails.
   Avoid glyphs the fonts lack (e.g. ✦) — Satori has no fallback font configured.

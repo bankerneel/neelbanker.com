@@ -34,7 +34,7 @@ export const TALKS: TalkMeta[] = [
   {
     title: 'Getting Started with Docker',
     poster: 'ship',
-    venue: 'Internal Session · SoluLab',
+    venue: 'Internal session · SoluLab',
     type: 'Technical Workshop',
     description:
       'I showed how to package a React.js app for development, staging and production with Docker and Docker Compose.',

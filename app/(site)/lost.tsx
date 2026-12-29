@@ -7,13 +7,19 @@ import { Engine } from '@/components/site/lost/engine'
 import { Sign, Ground, Landmark } from '@/components/site/lost/art'
 import '@/components/site/lost/lost.css'
 
-export const metadata = { title: lost.title }
+const description = 'I couldn’t find that page. Use the site map to explore my work, projects, writing, talks and guides.'
+export const metadata = {
+  title: lost.title, description, alternates: { canonical: '/page-not-found-preview' },
+  twitter: { card: 'summary_large_image' as const, title: lost.title, description, images: ['/opengraph-image'] },
+  openGraph: { title: lost.title, description, url: '/page-not-found-preview', images: ['/opengraph-image'] },
+}
 
 export default function Lost(){
   return <>
     <script dangerouslySetInnerHTML={{__html:themeScript}}/>
+    <a className="skip" href="#content">Skip to content</a>
     <SiteHeader/>
-    <main className="lost">
+    <main id="content" tabIndex={-1} className="lost">
       <div className="lost-intro">
         <h1 className="big">{lost.title}<i/></h1>
         <div><p>{lost.intro}</p><a hidden className="lost-guess"/></div>
@@ -31,7 +37,7 @@ export default function Lost(){
       </section>
       <details>
         <summary>{lost.index}</summary>
-        {getAllArticleMeta().map(a=><a key={a.slug} href={'/writing/'+a.slug}>{a.title.replace(/\s*[–—]\s*/g,'. ')}</a>)}
+        {getAllArticleMeta().map(a=><a key={a.slug} href={'/writing/'+a.slug}>{a.title}</a>)}
         {stories.map(([name,slug])=><a key={slug} href={'/projects/'+slug}>{name}</a>)}
       </details>
       <Engine/>

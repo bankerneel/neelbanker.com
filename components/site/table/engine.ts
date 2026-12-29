@@ -156,8 +156,8 @@ export function mountTable(facts: HTMLElement, move: HTMLElement, flipTheme: () 
       li.classList.toggle('chosen',i===next)
       li.classList.remove('turned')
       const distance = i-next
-      if (!calm.matches && next >= 0 && Math.abs(distance)===1 ) {
-        li.style.setProperty('--shift', distance*(i===0 || i===slots.length-1 ? .85 : 1.65)+'cqw')
+      if (!calm.matches && next >= 0 && distance !== 0) {
+        li.style.setProperty('--shift', Math.sign(distance)*1.15+'cqw')
       } else li.style.removeProperty('--shift')
     })
     if (next >= 0) turnTimer = window.setTimeout(() => slots[next].classList.add('turned'),200)

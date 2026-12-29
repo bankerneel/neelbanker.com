@@ -2,7 +2,6 @@ import { SiteFooter, SiteHeader } from '@/components/site/site-shell'
 import { Document } from '@/components/site/resume/document'
 import { ResumeMount } from '@/components/site/resume/mount'
 import { Printer } from '@/components/site/resume/printer'
-import { FOOTER_LINKS } from '@/lib/site-links'
 import { resume as r } from '@/lib/resume'
 import '@/components/site/resume/resume.css'
 
@@ -11,14 +10,16 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/resume' },
+  twitter:{card:'summary_large_image' as const,title,description,images:['/opengraph-image']},
   openGraph: { title, description, url: '/resume', images: ['/opengraph-image'] },
 }
 
 export default function Resume() {
   return (
     <>
+      <a className="skip" href="#content">Skip to content</a>
       <SiteHeader current="/resume" />
-      <main className="rs" data-zoom="page">
+      <main id="content" tabIndex={-1} className="rs" data-zoom="page">
         <div className="rs-intro">
           <h1 className="big">
             {title}
@@ -58,17 +59,10 @@ export default function Resume() {
             <a href="/work-with-me#recruiters">{r.hiring}</a>
             <a href="/work-with-me#enquire">{r.write}</a>
           </div>
-          <div className="rs-links">
-            {['/about', '/projects', '/writing'].map((path) => (
-              <a key={path} href={path}>
-                {FOOTER_LINKS.find((l) => l.href === path)!.label}
-              </a>
-            ))}
-          </div>
         </div>
         <ResumeMount />
       </main>
-      <SiteFooter />
+      <SiteFooter current="/resume" />
     </>
   )
 }

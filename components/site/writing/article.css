@@ -1,4 +1,4 @@
-.ln-title,.ln-next{max-width:1260px;margin:auto;padding:clamp(24px,4vw,64px) var(--ln-pad);display:flex;gap:5vw;align-items:center}
+.ln-title,.ln-next{margin:auto;padding:clamp(24px,4vw,64px) var(--ln-pad);display:flex;gap:5vw;align-items:center}
 .ln-title h1{font-size:clamp(34px,4.6vw,64px);text-wrap:balance}
 .ln-title .ln-meta{margin-top:22px}
 .ln-title .ln-lens{flex:none;width:clamp(150px,24vw,300px)}
@@ -43,7 +43,8 @@
 .ln-end label{font-size:26px;font-weight:700;margin-top:2em}
 .ln-body section{display:flow-root}
 .ln-reader :is(section,h3,a,pre,button,[tabindex]){scroll-margin-top:96px}
-.ln-body section+section{margin-top:2.4em}
+.ln-body section+section{margin-top:1.8em}
+.ln-body section:has(.ln-full>.table-wrap:last-child)+section{margin-top:1.2em}
 .ln-body h2:before{content:"";display:block;width:44px;height:9px;margin-bottom:12px;background:var(--ln-tone)}
 .ln-body h2{font-size:30px;line-height:1.14;margin-bottom:.7em}
 .ln-body :is(h2,h3) a{display:inline-block;min-width:44px;text-align:center;opacity:0;font-size:22px;text-decoration:none;padding-inline:12px;line-height:44px;margin-block:-8px}
@@ -66,7 +67,7 @@
 .ln-code>div{display:flex;align-items:center;justify-content:space-between;padding:6px 16px;border-bottom:1px solid;font:600 14px JbmS,monospace}
 .ln-code button{background:none;min-height:44px;border:1px solid;padding:6px 12px}
 .ln-code :focus-visible{outline-color:var(--ln-yellow);outline-offset:-3px}
-.ln-code pre{padding:16px}
+.ln-code pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ln-next{border-top:2px solid;flex-wrap:wrap;align-items:start}
 .ln-next>div{display:flex;gap:22px;flex:1 1 400px}
 .ln-next .ln-lens{width:clamp(74px,9vw,128px);flex:none;align-self:flex-start}

@@ -1,5 +1,9 @@
 # Memory
 
+## Inspection decisions
+
+The page edge is 4vw bounded by 16 and 76 pixels. Header height is 68 pixels and becomes 96 through 640px. The separate static header follows the four site links. Keep published heading IDs stable when changing prose. Service options retain API values independently of their visible labels. Keep the calendar event slug until the owner confirms its configured duration.
+
 ## 404 in Zoom
 
 With two root layouts, the old catch-all returned 404 but left the map out of the initial HTML. Use the global fallback and restrict slug routes to generated paths. Suggestions compare the pathname with server links locally. This replaces the earlier Glyph Drift guidance.

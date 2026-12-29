@@ -34,9 +34,9 @@
   .rs {
     --black:#101116; --rim:var(--ink); --case:var(--acc); --lip:#1130ad;
     --paper:var(--bg); --key:#fff; --yellow:var(--y); --metal:#d8e2ff;
-    --pad:clamp(12px,4vw,64px); --line:3px solid var(--rim);
+    --pad:var(--page-edge); --line:3px solid var(--rim);
     --blue:#e4efff; --violet:#f1ebff; --green:#e2faed; --gold:#fff7d3;
-    max-width:1420px; margin:auto; padding-inline:var(--pad); overflow-wrap:anywhere;
+    padding-inline:var(--pad); overflow-wrap:anywhere;
   }
   [data-theme=dark] .rs {
     --case:oklch(31% .11 269); --lip:#151e43; --rim:#aab5d5;
@@ -47,15 +47,13 @@
   .rs button {cursor:pointer; min-height:44px}
   .rs :focus-visible {outline:3px solid var(--ink); outline-offset:4px}
   .rs-intro {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:16px 5%;padding:2vw 0 clamp(32px,4vw,60px)}
-  .rs-intro .big {font-size:min(11.4vw,166px);margin:0;letter-spacing:-.065em}
+  .rs-intro .big {font-size:min(11.4vw,166px);margin:0;letter-spacing:-.025em}
   .rs-intro p {font-size:clamp(19px,1.75vw,26px);line-height:1.24;max-width:39ch;letter-spacing:-.02em;margin-bottom:18px}
   .rs-links {display:flex;align-items:center;gap:4px 1.3em;flex-wrap:wrap;font-weight:700}
-  .rs-links :is(a,button),.rs+footer a {display:inline-flex;gap:10px;align-items:center;min-height:44px;text-underline-offset:5px}
+  .rs-links :is(a,button) {display:inline-flex;gap:10px;align-items:center;min-height:44px;text-underline-offset:5px}
   .rs a:hover {text-decoration-thickness:3px}
   .rs-end {margin-top:56px;border-top:3px solid;padding:24px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   .rs-end>div:first-child {font-size:clamp(22px,2.5vw,38px);letter-spacing:-.03em}
-  .rs+footer {margin:32px 4vw}
-  .site-head:has(+.rs) a {display:inline-flex;align-items:center;min-height:44px}
   .rs-desk {position:relative;overflow-anchor:none}
   .rs-sensor {position:absolute;top:0;width:1px;pointer-events:none}
   .rs-anchor {position:absolute;top:0;scroll-margin-top:50vh}
@@ -123,12 +121,12 @@
     font-size:clamp(15px,1.19vw,18px);line-height:1.32;
   }
   .rs-sheet :is(header,section) {padding-inline:var(--gutter)}
-  .rs-sheet header {padding-block:4% 1%}
+  .rs-sheet header {padding-block:max(42px,5%) 1%}
   .rs-sheet h2 {font-size:3.6em;letter-spacing:-.055em;font-weight:800}
   .rs-sheet strong {display:block;font-size:1.6em;color:var(--acc);letter-spacing:-.035em}
   .rs-sheet address div {display:flex;flex-wrap:wrap;font-style:normal;gap:0 1.25em;align-items:center;font-size:.94em}
   .rs-sheet a {font-weight:700;text-underline-offset:3px}
-  .rs-sheet address a,.rs-sheet h4 a,.rs-sheet li a {display:inline-flex;min-height:44px;max-width:100%;align-items:center}
+  .rs-sheet address a,.rs-sheet h4 a {display:inline-flex;min-height:44px;max-width:100%;align-items:center}
   .rs-sheet section {padding-bottom:1.2em}
   .rs-sheet section+section {position:relative}
   .rs[data-zoom=everything] .rs-sheet section+section:before {
@@ -140,7 +138,10 @@
   .rs-sheet h4 {display:flex;flex-wrap:wrap;align-items:center;gap:0 .7em;font-size:1.1em;letter-spacing:-.02em;margin:.3em 0;line-height:1.2}
   .rs-sheet time,.rs-sheet small {font:600 .8em JbmS,monospace;letter-spacing:0}
   .rs-sheet h4 time {margin-left:auto}
-  .rs-sheet li a {vertical-align:middle}
+  .rs-projects li a {padding-block:max(0px,calc(22px - .5em))}
+  .rs-degree {display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em}
+  .rs-degree time {margin-left:auto}
+  .rs-education>div+div {margin-top:.8em}
   .rs-sheet li {position:relative;margin-block:.34em}
   .rs-sheet b {margin-right:.25em}
   .rs-sheet {padding-bottom:2em}
@@ -256,9 +257,6 @@
   .rs:is([data-zoom=everything],:not([data-ready]):has(#everything:target)) .rs-sheet [data-hit]:after {right:calc(100% + .25em);font-size:.85em}
   .rs-end {margin-top:28px}
   .rs-printer[data-docked] .rs-keys button {font-size:14px}
-  .site-head:has(+.rs) {flex-wrap:wrap;gap:0 12px;padding-block:4px}
-  .site-head:has(+.rs) nav {order:3;width:100%;justify-content:space-between}
-  .site-head:has(+.rs) :is(a,button) {display:inline-flex;align-items:center;min-height:44px;margin-block:0}
 }
 @media screen and (max-width:560px) {
   .rs-intro .rs-links {gap:12px;font-size:14px}
@@ -276,7 +274,7 @@
   .rs-printer[data-docked] .rs-label {font-size:12px;gap:4px}
   [data-docked] .rs-label span {font-size:10px;margin-left:auto;margin-right:0}
   .rs-sheet h3 {font-size:1.4em}
-  .rs-sheet .rs-projects a,.rs-sheet .rs-full>ul a {display:flex;align-items:center;min-height:44px}
+  .rs-sheet .rs-full>ul a {display:flex;align-items:center;min-height:44px}
 }
 @media screen and (max-width:380px) {
   [data-docked] .rs-label span {white-space:normal;max-width:58px}

@@ -1,7 +1,7 @@
 .lost{
   --land:#acf0cc;--water:#84cdff;--road:#fffaf0;--lemon:#ffdb35;--coral:#ff8267;
 }
-.lost,.lost + footer{--pad:clamp(16px,3.2vw,64px)}
+.lost{--pad:var(--page-edge)}
 [data-theme=dark] .lost{
   --land:oklch(27% .048 163);--water:oklch(39% .085 246);
   --road:oklch(24% .025 295);--lemon:oklch(44% .089 84);--coral:oklch(42% .118 27);
@@ -42,11 +42,10 @@
   background:var(--coral);transform:rotate(-3deg)
 }
 .lost .lost-stage button{display:none}
-.lost details,.lost + footer{margin-inline:var(--pad)}
+.lost details{margin-inline:var(--pad)}
 .lost details{margin-top:16px}
 .lost summary{cursor:pointer;font-weight:700;padding-block:10px}
 .lost details a{display:flex;align-items:center;min-height:48px;border-top:1px solid var(--rule);padding-block:8px}
-.lost + footer{margin-block:32px}
 @media(max-width:799px){
   .lost-intro{display:block;padding-block:8px 16px}
   .lost .big{font-size:12vw}

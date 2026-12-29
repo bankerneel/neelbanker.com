@@ -2,9 +2,13 @@
 
 Last updated: 2026-12-29
 
+## Inspection round 1
+
+All public routes now share the Zoom frame. The static landing page has portrait scene adjustments. Resume spacing, reading surfaces, project summaries, metadata, links and contact errors have been reviewed. Old preview routes and their components are removed. The server-rendering tests cover all 49 sitemap destinations and the missing-page preview. All ten pages were then checked in Chrome at phone, tablet, laptop and 1920 widths, in light and dark. Article share pictures now live at `/writing/<slug>/share.png`, a fixed address. Not yet checked: Safari, real phones, sending the forms, booking, the print window and the landing page's 3D on a real graphics card.
+
 ## 404 in Zoom
 
-- The global 404 zooms from a halftone to a site map. Missing pages, articles and projects serve the map in the 404 HTML. The particle version is retired. Browser review is pending.
+- The global 404 zooms from a halftone to a site map. Missing pages, articles and projects serve the map in the 404 HTML. The particle version is retired. Reviewed in Chrome.
 
 ## Newsletter in Zoom
 

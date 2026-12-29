@@ -8,6 +8,7 @@ import '@/components/site/speaking/speaking.css'
 const { title, description } = copy
 export const metadata = {
   title, description, alternates: { canonical: '/speaking' },
+  twitter:{card:'summary_large_image' as const,title,description,images:['/opengraph-image']},
   openGraph: { title, description, url: '/speaking', images: ['/opengraph-image'] },
 }
 
@@ -60,6 +61,6 @@ export default function Speaking() {
         </div>
       </div>
     </main>
-    <SiteFooter />
+    <SiteFooter current="/speaking" />
   </>
 }

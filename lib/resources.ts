@@ -4,7 +4,7 @@ import { getAllResourceMeta } from './mdx'
 
 export const library = {
   title: 'Resources',
-  description: 'My guides to blockchain custody and smart contract security.',
+  description: 'My guides to blockchain custody and smart contract security, with practical checks for engineering teams.',
   pending: 'Coming soon',
   writing: 'Two guides are on their way.',
   mixed: 'One guide is ready to read. The other is on its way.',

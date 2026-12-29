@@ -1,5 +1,6 @@
 ---
 title: "Why I Stopped Writing Smart Contracts Before Auditing Them"
+seoTitle: "Why I audit smart contracts first"
 date: "2026-04-01"
 pillar: "leadership"
 excerpt: "Auditing changed how I write Solidity. Once you spend enough time reading production-bound contracts for failure modes, your default design instincts change."
@@ -44,7 +45,7 @@ Those are not exotic bugs. They are predictable mistakes.
 
 Staking systems are a great stress test because they combine:
 - token transfers
-- reward math
+- reward maths
 - time-based assumptions
 - upgrade pressure
 - high user sensitivity to loss of funds
@@ -64,4 +65,4 @@ That order feels slower early on. It is faster later because it avoids rewrites 
 
 ## The Broader Lesson
 
-Auditing is useful even if you never become a full-time auditor. It forces you to look at systems from the point of view that production will eventually impose on you anyway: not "does this work?" but "how does this break?"
+Auditing is useful even if you never become a full-time auditor. It forces you to look at systems from the point of view that production will eventually impose on you anyway: not “does this work?” but “how does this break?”

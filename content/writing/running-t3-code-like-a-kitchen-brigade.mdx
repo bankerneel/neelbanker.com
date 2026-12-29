@@ -1,20 +1,21 @@
 ---
 title: "Running T3 Code Like a Kitchen Brigade"
+seoTitle: "Running T3 Code like a kitchen brigade"
 date: "2026-11-19"
 pillar: "ai"
-excerpt: "I use one pinned thread to plan, a lead to run each batch, and a separate worktree for each build. Here's how I brief, review and merge the work."
+excerpt: "I use one pinned thread to plan, a lead to run each batch, and a separate worktree for each build. Here’s how I brief, review and merge the work."
 cover: "/images/writing/running-t3-code-like-a-kitchen-brigade.webp"
 ---
 
-The first CLI deploy of a new Vercel project landed in production even though I passed `--environment preview`. The project's default address went public. Since then, I treat the first CLI deploy of a new project as a production action and check where it actually landed before I share the address.
+The first CLI deploy of a new Vercel project landed in production even though I passed `--environment preview`. The project’s default address went public. Since then, I treat the first CLI deploy of a new project as a production action and check where it actually landed before I share the address.
 
-I use the same discipline when I run agents in T3 Code. When a child reports that a pull request is ready, I have a separate thread check the actual head before I merge. I set up the work so there's room in the usage budget and the context window for that check.
+I use the same discipline when I run agents in T3 Code. When a child reports that a pull request is ready, I have a separate thread check the actual head before I merge. I set up the work so there’s room in the usage budget and the context window for that check.
 
 ## Who Does What
 
 I keep one pinned thread as HQ. Claude is the head chef. It helps me decide what to build and in what order, writes the brief for each lead and verifies the work before it reaches me. It also coordinates shared resources, such as when a lead can run a heavy test suite.
 
-I save the strongest model for deciding what goes on the menu and tasting what comes off the pass. A smaller model can do the legwork once I've written down what needs to happen and how I'll check it.
+I save the strongest model for deciding what goes on the menu and tasting what comes off the pass. A smaller model can do the legwork once I’ve written down what needs to happen and how I’ll check it.
 
 Codex takes a batch as the lead. It knows the repo, splits the batch into tasks, briefs the children and reviews their work. A lead can make a small review fix. If a finding needs a substantial change, the lead briefs a child with the finding and the current branch.
 
@@ -34,17 +35,17 @@ A new child starts without the planning conversation. The brief needs the goal, 
 
 I spell out the return format too. For a build, I want the pull request URL, the head SHA and the lines of output that show the acceptance checks passed. I ask the child to distinguish what it verified from what it inferred. That gives the lead somewhere to start without reading a transcript full of tool output.
 
-I run children in parallel when the tasks are independent and the time matters. If a Hy4 task fails the lead's review twice, I move it to a Codex child and carry over the review findings in the brief.
+I run children in parallel when the tasks are independent and the time matters. If a Hy4 task fails the lead’s review twice, I move it to a Codex child and carry over the review findings in the brief.
 
 ## Check the Head You Plan to Merge
 
 The lead reads the diff and checks it against the brief. On UI work, that includes screenshots at the sizes I asked for. Claude then checks the pull request independently. It confirms the head, base, file list and checks, reads the risky parts of the diff and checks findings against the code. I merge once both reviews are in.
 
-I plant a control in every audit. Suppose the rule forbids the marker `EXAMPLE-PLANT-001` in added source lines. I'd run the same scan on a scratch diff with the marker on an added line and check that it flags that line. If the marker goes undetected, I fix the scan before trusting a clean result on the pull request.
+I plant a control in every audit. Suppose the rule forbids the marker `EXAMPLE-PLANT-001` in added source lines. I’d run the same scan on a scratch diff with the marker on an added line and check that it flags that line. If the marker goes undetected, I fix the scan before trusting a clean result on the pull request.
 
-I also check related pull requests as a pair. If one changes a response and the other consumes it, I review the consumer against the producer's PR head. I check what happens if either lands first and agree on a merge order before either goes in. Two green checks against trunk tell me very little about that handoff.
+I also check related pull requests as a pair. If one changes a response and the other consumes it, I review the consumer against the producer’s PR head. I check what happens if either lands first and agree on a merge order before either goes in. Two green checks against trunk tell me very little about that handoff.
 
-## Keep the Lead's Context Usable
+## Keep the Lead’s Context Usable
 
 I keep decisions, branch names and review findings in the long-lived threads. When I need to know how full a thread is, I measure from the usage recorded in the transcript. The estimates I got by asking the threads were far enough off to change when I would compact them.
 

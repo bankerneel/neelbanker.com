@@ -21,9 +21,11 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {slug}=await params
   const article=getAllArticleMeta().find(a=>a.slug===slug)
   if(!article) return {title:'Page not found'}
-  const {title,excerpt:description,date:publishedTime}=article
+  const {excerpt:description,date:publishedTime}=article
+  const title=article.seoTitle ?? article.title
   const url='/writing/'+slug
-  return {title,description,alternates:{canonical:url},openGraph:{type:'article',title,description,publishedTime,url}}
+  return {title,description,alternates:{canonical:url},twitter:{card:'summary_large_image' as const,title,description,images:[url+'/share.png']},
+    openGraph:{type:'article',title,description,publishedTime,url,images:[url+'/share.png']}}
 }
 
 const init=`(()=>{const z=location.hash?'full':new URLSearchParams(location.search).get('zoom')
@@ -43,8 +45,17 @@ export default async function Article({params}:Props){
   const choices=Object.entries({sentence:'One sentence',short,full}).filter(([,name])=>name)
   const topic=topics[article.pillar]
   const others=all.filter((a,j)=>Math.abs(i-j)>1 && a.pillar===article.pillar).slice(0,3)
+  const structured = {
+    '@context':'https://schema.org', '@type':'Article', headline:article.title,
+    description:article.excerpt, datePublished:article.date,
+    author:{'@type':'Person',name:'Neel Banker',url:'https://neelbanker.com/about'},
+    url:'https://neelbanker.com/writing/'+slug,
+    image:'https://neelbanker.com/writing/'+slug+'/share.png',
+  }
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,'\\u003c')}}/>
     <Travel/>
+    <a className="skip" href="#article-body">Skip to content</a>
     <SiteHeader current="/writing"/>
     <main className="ln-page ln-reader" data-slug={slug} data-topic={article.pillar}>
       <header className="ln-title">

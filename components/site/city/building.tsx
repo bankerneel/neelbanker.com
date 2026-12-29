@@ -9,7 +9,7 @@ import { postsUnder } from './geometry'
 
 export function projectTitle(place:Place, title:string){
   const name=(place.company==='tech-alchemy'?'Project ':'')+place.name
-  return {name, description:title.replace(/^.*?(?: — |: )/,'')}
+  return {name, description:title.slice(title.indexOf(': ') + 2)}
 }
 
 function finish(name:string){
@@ -45,13 +45,13 @@ export async function Building(slug:string){
       source:body, options:{mdxOptions:{format:'md',remarkPlugins:[remarkGfm]}},
       components:{
         pre: props=><pre {...props} tabIndex={0}/>,
-        table: props=><div className="rm-scroll" tabIndex={0}><table {...props}/></div>,
+        table: props=><div className="table-wrap"><small>Scroll sideways if the table is wider than the page.</small><div className="rm-scroll" role="region" aria-label="Table" tabIndex={0}><table {...props}/></div></div>,
       },
     })
     const n=sections.length-i-1
     return {name,content,short:body.trim().split(/\s+/).length<60,number:n?String(n):'Ground',id:'floor-'+n}
   }))
-  return <main className="rm-house" data-company={place.company}>
+  return <main id="content" tabIndex={-1} className="rm-house" data-company={place.company}>
     <div className="rm-roof">
       <div className="rm-title">
         <a className="more" href={'/projects#'+slug}>The map</a>

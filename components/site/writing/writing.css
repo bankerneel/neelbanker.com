@@ -1,7 +1,7 @@
 .ln-page{
   --ln-ink:#101116;--ln-loose:var(--ink);--ln-rim:var(--ink);--ln-paper:white;--ln-blue:#193fff;--ln-yellow:#ffda29;
   --ln-mint:#6ff0c2;--ln-coral:#ff7857;--ln-pink:#f6b0ea;--ln-ground:#c9fbe8;--ln-ground2:#b1d1d5;--ln-tone:var(--ln-mint);--ln-glow:transparent;
-  --ln-pad:clamp(16px,4vw,72px);overflow-wrap:anywhere
+  --ln-pad:var(--page-edge);overflow-wrap:anywhere
 }
 /* One colour per topic, on the same parts in both themes: the label, the filter, the lens, the tape measure, the dial. */
 [data-topic=blockchain]{--ln-tone:var(--ln-mint);--ln-ground:#c9fbe8;--ln-ground2:#b1d1d5}
@@ -15,7 +15,6 @@
 [data-theme=dark] [data-topic=ai]{--ln-ground:#54468f;--ln-ground2:#6f60ad}
 [data-theme=dark] [data-topic=leadership]{--ln-ground:#81395a;--ln-ground2:#9c5073}
 [data-theme=dark] .ln-lens{--ln-glow:color-mix(in srgb,var(--ln-tone) 30%,transparent)}
-.ln-page+footer{margin:40px 4vw}
 .ln-page a{text-underline-offset:.2em}
 .ln-page a:hover{color:var(--acc)}
 .ln-page :is(label,button){cursor:pointer}
@@ -28,12 +27,6 @@
 .ln-ring{position:absolute;inset:1.4%;border-radius:50%;background:repeating-conic-gradient(var(--ln-paper) 0deg 1deg,transparent 1deg 6deg);mask:radial-gradient(circle,transparent 65.5%,black 66%)}
 .ln-ring:before{content:"";position:absolute;inset:0;background:conic-gradient(var(--ln-tone) 6deg,transparent 6deg 354deg,var(--ln-tone) 354deg)}
 .ln-picture{transform-origin:0 0}
-@media(max-width:560px){
- body:has(.ln-page) .site-head{flex-wrap:wrap;padding-block:10px 0;gap:4px}
- body:has(.ln-page) .site-head nav{order:3;width:100%;justify-content:space-between;gap:4px}
- body:has(.ln-page) :is(.site-head,footer) a{display:inline-flex;align-items:center;min-height:44px}
- body:has(.ln-page) #theme{margin:0}
-}
 @media(prefers-reduced-motion:no-preference){
  @view-transition{navigation:auto}
  ::view-transition-group(ln-travel){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.65,.12,1)}

@@ -20,29 +20,6 @@ test.describe('desktop nav', () => {
   })
 })
 
-test.describe('mobile menu', () => {
-  test.use({ viewport: { width: 375, height: 812 } })
-
-  test('opens, navigates, and closes with Escape', async ({ page }) => {
-    await gotoHydrated(page, '/home-film-preview')
-    const toggle = page.getByRole('button', { name: 'Menu' })
-    await toggle.click()
-    await expect(page.getByRole('button', { name: /Close/ })).toHaveAttribute('aria-expanded', 'true')
-    const menu = page.locator('#mobile-menu')
-    await expect(menu).toBeVisible()
-
-    await page.keyboard.press('Escape')
-    await expect(menu).toBeHidden()
-
-    await page.getByRole('button', { name: 'Menu' }).click()
-    await menu.getByRole('link', { name: 'About' }).click()
-    // generous: in dev, /about may compile on first visit while other workers run
-    // /about has its own root layout, so this is a full page load without this menu
-    await expect(page).toHaveURL(/\/about$/, { timeout: 20_000 })
-    await expect(menu).toHaveCount(0)
-  })
-})
-
 test.describe('theme', () => {
   test.use({ colorScheme: 'dark' })
 

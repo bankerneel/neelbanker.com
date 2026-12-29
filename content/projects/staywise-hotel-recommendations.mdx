@@ -1,6 +1,6 @@
 ---
-title: "StayWise — AI Hotel Recommendation API"
-excerpt: "REST API for intelligent hotel matching: budget, location, amenities, rating, and availability. NestJS + MongoDB with full Swagger documentation and Docker deployment."
+title: "StayWise: AI hotel recommendation API"
+excerpt: "I built a NestJS and MongoDB API to match hotels by budget, location, amenities, rating and availability, with Swagger documentation and Docker deployment."
 chain: ""
 stack: ["NestJS", "TypeScript", "MongoDB", "Docker", "Swagger", "Claude API"]
 date: "2025-11-01"
@@ -9,7 +9,7 @@ employer: "Personal"
 
 ## Problem
 
-Build a hotel recommendation API that goes beyond simple filter queries — one that can understand a natural language request like "budget hotel near the airport with a pool, under $120/night, for a business traveller" and return ranked, relevant results.
+Build a hotel recommendation API that goes beyond simple filter queries: one that can understand a natural language request like “budget hotel near the airport with a pool, under $120/night, for a business traveller” and return ranked, relevant results.
 
 ## Approach
 
@@ -54,7 +54,7 @@ params = json.loads(response.content[0].text)
 ```
 
 **Relevance Ranking:**
-Results from the structured query are passed back to Claude with the original query context. Claude scores each hotel 0–10 for relevance and provides a one-line justification. The top 5 are returned.
+Results from the structured query are passed back to Claude with the original query context. Claude scores each hotel 0 to 10 for relevance and provides a one-line justification. The top 5 are returned.
 
 ## NestJS Module Structure
 
@@ -73,17 +73,17 @@ src/
     interceptors/           # response transform
 ```
 
-Swagger documentation auto-generated via `@nestjs/swagger` decorators — each endpoint fully typed with request/response schemas.
+Swagger documentation auto-generated via `@nestjs/swagger` decorators: each endpoint fully typed with request/response schemas.
 
 ## Outcome
 
 - API returns relevant results for free-text queries without pre-defined keyword matching
-- p95 query latency: ~800ms (structured MongoDB query ~50ms, LLM passes ~750ms)
+- p95 query latency: about 800ms (structured MongoDB query about 50ms, LLM passes about 750ms)
 - Swagger UI available at `/api` for full interactive documentation
 - Docker Compose setup for local development with seeded hotel data
 
 ## Lessons
 
-Hybrid pipelines (structured DB + LLM) are significantly better than either alone. Pure LLM recommendations hallucinate — the DB filter grounds the results. Pure filter queries miss intent — the LLM pass surfaces what the user actually wanted.
+Hybrid pipelines (structured DB + LLM) are significantly better than either alone. Pure LLM recommendations hallucinate: the DB filter grounds the results. Pure filter queries miss intent: the LLM pass surfaces what the user actually wanted.
 
-The LLM parameter extraction step is the most fragile. Prompt engineering for JSON extraction needs explicit error handling for malformed output — always validate the extracted params before hitting the database.
+The LLM parameter extraction step is the most fragile. Prompt engineering for JSON extraction needs explicit error handling for malformed output: always validate the extracted params before hitting the database.
