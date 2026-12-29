@@ -31,7 +31,8 @@ export interface ResourceMeta {
   slug: string
   title: string
   description: string
-  fileUrl: string       // path to PDF in /public/resources/
+  comingSoon?: boolean
+  fileUrl: string
   subscribeOptIn: boolean  // always true — just marks gating required
 }
 

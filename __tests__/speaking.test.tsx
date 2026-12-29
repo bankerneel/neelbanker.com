@@ -10,6 +10,10 @@ it('serves every talk, set and destination without a client or media request', (
   const doc = new DOMParser().parseFromString(renderToStaticMarkup(<Speaking />), 'text/html')
   expect(metadata.alternates.canonical).toBe('/speaking')
   expect(sitemap().filter(item => item.url.endsWith('/speaking'))).toHaveLength(1)
+  expect(doc.querySelector('#sp-heading')?.textContent).toBe('Talks')
+  expect(doc.querySelector('#consensus .sp-cue')?.textContent).toContain('04')
+  expect(doc.querySelector('#consensus .sp-actions span')?.textContent).toBe('Recording not out yet')
+  expect(doc.querySelector('#consensus a:not([href="#talks"])')).toBeNull()
   expect(doc.querySelectorAll('article')).toHaveLength(TALKS.length)
   expect(doc.querySelectorAll('iframe,video,img,canvas')).toHaveLength(0)
   for (const talk of TALKS) {
@@ -42,7 +46,7 @@ it('approaches a set on scroll, skips the approach with reduced motion and stops
   const view = render(<>
     <div className="sp-hall" />
     <Camera />
-    <div className="sp-script"><nav /><article data-scene="ship" /></div>
+    <div className="sp-script"><nav /><article data-scene="consensus" /></div>
   </>)
   try {
     const hall = view.container.querySelector('.sp-hall')!
@@ -55,7 +59,7 @@ it('approaches a set on scroll, skips the approach with reduced motion and stops
     top = innerHeight * .32
     window.dispatchEvent(new Event('scroll'))
     vi.advanceTimersToNextFrame()
-    expect(hall).toHaveAttribute('data-focus','ship')
+    expect(hall).toHaveAttribute('data-focus','consensus')
     expect(hall).toHaveAttribute('data-distance','stage')
     motion.matches = true
     motion.dispatchEvent(new Event('change'))
@@ -66,7 +70,7 @@ it('approaches a set on scroll, skips the approach with reduced motion and stops
     top = innerHeight
     window.dispatchEvent(new Event('scroll'))
     vi.advanceTimersToNextFrame()
-    expect(hall).toHaveAttribute('data-focus','ship')
+    expect(hall).toHaveAttribute('data-focus','consensus')
   } finally {
     view.unmount()
     vi.useRealTimers()

@@ -48,7 +48,7 @@ const receipts = [
   { label: 'Now', title: 'Blockchain Architect', detail: 'Tech Alchemy · 2024 – present', tone: 'tone-butter' },
   { label: 'Before', title: 'Team lead → engineering lead', detail: 'SoluLab · 2019 – 2024 · grew the team 10 → 50+', tone: 'tone-sage' },
   { label: 'Recognition', title: 'Best Team Lead of the Year', detail: 'SoluLab · 2021 and 2022, back to back', tone: 'tone-rose' },
-  { label: 'On stage', title: 'GDG Ahmedabad · ICAI CoE', detail: 'Talks on NFTs, blockchain fundamentals, Docker', tone: 'tone-sky' },
+  { label: 'On stage', title: 'GDG Ahmedabad · ICAI CoE · NIT Jamshedpur', detail: 'Talks on NFTs, blockchain fundamentals, Docker', tone: 'tone-sky' },
 ]
 
 const principles = [
@@ -310,12 +310,12 @@ export default function HomeFilmPreview() {
             {featuredResource && (
               <div className="tone-butter flex rotate-[1.2deg] flex-col justify-between gap-6 self-start border-2 border-current p-7 shadow-hard-lg">
                 <div>
-                  <span className="ticket tone-panel">Free resource</span>
+                  <span className="ticket tone-panel">{featuredResource.comingSoon ? 'Coming soon' : 'Free resource'}</span>
                   <h3 className="mt-4 text-[1.4rem] font-black uppercase leading-[1.1] tracking-tight">{featuredResource.title}</h3>
                   <p className="mt-3 text-[15px] font-medium leading-[1.7]">{featuredResource.description}</p>
                 </div>
                 <Link href="/resources" className={cn(chipLink, 'tone-ink min-h-11 w-fit px-6 shadow-hard')}>
-                  Get it free →
+                  See guides →
                 </Link>
               </div>
             )}

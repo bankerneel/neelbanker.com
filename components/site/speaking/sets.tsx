@@ -78,6 +78,32 @@ function Ship() {
   </>
 }
 
+// The delegates vote in turn. Their three colours echo the other pools of light.
+export function Council() {
+  return <g strokeLinecap="round">
+    <path fill="#7760ac" d="M13 113H207V131A97 39 0 0 1 13 131Z"/>
+    <ellipse cx="110" cy="113" rx="97" ry="40" fill="#c4adff"/>
+    <ellipse cx="110" cy="113" rx="82" ry="30" fill="#664b98" strokeWidth="2"/>
+    {['#ffda29','#70efbf','#ff9077'].map((fill,i) =>
+      <g key={fill} transform={`translate(${35+75*i} ${i===1?6:31})`}>
+        <path d="M-26 72V59Q-26 44 0 44T26 59V72Q0 82 -26 72Z" fill={fill}/>
+        <g className="sp-vote" style={{animationDelay:i*.22+'s',transformOrigin:'0px 54px'}}>
+          <rect x="-5" y="28" width="10" height="33" fill="#ffdf93"/>
+          <circle cy="24" r="23" fill={fill}/>
+          <path d="M-11 24L-3 32L12 16" fill="none" strokeWidth="6"/>
+        </g>
+      </g>)}
+    <path fill="#ffc966" d="M63 73Q63 63 74 63H151Q161 63 161 83H63Z"/>
+    <path fill="#fff6d4" d="M74 63H150C127 63 167 143 137 143H57C84 143 94 63 74 63Z"/>
+    <path fill="#ffda7f" d="M53 126H129Q125 143 137 143H59Q48 143 53 126Z"/>
+    <path fill="none" d="M98 80H129M94 90H130M91 100H111M84 117Q99 96 94 117L105 112" strokeWidth="3"/>
+    <path fill="#ff755f" d="M130 119L118 149L134 144L145 155L149 119Z"/>
+    <circle cx="137" cy="115" r="18" fill="#ff7059"/>
+    <path fill="#ffe06b" d="M137 104L146 115L137 126L128 115Z" strokeWidth="2"/>
+    <Spark x={68} y={23}/><Spark x={155} y={29}/>
+  </g>
+}
+
 function Lectern() {
   return <>
     <path d="M139 57Q147 7 104 21" fill="none" strokeWidth="6"/>
@@ -90,4 +116,4 @@ function Lectern() {
   </>
 }
 
-export const sets = {frame: Pan, chain: Ledger, ship: Ship, invite: Lectern}
+export const sets = {frame: Pan, chain: Ledger, ship: Ship, consensus: Council, invite: Lectern}

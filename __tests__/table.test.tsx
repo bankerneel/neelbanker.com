@@ -28,7 +28,7 @@ it.each([320,390,768,900,1024,1141,1440,1800])('keeps resting and raised cards i
   const pad = width < 600 ? 16 : Math.min(width*.05,72)
   const table = width-2*pad
   // The widest tilted single card on small screens is the video card.
-  const cardWidth = width < 900 ? table : table / 3
+  const cardWidth = width < 900 ? table : table / 2
   const angle = 1.2*Math.PI/180
   expect((cardWidth*.5625+180)*Math.sin(angle)/2+5).toBeLessThan(pad)
   if (width < 900) return
@@ -71,6 +71,12 @@ it('prints each fact once on its face and ships every destination without hydrat
   expect(Array.from(root.querySelectorAll('time')).map(t=>t.dateTime)).toEqual(
     ['2026-04','2024-05','2019-07','2021-04','2024-05','2021','2022','2021-10','2023-11','2016','2019'])
   root.querySelectorAll<HTMLAnchorElement>('.talks a').forEach((link,i)=>{
+    if (!TALKS[i].youtubeUrl) {
+      expect(link.getAttribute('href')).toBe('/speaking#'+TALKS[i].poster)
+      expect(link.querySelector('img, .poster i')).toBeNull()
+      expect(link.querySelector('h4')?.textContent).toBe(TALKS[i].title)
+      return
+    }
     expect(link.href).toBe(TALKS[i].youtubeUrl)
     expect(link.target).toBe('_blank')
     expect(link.querySelector('h4')?.textContent).toBe(TABLE.watch+TALKS[i].title)

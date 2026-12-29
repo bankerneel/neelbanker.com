@@ -36,6 +36,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Resource not found' }, { status: 404 })
     }
 
+    if (resource.comingSoon) {
+      return NextResponse.json({ error: 'This guide is coming soon.' }, { status: 409 })
+    }
+
     // Optionally subscribe to newsletter (explicit opt-in only — GDPR compliant)
     if (optIn && NEWSLETTER_AUDIENCE_ID) {
       await resend.contacts.create({

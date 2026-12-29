@@ -1,10 +1,11 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import matter from 'gray-matter'
 import { guides } from '@/lib/resources'
 
-it.each(guides())('ships a complete PDF and every section of $slug', ({slug, title, pages, fileUrl}) => {
-  const bytes = readFileSync('public'+fileUrl)
+it.each(guides())('stores a complete PDF and every section of $slug', ({slug, title, pages, fileUrl, comingSoon}) => {
+  expect(existsSync('public'+fileUrl)).toBe(!comingSoon)
+  const bytes = readFileSync((comingSoon ? 'content' : 'public')+fileUrl)
   expect(bytes.length).toBeGreaterThan(10240)
   expect(bytes.subarray(0,5).toString()).toBe('%PDF-')
   expect(bytes.subarray(-32).toString().trimEnd()).toMatch(/%%EOF$/)

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { getAllResourceMeta } from '../lib/mdx'
 import { gotoHydrated } from './helpers'
 
 // The API routes send real email through Resend, so every submission here is
@@ -67,6 +68,7 @@ test.describe('newsletter', () => {
 
 test.describe('resource download', () => {
   test('opens the file and leaves a fallback link', async ({ page, context }) => {
+    test.skip(getAllResourceMeta().find(book => book.slug === 'blockchain-custody-guide')?.comingSoon === true,'Custody guide is closed')
     await page.route('**/api/download', (route) =>
       route.fulfill({ json: { url: '/resources/blockchain-custody-guide.pdf' } }),
     )

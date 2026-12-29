@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { AWARDS, EDUCATION, JOBS, RESUME, STORY, TABLE } from '@/lib/about'
 import { TALKS } from '@/lib/talks'
 import { AceArt } from '../ace/card-art'
+import { Council } from '../speaking/sets'
 import { Art } from './art'
 import { percent, ruler } from './geometry'
 
@@ -98,16 +99,21 @@ function Study() {
 function Talks() {
   return <div className="talks" data-row="">
     <h3>{TABLE.talks}</h3>
-    <ul>{TALKS.map(talk => <li key={talk.youtubeUrl}>
-      <a aria-labelledby={'watch-'+talk.poster} href={talk.youtubeUrl} target="_blank" rel="noopener noreferrer">
+    <ul>{TALKS.map(talk => <li key={talk.poster}>
+      <a aria-labelledby={'watch-'+talk.poster} href={talk.youtubeUrl ?? '/speaking#'+talk.poster}
+        target={talk.youtubeUrl ? '_blank' : undefined} rel={talk.youtubeUrl ? 'noopener noreferrer' : undefined}>
         <Card tone="paper">
           <div className={'poster ' + talk.poster}>
-            <Art icon={talk.poster}/>
-            {/* eslint-disable-next-line @next/next/no-img-element -- YouTube still over a local poster */}
-            <img src={'https://i.ytimg.com/vi/'+new URL(talk.youtubeUrl).searchParams.get('v')+'/hqdefault.jpg'} loading="lazy" decoding="async" alt=""/>
-            <i aria-hidden="true"/>
+            {talk.poster === 'consensus' ?
+              <svg aria-hidden="true" viewBox="-60 -10 340 191" stroke="#101116" strokeWidth="3.5" strokeLinejoin="round"><Council/></svg>
+              : <Art icon={talk.poster}/>}
+            {talk.youtubeUrl && <>
+              {/* eslint-disable-next-line @next/next/no-img-element -- YouTube still over a local poster */}
+              <img src={'https://i.ytimg.com/vi/'+new URL(talk.youtubeUrl).searchParams.get('v')+'/hqdefault.jpg'} loading="lazy" decoding="async" alt=""/>
+              <i aria-hidden="true"/>
+            </>}
           </div>
-          <h4 id={'watch-'+talk.poster}><span className="dv-sr">{TABLE.watch}</span>{talk.title}</h4>
+          <h4 id={'watch-'+talk.poster}>{talk.youtubeUrl && <span className="dv-sr">{TABLE.watch}</span>}{talk.title}</h4>
           <p>{talk.venue}</p>
         </Card>
       </a>

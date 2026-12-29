@@ -375,11 +375,11 @@ Neel approved the Zoom homepage on 2026-12-27. The other pages move to it one at
 
 ### Speaking in Zoom
 
-- Keep `lib/talks.ts` in stage order and match each poster to a prop in `components/site/speaking/sets.tsx`. Preserve `#talks`, `#invite` and direct recording links.
+- Keep `lib/talks.ts` in stage order and match each poster to a prop in `components/site/speaking/sets.tsx`. Preserve `#talks`, `#invite` and each poster hash. When `youtubeUrl` is absent, show “Recording not out yet” and link other pages to the talk.
 
 ### Resources in Zoom
 
-- Keep the server books and downloads in sync. Edit `content/resources/*.mdx`, check the page breaks in `lib/resources.ts`, then run `npm run resources:pdf` with Playwright Chromium installed. Keep both PDFs in `public/resources/` and mock all submissions.
+- Keep the server books and downloads in sync. Edit `content/resources/*.mdx`, check the page breaks in `lib/resources.ts`, then run `npm run resources:pdf` with Playwright Chromium installed. The generator writes to `content/resources/`. Keep `comingSoon: true` and the PDF there until publication. To open a guide, remove the flag and move its PDF back to `public/resources/` in the same change. Mock all submissions.
 
 ### Newsletter in Zoom
 

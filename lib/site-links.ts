@@ -13,7 +13,7 @@ export const FOOTER_LINKS = [
   { href: 'https://github.com/bankerneel', label: 'GitHub' },
   { href: 'https://linkedin.com/in/neelbanker', label: 'LinkedIn' },
   { href: '/newsletter', label: 'The Architect’s Brief' },
-  { href: '/resources', label: 'Free guides' },
+  { href: '/resources', label: 'Guides' },
   { href: '/about', label: 'About' },
   { href: '/resume', label: 'Resume' },
   { href: '/projects', label: 'Projects' },

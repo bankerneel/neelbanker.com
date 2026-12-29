@@ -21,7 +21,7 @@ function Backdrop() {
     {Array.from({length:24},(_,i)=><circle key={i} cx={20+40*i} cy="404" r="7" fill="#fff09c"/>)}
     <path fill="var(--runner)" d="M450 425H510L626 600H334Z"/>
     <path fill="none" stroke="#ffda29" d="M458 427L357 600M502 427L603 600"/>
-    <Wings/><g transform="translate(960) scale(-1 1)"><Wings/></g>
+    <g transform="scale(.65 1)"><Wings/></g><g transform="translate(960) scale(-.65 1)"><Wings/></g>
     <path fill="var(--rig)" d="M0 0H960V47H0Z"/>
     <path fill="none" d={Array.from({length:16},(_,i)=>`M${60*i} 47l30 -43l30 43`).join(' ')}/>
     <path fill="var(--rig)" d="M0 40H960V50H0Z"/>
@@ -54,18 +54,18 @@ export function Hall() {
         <Backdrop/>
         {[...TALKS.map(t => t.poster), 'invite' as const].map((id,i) => {
           const Prop = sets[id]
-          const x = i===3 ? 480 : 240+i*240
+          const x = id === 'invite' ? 480 : 192+i*192
           return <svg viewBox="0 0 960 600" key={id} data-scene={id}>
             <g transform={`translate(${x} 0)`}>
               <g className="sp-light">
-                <path fill="var(--beam)" stroke="none" d="M-17 80H17L116 333H-116Z"/>
-                <ellipse cx="0" cy="333" rx="116" ry="29" fill="var(--beam)" stroke="none"/>
+                <path fill="var(--beam)" stroke="none" d="M-17 80H17L94 333H-94Z"/>
+                <ellipse cx="0" cy="333" rx="94" ry="29" fill="var(--beam)" stroke="none"/>
                 <path fill="var(--rig)" d="M-5 43H5V61H-5ZM-21 55H21V80H-21Z"/>
                 <path fill="var(--tone)" d="M-20 72H20L30 87H-30Z"/>
                 <path stroke="white" strokeWidth="2" d="M-12 61H-5M-12 66H-5"/>
               </g>
               <ellipse cx="0" cy="333" rx="88" ry="10" stroke="none" fill="#141632" opacity=".45"/>
-              <g transform="translate(-110 162)" className="sp-prop"><Prop/></g>
+              <g transform="translate(-92.4 187) scale(.84)" className="sp-prop"><Prop/></g>
             </g>
           </svg>
         })}
