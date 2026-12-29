@@ -31,6 +31,11 @@ it('keeps dashes out of prose, including the shorter zooms, but preserves code',
   }
 })
 
+it('uses only media features browsers understand',()=>{
+  // (width >= height) compares two features, which no browser accepts, so the whole rule is dropped.
+  for(const path of ['public/home/style.css','public/site/site.css']) expect(read(path),path).not.toMatch(/\((width|height)\s*[<>]=?\s*(width|height)\)/)
+})
+
 it('keeps the shared frame, route metadata, words and link targets intact',async()=>{
   const docs = new Map<string,Document>()
   const parse = (html:string) => new DOMParser().parseFromString(html,'text/html')

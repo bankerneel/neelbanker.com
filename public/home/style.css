@@ -35,8 +35,8 @@ form label{font-weight:700;font-size:16px}.dv-row{display:flex;gap:8px;margin:8p
 .pj{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(40px,6vw,88px)}.pj h3,.two h3{font-size:clamp(26px,3vw,40px)}.pj p{margin-top:14px}.win{position:relative;aspect-ratio:16/10;overflow:hidden}.win canvas{display:block;width:100%;height:100%}.win button{position:absolute;left:14px;top:14px;background:#101116;color:#fff;border:0;padding:9px 15px;font-weight:700;font-size:15px;cursor:pointer}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}.two article>p{margin:12px 0 20px;max-width:46ch}.mag{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border:0;padding:0;background:#101116;cursor:zoom-in}.mag img{width:100%;height:100%;object-fit:cover;object-position:0 0;display:block;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .45s cubic-bezier(.2,0,.1,1)}.mag[aria-pressed=true]{cursor:zoom-out}.mag[aria-pressed=true] img{transform:scale(2.4)}@media (hover:hover){.mag:hover img{transform:scale(2.4)}.mag[aria-pressed=true]:hover img{transform:none}}.cap{font-size:15px;margin-top:10px!important}
 
-@media (max-height:760px) and (min-width:900px) and (width >= height){.js .dv-d{display:none}.js .dv-lead p:first-child{font-size:17px}.js .lv p{margin-top:10px}.dv-fix button{font-size:15px;padding:6px 11px}pre{line-height:1.6}.dv-trips p{display:none}}
-@media ((max-width:899px) or (height > width)){
+@media (max-height:760px) and (min-width:900px) and (orientation:landscape){.js .dv-d{display:none}.js .dv-lead p:first-child{font-size:17px}.js .lv p{margin-top:10px}.dv-fix button{font-size:15px;padding:6px 11px}pre{line-height:1.6}.dv-trips p{display:none}}
+@media ((max-width:899px) or (orientation:portrait)){
 .js .dv-tx0{left:16px;width:calc(var(--vw) - 32px)}.js .lv h1{top:9%;width:100%;font-size:min(calc(var(--vw) * .136),calc(var(--vh) * .085))}.js .dv-lead{bottom:2.5%;width:100%}.js .dv-lead p:first-child,.js .dv-lead p{font-size:16px;margin-top:12px;line-height:1.4}.dv-hint{display:none}.js .dv-tx,.js #function .dv-tx{left:16px;top:66px;transform:none;width:calc(var(--vw) - 32px);max-width:none}.js .lv h2,.js #people .dv-tx h2,.js #function .dv-tx h2{font-size:32px}.js .lv .dv-tx p{font-size:16px;line-height:1.4;margin-top:9px}
 .js .dv-code{left:10px;right:10px;top:auto;bottom:6px;transform:none}pre{font-size:13px;line-height:1.28}.js .dv-ln{padding:0 4px 0 calc(4px + 2ch);text-indent:-2ch;border-left-width:3px}.js .dv-door{left:auto;right:6px;width:16px;height:32px;margin-top:-16px}.dv-src{margin-top:4px!important;font-size:13px!important}.js #function .dv-d{display:none}#function form{margin-top:8px}.dv-row{margin:4px 0}.dv-row input{padding:6px 10px}.dv-row .btn{padding:6px 14px}
 .js .dv-q{top:calc(var(--vh) * .56 - var(--vw) * .36);font-size:calc(var(--vw) * .07)}.js .dv-q2{font-size:calc(var(--vw) * .07);top:calc(var(--vh) * .56 + var(--vw) * .03)}.js .dv-say{bottom:3%;right:16px}
@@ -78,11 +78,11 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
 #jobs li{padding:16px 0;align-items:center}
 #jobs h3{font-size:24px}
 #jobs .ti{font-size:18px}
-@media(min-width:900px) and (width >= height){
+@media(min-width:900px) and (orientation:landscape){
  #jobs li{grid-template-columns:1fr 1.7fr 1fr}
  .js .dv-stage{height:var(--vh)}
 }
-@media(min-width:900px) and (width >= height) and (max-width:1200px){
+@media(min-width:900px) and (orientation:landscape) and (max-width:1200px){
  .js .dv-tx,.js .dv-tx0{left:24px}
  .js .dv-tx{font-size:16px}
  .js .dv-lead p:first-child{font-size:17px}
@@ -91,7 +91,7 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js #function .dv-tx p{font-size:14px}
  .js .dv-ck{font-size:14px}
 }
-@media(min-width:900px) and (width >= height) and (max-height:800px){
+@media(min-width:900px) and (orientation:landscape) and (max-height:800px){
  .js .dv-stage .dv-tx{font-size:15px;line-height:1.25}
  .js #people .dv-tx{font-size:14px}
  .js #people .dv-tx h2{font-size:30px}
@@ -109,7 +109,7 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js #function .dv-tx h2{font-size:30px}
  #ruler{min-height:160px}
 }
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js .dv-stage{height:calc(var(--vh) + 62px)}
  .js .dv-tx0{padding:58px 0 10px}
  .js .dv-tx0 h1{font-size:min(calc(var(--vw)*.133),calc(var(--vh)*.079))}
@@ -139,7 +139,7 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js .dv-q2{top:52%}
  .js .dv-say{bottom:4%}
 }
-@media((max-width:899px) or (height > width)) and (max-height:750px){
+@media((max-width:899px) or (orientation:portrait)) and (max-height:750px){
  .js .dv-tx,.js #function .dv-tx{top:52px}
  .js .dv-tx h2,.js #function .dv-tx h2,.js #people .dv-tx h2,.js .dv-say h2{font-size:23px}
  .js .lv .dv-tx p,.js #people .dv-tx p,.js .dv-say p,.js #function p{font-size:13px;line-height:1.18;margin-top:4px}
@@ -154,7 +154,7 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js .dv-q2{top:49%}
  .js #system .dv-d{display:none}
 }
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js .dv-strip{padding-inline:32px}
  #ruler button{margin-left:-31px;transform:none}
  .js .dv-fix li{min-width:0}
@@ -165,7 +165,7 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js .dv-strip{padding-inline:24px}
  #ruler button{width:52px;margin-left:-26px}
 }
-@media((max-width:899px) or (height > width)) and (max-height:650px){
+@media((max-width:899px) or (orientation:portrait)) and (max-height:650px){
  .js .dv-say h2{font-size:21px}
  .js .dv-say{bottom:2%}
  .js .dv-tx h2{font-size:22px}
@@ -174,8 +174,8 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
 
 #ruler i{position:absolute;left:0;width:12px;height:1.5px;background:var(--ink);pointer-events:none}
 #thumb{z-index:1}
-@media((max-width:899px) or (height > width)){#ruler i{display:none}}
-@media(min-width:900px) and (width >= height) and (max-height:650px){
+@media((max-width:899px) or (orientation:portrait)){#ruler i{display:none}}
+@media(min-width:900px) and (orientation:landscape) and (max-height:650px){
  .js .dv-q{top:15%;font-size:min(calc(var(--vw)*.045),46px)}
  .js .dv-q2{font-size:46px}
  .js #function .dv-tx p{font-size:14px}
@@ -211,20 +211,20 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
 @keyframes lean{50%{transform:scale(1.02)}}
 @keyframes tap{50%{transform:translateY(7px)}}
 .js #idle{left:calc(var(--vw)*.69);transform:translateX(-50%);white-space:nowrap;bottom:7px}
-@media(max-height:770px),((max-width:899px) or (height > width)){
+@media(max-height:770px),((max-width:899px) or (orientation:portrait)){
  .js #hashirai .dv-tx h2{font-size:23px}
  .js #hashirai .dv-tx p,#ledger{font-size:13px;line-height:1.15;margin-top:4px}
  #entries{margin:4px 0}
  #entries li{padding-block:2px}
  #entries button{top:2px;padding:4px}
 }
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js #idle{left:50%;bottom:65px}
  .js #hashirai .dv-tx{top:54px;max-height:calc(var(--vh)*.55);overflow:auto}
  .js #code{max-height:calc(var(--vh)*.44)}
 }
-@media((max-width:899px) or (height > width)) and (max-height:750px){.js #code{max-height:calc(var(--vh) - 348px)}}
-@media(min-width:900px) and (width >= height){.js .dv-tx{max-height:calc(var(--vh) - 110px);overflow:auto}}
+@media((max-width:899px) or (orientation:portrait)) and (max-height:750px){.js #code{max-height:calc(var(--vh) - 348px)}}
+@media(min-width:900px) and (orientation:landscape){.js .dv-tx{max-height:calc(var(--vh) - 110px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){.dv-start .dv-stop:before,.dv-start .dv-stop:after{animation:none}}
 html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
 #entries button{width:73px;height:25px;padding:0;line-height:25px;top:5px;right:0}
@@ -232,7 +232,7 @@ html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
 #entries code{white-space:pre}
 #ledger button{background:#fff;color:#101116}
 .js .dv-era .dv-strip{--rule:currentColor}
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js #hashirai .dv-tx{max-height:calc(var(--vh)*.54)}
 }
 .js .dv-live .dv-tx{pointer-events:auto}
@@ -241,7 +241,7 @@ html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
 .js #hint.dv-end{cursor:default}
 #ledger #entries li{font-size:14px;line-height:1.15}
 #ledger #entries button{top:4px}
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js #hashirai .dv-tx{max-height:calc(var(--vh)*.57)}
  .js #hashirai .dv-tx h2{font-size:21px}
  .js #hashirai .dv-tx strong{margin-bottom:3px}
@@ -254,48 +254,48 @@ html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
  .js #people .dv-tx{max-height:calc(var(--vh)*.47)}
  .js #idle{max-width:96%;font-size:13px;white-space:normal;text-align:center;width:max-content}
 }
-@media((max-width:899px) or (height > width)) and (max-height:750px){
+@media((max-width:899px) or (orientation:portrait)) and (max-height:750px){
  .js #function .dv-tx{max-height:259px}
 }
 @media(prefers-reduced-motion:reduce){.dv-nudge #world,.dv-nudge #thumb:after{animation:none}}
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js #people .dv-tx{max-height:calc(var(--vh)*.44)}
  .js #hashirai .dv-tx{max-height:calc(var(--vh)*.56)}
 }
-@media(min-width:900px) and (width >= height) and (max-height:700px){
+@media(min-width:900px) and (orientation:landscape) and (max-height:700px){
  .js #hashirai .dv-tx{top:54%;width:calc(var(--vw)*.34)}
  .js #hashirai h2{font-size:24px}
  .js #hashirai p{font-size:14px;margin-top:6px}
 }
-@media(min-width:900px) and (width >= height){
+@media(min-width:900px) and (orientation:landscape){
  .js .lv:not(#sentence):not(#line){display:flex;align-items:center;padding-top:calc(var(--vh)*.06)}
  .js .lv .dv-tx{position:relative;top:auto!important;transform:none;flex:none}
 }
-@media((max-width:899px) or (height > width)) and (max-height:730px){
+@media((max-width:899px) or (orientation:portrait)) and (max-height:730px){
  .js #hashirai .dv-tx{max-height:calc(var(--vh)*.61)}
  #ledger #entries{max-height:calc(var(--vh)*.25);overflow:auto}
  #integrity{font-weight:700}
 }
-@media(min-width:900px) and (width >= height){
+@media(min-width:900px) and (orientation:landscape){
  .js .dv-fix button{min-height:42px}
  .js .dv-row button{min-height:44px}
 }
 @media(min-width:1201px){
  .js .dv-fix button{min-height:64px}
 }
-@media(min-width:900px) and (width >= height) and (max-height:800px){
+@media(min-width:900px) and (orientation:landscape) and (max-height:800px){
  .js .dv-fix button{min-height:36px}
 }
-@media((max-width:899px) or (height > width)){.js .dv-row button{min-height:36px}}
+@media((max-width:899px) or (orientation:portrait)){.js .dv-row button{min-height:36px}}
 .grow a{white-space:nowrap;justify-content:center;padding-inline:12px;font-size:clamp(22px,2.8vw,42px)}
 #ledger #entries code{font-size:13px}
 #dive .dv-era header{background:var(--hg)}
-@media(min-width:900px) and (width >= height){
+@media(min-width:900px) and (orientation:landscape){
  .js .lv:not(#sentence):not(#line){padding:84px 0 16px}
  .js .lv .dv-tx{max-height:calc(var(--vh) - 100px)}
  .js #hashirai .dv-tx{width:calc(var(--vw)*.325)}
 }
-@media(min-width:900px) and (width >= height) and (max-height:820px){
+@media(min-width:900px) and (orientation:landscape) and (max-height:820px){
  .js #hashirai h2{font-size:30px}
  .js #hashirai .dv-tx p{font-size:15px;margin-top:8px;line-height:1.25}
  #ledger{font-size:14px;margin-top:6px}
@@ -310,7 +310,7 @@ html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
 .dv-start #hint:after{animation:inward 1.75s infinite}
 #hint.dv-end{padding-left:0}#hint.dv-end:before,#hint.dv-end:after{display:none}
 @media(prefers-reduced-motion:reduce){.dv-start #hint:after{animation:none}}
-@media(min-width:900px) and (width >= height){
+@media(min-width:900px) and (orientation:landscape){
  .dv-era .dv-view:after{content:"";pointer-events:none;position:absolute;left:39%;top:0;bottom:0;border-left:2px solid var(--hc)}
 }
 #total{color:#ffda29;font-variant-numeric:tabular-nums}
@@ -321,7 +321,7 @@ html:not(.js) #total{color:inherit}
 #skills button[aria-pressed=true]{text-decoration:underline}
 #matches{font-size:14px;min-height:2.8em;margin-top:6px}
 html:not(.js) #skills,html:not(.js) #matches{display:none}
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  #skills{margin-top:8px;gap:4px}
  #skills button{font-size:13px;padding:5px}
  .js #alchemy .dv-tx p{font-size:14px;line-height:1.25}
@@ -368,7 +368,7 @@ html:not(.js) #skills,html:not(.js) #matches{display:none}
 .app #ring b{position:relative;z-index:2;width:27px;text-align:center;color:#111216;font:800 11px/1 HostS,sans-serif}
 .js #reasons{min-height:10em}
 html:not(.js) #steps,html:not(.js) #threads,html:not(.js) #machine{display:none}
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js #diskStory{height:auto}
  .js #diskStory .story{position:static}
  .js #diskStory .story>div:first-child{height:calc(var(--vh)*2.1)}
@@ -382,7 +382,7 @@ html:not(.js) #steps,html:not(.js) #threads,html:not(.js) #machine{display:none}
 #steps button{flex:1 1 40%}
 #confirmDisk{min-width:64px}
 .story .mag,.story .mag img{height:auto;aspect-ratio:16/10}
-@media(max-height:740px) and (min-width:900px) and (width >= height){
+@media(max-height:740px) and (min-width:900px) and (orientation:landscape){
  .js #diskStory .story{top:12px}
  #diskStory .mag{max-height:calc(var(--vh)*.69)}
 }
@@ -391,7 +391,7 @@ html:not(.js) #steps,html:not(.js) #threads,html:not(.js) #machine{display:none}
 #tower .count{font:600 16px JbmS,monospace}
 #tower #total{font:800 30px HostS,sans-serif;font-variant-numeric:tabular-nums}
 html:not(.js) .count{display:none}
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js #tower .dv-tx p{margin-top:6px;font-size:14px;line-height:1.25}
  #tower #total{font-size:22px}
 }
@@ -422,12 +422,12 @@ html:not(.js) .count{display:none}
 .dv-sheet button{display:block;margin-left:auto}
 .dv-sheet .dv-grid a{min-height:44px;font-size:15px}
 html:has(.dv-sheet[open]){overflow:hidden}
-@media(min-width:900px) and (width >= height){
+@media(min-width:900px) and (orientation:landscape){
  .js #tower .dv-tx{width:calc(var(--vw)*.346);max-width:480px;font-size:clamp(14px,1.16vw,17px);line-height:1.34}
  .js #tower h2{font-size:clamp(30px,3vw,48px)}
  .js #tower p{margin-top:10px}
 }
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  #tower .dv-studies{display:none}
  .dv-studies-open{display:inline-block;margin-top:6px}
  #tower .count{display:inline-block;margin-right:14px}
@@ -478,12 +478,12 @@ html:not(.js) #cases .cs li:first-child:before{content:"40+";position:absolute;r
 .wr+p{margin-top:28px}
 [data-theme=dark] :is(#choices,#cable) button{background:var(--ink);color:var(--bg)}
 
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js .dv-tx0{padding-top:calc(var(--header-height) + 8px)}
  .js #hashirai .dv-tx{top:calc(var(--header-height) + 6px)}
  .js .lv .dv-tx,.js #function .dv-tx{top:calc(var(--header-height) + 6px)}
 }
-@media(min-width:600px) and (height > width){
+@media(min-width:600px) and (orientation:portrait){
  .js #scrub{top:max(12px,calc(50svh - 280px));min-height:560px;display:flex;flex-direction:column;justify-content:center}
  .js #people .dv-tx{max-height:49svh}
 }
@@ -493,19 +493,19 @@ html:not(.js) #cases .cs li:first-child:before{content:"40+";position:absolute;r
 }
 
 /* Products and Experience jump inside this page; they show where the row has room. */
-@media(max-width:1179px),(height > width){.site-head nav .wide{display:none}}
+@media(max-width:1179px),(orientation:portrait){.site-head nav .wide{display:none}}
 /* The scenes' text starts on the page edge, under the name in the header. */
-@media(min-width:900px) and (width >= height){
+@media(min-width:900px) and (orientation:landscape){
  .js .dv-tx,.js .dv-tx0{left:0;padding-left:var(--page-edge)}
  .js .dv-tx{max-width:calc(430px + var(--page-edge));width:calc(var(--vw)*.32 + 48px)}
  .js #function .dv-tx{width:calc(var(--vw)*.255 + 48px)}
  .js #hashirai .dv-tx{width:calc(var(--vw)*.325 + 48px)}
  .js #tower .dv-tx{width:calc(var(--vw)*.346 + 48px);max-width:520px}
 }
-@media(min-width:900px) and (width >= height) and (max-width:1200px){
+@media(min-width:900px) and (orientation:landscape) and (max-width:1200px){
  .js .dv-tx,.js #hashirai .dv-tx,.js #tower .dv-tx{width:calc(var(--vw)*.33 + 24px)}
  .js #function .dv-tx{width:calc(var(--vw)*.28 + 24px)}
 }
-@media((max-width:899px) or (height > width)){
+@media((max-width:899px) or (orientation:portrait)){
  .js .lv .dv-tx,.js .dv-tx0,.js #function .dv-tx{left:0;width:var(--vw);max-width:none;padding-inline:var(--page-edge)}
 }
