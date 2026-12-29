@@ -1,5 +1,9 @@
 # Memory
 
+## Newsletter
+
+The Brief uses single opt-in with a welcome email. There is no confirmation link or separate confirmation page. The prior page described weekly delivery and linked to Writing without listing past articles.
+
 ## Resources
 
 Reading is open. Email is for PDF delivery only, with separate newsletter consent. The provider comparison describes one workload. Check with the author before updating any figures.
