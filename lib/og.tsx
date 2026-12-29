@@ -13,7 +13,13 @@ export function poster(title: string, label: string) {
         <div style={{ width: 32, height: 32, background: '#193fff', marginRight: 18 }}/>Neel Banker
       </div>
       <div style={{ fontSize: title.length > 60 ? 64 : 80, lineHeight: 1.04, letterSpacing: '-0.035em' }}>{title}</div>
-      <div style={{ display: 'flex', background: '#ffda29', alignSelf: 'flex-start', padding: '12px 22px', fontSize: 32 }}>{label}</div>
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', background: '#ffda29', padding: '12px 22px', fontSize: 32 }}>{label}</div>
+        <div style={{ display: 'flex' }}>
+          {['#193fff', '#ff5436', '#71f3c0', '#f5b5ec'].map(color =>
+            <div key={color} style={{ width: 66, height: 66, background: color, marginLeft: 10 }}/>)}
+        </div>
+      </div>
     </div>,
     { ...OG_SIZE, fonts: [{ name: 'Host', data, weight: 800 }] },
   )
