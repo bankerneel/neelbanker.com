@@ -24,8 +24,8 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {excerpt:description,date:publishedTime}=article
   const title=article.seoTitle ?? article.title
   const url='/writing/'+slug
-  return {title,description,alternates:{canonical:url},twitter:{card:'summary_large_image' as const,title,description,images:[url+'/opengraph-image']},
-    openGraph:{type:'article',title,description,publishedTime,url,images:[url+'/opengraph-image']}}
+  return {title,description,alternates:{canonical:url},twitter:{card:'summary_large_image' as const,title,description,images:[url+'/share.png']},
+    openGraph:{type:'article',title,description,publishedTime,url,images:[url+'/share.png']}}
 }
 
 const init=`(()=>{const z=location.hash?'full':new URLSearchParams(location.search).get('zoom')
@@ -50,7 +50,7 @@ export default async function Article({params}:Props){
     description:article.excerpt, datePublished:article.date,
     author:{'@type':'Person',name:'Neel Banker',url:'https://neelbanker.com/about'},
     url:'https://neelbanker.com/writing/'+slug,
-    image:'https://neelbanker.com/writing/'+slug+'/opengraph-image',
+    image:'https://neelbanker.com/writing/'+slug+'/share.png',
   }
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,'\\u003c')}}/>
