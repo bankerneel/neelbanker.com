@@ -150,7 +150,7 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js:where(.low750) .dv-num b{font-size:20px}
  .js:where(.low750) .dv-tx strong{margin-bottom:3px;font-size:13px}
  .js:where(.low750) .dv-fix button{padding:2px}
- .js:where(.low750) .dv-sl input{height:22px}
+ .js:where(.low750) .dv-sl input{height:32px}
  .js:where(.low750) #code{max-height:calc(var(--vh) - 326px)}
  .js:where(.low750) .dv-ck,.js:where(.low750) form label{font-size:13px}
  .js:where(.low750) .dv-q2{top:49%}

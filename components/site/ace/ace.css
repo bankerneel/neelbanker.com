@@ -82,7 +82,7 @@
     html.js #ace .ac-still{width:min(21svh,50%)}
   }
 }
-#ace-track.ac-pin{height:calc(var(--screens)*100vh);height:calc(var(--screens)*100svh)}
+#ace-track.ac-pin{background:var(--below);height:calc(var(--screens)*100vh);height:calc(var(--screens)*100svh)}
 .ac-pin .ac-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:var(--ground);color:var(--letter)}
 .ac-pin .ac-wipe,.ac-pin .ac-table,.ac-camera,.ac-shades{display:block;position:absolute;inset:0;pointer-events:none}
 .ac-wipe i{position:absolute;top:0;height:100%;background:var(--next)}

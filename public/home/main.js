@@ -256,7 +256,7 @@
      s.loupe = loupe && !s.city && s.shown < 3 && (s.t < .05 || s.t > .97) ? loupe : null;
     var mats=world.frame(g2,dpr,s,th); G=world.themes;
     panels.forEach(function (p) {
-      var i=+p.dataset.l, m=mats[i>=5?5:i], k=m?m[0]:0, show=i===s.shown && k>.72 && k<1.18 && !(s.out&&i===1);
+      var i=+p.dataset.l, m=mats[i>=5?5:i], k=m?m[0]:0, /* words wait until their own ground is solid */ show=i===s.shown && k>(i>1&&i<5?.82:.72) && k<1.18 && !(s.out&&i===1);
       if(!show && p.contains(document.activeElement))document.activeElement.blur();
       p.style.visibility = show ? 'visible' : 'hidden'; if (show) p.style.transform = 'matrix(' + m.map(function (v) { return +v.toFixed(5); }).join(',') + ')';
       var act = show; if (p._act !== act) { p._act = act; p.classList.toggle('dv-live', act); if ('inert' in p) p.inert = !act; }
