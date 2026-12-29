@@ -32,7 +32,13 @@
     var keep = lv.style.transform; lv.style.transform = 'none'; var a = el.getBoundingClientRect(), b = lv.getBoundingClientRect(); lv.style.transform = keep;
     return a.width ? { x: a.left - b.left, y: a.top - b.top, w: a.width } : null;
   }
-  var world = window.ZoomWorld(measure);
+  /* where a scene's words start and end, so the picture can keep clear of them */
+  function edges(selector){
+    var el=$(selector),lv=el&&el.closest('.lv');if(!lv||!el.offsetHeight)return null;
+    var keep=lv.style.transform;lv.style.transform='none';var a=el.getBoundingClientRect(),b=lv.getBoundingClientRect();lv.style.transform=keep;
+    return {top:a.top-b.top,bottom:a.bottom-b.top};
+  }
+  var world = window.ZoomWorld(measure,edges);
 
   function stateAt(d) {
     var k = 0; while (k < SEG.length - 1 && d >= AT[SEG[k][0]][1]) k++; var id = SEG[k][0], p = clamp((d - AT[id][0]) / SEG[k][1], 0, 1);
@@ -255,7 +261,8 @@
       p.style.visibility = show ? 'visible' : 'hidden'; if (show) p.style.transform = 'matrix(' + m.map(function (v) { return +v.toFixed(5); }).join(',') + ')';
       var act = show; if (p._act !== act) { p._act = act; p.classList.toggle('dv-live', act); if ('inert' in p) p.inert = !act; }
     });
-    var level=s.shown>=9?1:s.shown>=5?5:s.shown;
+    /* the menu keeps the old scene's colour until the next one has reached it */
+    var level=s.shown>=9?1:s.shown>=5?5:s.id[0]==='z'?s.level+(s.t>.88?1:0):s.shown;
     stage.style.setProperty('--hc',s.fore||G[th].t[level]);stage.style.setProperty('--hg',s.ground||G[th].g[level]);
     stage.classList.toggle('dv-era',!!s.ground);
     stage.classList.toggle('dv-wipe',!!s.ground&&s.wipe<1);
@@ -280,7 +287,7 @@
     var old=D, preserve=W && D>0 && D<TOTAL, small=screenHeight('svh'), full=Math.max(small,screenHeight('lvh'));
     var key=[root.clientWidth,window.innerWidth,small,full,window.devicePixelRatio].join();
     if(quiet===true&&key===frameKey){onscroll();wake();return;}
-    frameKey=key;bleed=full-small;stage.style.height=full+'px';root.style.setProperty('--bleed',bleed+'px');
+    frameKey=key;bleed=full-small;[750,730,650].forEach(function(n){root.classList.toggle('low'+n,small<=n);});stage.style.height=full+'px';root.style.setProperty('--bleed',bleed+'px');
     var strip = $('.dv-strip'); phone = window.innerWidth < 900 || matchMedia('(orientation:portrait)').matches; W = (root.clientWidth || window.innerWidth) - (phone ? 0 : (strip && strip.offsetWidth) || 150); H = small - (phone ? (strip && strip.offsetHeight) || 62 : 0); dpr = Math.min(2, window.devicePixelRatio || 1,4096/W,4096/(H+bleed),Math.sqrt(15000000/(W*(H+bleed))));
     openStudies.hidden=!phone;
     ruler.setAttribute('aria-orientation',phone?'horizontal':'vertical');root.style.setProperty('--vw', W + 'px'); root.style.setProperty('--vh', H + 'px'); cv.width = Math.round(W * dpr); cv.height = Math.round((H + bleed) * dpr); cv.style.width = W + 'px'; cv.style.height = H + bleed + 'px'; world.layout(W, H, phone, bleed); minis.forEach(function (m) { m.size(); }); if(preserve && dive.offsetHeight)window.scrollTo(0,toY(old));onscroll(); wake();

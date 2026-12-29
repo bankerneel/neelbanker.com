@@ -8,6 +8,8 @@
 .lv{padding:64px 6vw}.lv .dv-tx,.lv .dv-tx0{max-width:760px}.lv p{margin-top:18px}.lv h1{font-size:clamp(44px,8vw,110px);font-weight:800}.lv h2{font-size:clamp(34px,5vw,60px)}.dv-stop{display:inline-block;width:.17em;height:.17em;margin-left:.05em}.dv-door{display:none}#tag,.dv-strip,canvas#world{display:none}
 html:not(.js) .dv-stop{background:var(--acc)}html:not(.js) .dv-code{overflow:auto}html:not(.js) .dv-q2,html:not(.js) form,html:not(.js) .dv-sl,html:not(.js) .dv-hint{display:none}
 .dv-ln,pre code{display:block}
+/* .low750, .low730 and .low650 are set by main.js from the height with the browser bar showing, so nothing
+   jumps when a phone hides its bar. */
 /* ---- the dive ---- */
 .js .dv-stage{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--hg,var(--bg));--hc:var(--ink)}
 .js canvas#world{display:block;position:absolute;left:0;top:0;cursor:crosshair}
@@ -139,20 +141,20 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js .dv-q2{top:52%}
  .js .dv-say{bottom:4%}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:750px){
- .js .dv-tx,.js #function .dv-tx{top:52px}
- .js .dv-tx h2,.js #function .dv-tx h2,.js #people .dv-tx h2,.js .dv-say h2{font-size:23px}
- .js .lv .dv-tx p,.js #people .dv-tx p,.js .dv-say p,.js #function p{font-size:13px;line-height:1.18;margin-top:4px}
- .js .dv-lead p,.js .dv-lead p:first-child{font-size:13px;margin-top:5px}
- .btn{font-size:14px;padding:7px 12px}
- .js .dv-num b{font-size:20px}
- .js .dv-tx strong{margin-bottom:3px;font-size:13px}
- .js .dv-fix button{padding:2px}
- .js .dv-sl input{height:22px}
- .js #code{max-height:calc(var(--vh) - 326px)}
- .js .dv-ck,.js form label{font-size:13px}
- .js .dv-q2{top:49%}
- .js #system .dv-d{display:none}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low750) .dv-tx,.js:where(.low750) #function .dv-tx{top:52px}
+ .js:where(.low750) .dv-tx h2,.js:where(.low750) #function .dv-tx h2,.js:where(.low750) #people .dv-tx h2,.js:where(.low750) .dv-say h2{font-size:23px}
+ .js:where(.low750) .lv .dv-tx p,.js:where(.low750) #people .dv-tx p,.js:where(.low750) .dv-say p,.js:where(.low750) #function p{font-size:13px;line-height:1.18;margin-top:4px}
+ .js:where(.low750) .dv-lead p,.js:where(.low750) .dv-lead p:first-child{font-size:13px;margin-top:5px}
+ :where(.low750) .btn{font-size:14px;padding:7px 12px}
+ .js:where(.low750) .dv-num b{font-size:20px}
+ .js:where(.low750) .dv-tx strong{margin-bottom:3px;font-size:13px}
+ .js:where(.low750) .dv-fix button{padding:2px}
+ .js:where(.low750) .dv-sl input{height:22px}
+ .js:where(.low750) #code{max-height:calc(var(--vh) - 326px)}
+ .js:where(.low750) .dv-ck,.js:where(.low750) form label{font-size:13px}
+ .js:where(.low750) .dv-q2{top:49%}
+ .js:where(.low750) #system .dv-d{display:none}
 }
 @media((max-width:899px) or (orientation:portrait)){
  .js .dv-strip{padding-inline:32px}
@@ -165,11 +167,11 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js .dv-strip{padding-inline:24px}
  #ruler button{width:52px;margin-left:-26px}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:650px){
- .js .dv-say h2{font-size:21px}
- .js .dv-say{bottom:2%}
- .js .dv-tx h2{font-size:22px}
- .js .dv-fix button{font-size:13px;line-height:1}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low650) .dv-say h2{font-size:21px}
+ .js:where(.low650) .dv-say{bottom:2%}
+ .js:where(.low650) .dv-tx h2{font-size:22px}
+ .js:where(.low650) .dv-fix button{font-size:13px;line-height:1}
 }
 
 #ruler i{position:absolute;left:0;width:12px;height:1.5px;background:var(--ink);pointer-events:none}
@@ -223,7 +225,9 @@ html:not(.js) #watch,html:not(.js) #theme{display:none}
  .js #hashirai .dv-tx{top:54px;max-height:calc(var(--vh)*.55);overflow:auto}
  .js #code{max-height:calc(var(--vh)*.44)}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:750px){.js #code{max-height:calc(var(--vh) - 348px)}}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low750) #code{max-height:calc(var(--vh) - 348px)}
+}
 @media(min-width:900px) and (orientation:landscape){.js .dv-tx{max-height:calc(var(--vh) - 110px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){.dv-start .dv-stop:before,.dv-start .dv-stop:after{animation:none}}
 html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
@@ -254,8 +258,8 @@ html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
  .js #people .dv-tx{max-height:calc(var(--vh)*.47)}
  .js #idle{max-width:96%;font-size:13px;white-space:normal;text-align:center;width:max-content}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:750px){
- .js #function .dv-tx{max-height:259px}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low750) #function .dv-tx{max-height:259px}
 }
 @media(prefers-reduced-motion:reduce){.dv-nudge #world,.dv-nudge #thumb:after{animation:none}}
 @media((max-width:899px) or (orientation:portrait)){
@@ -271,10 +275,10 @@ html:not(.js) #ledger,html:not(.js) :is(#choices,#cable){display:none}
  .js .lv:not(#sentence):not(#line){display:flex;align-items:center;padding-top:calc(var(--vh)*.06)}
  .js .lv .dv-tx{position:relative;top:auto!important;transform:none;flex:none}
 }
-@media((max-width:899px) or (orientation:portrait)) and (max-height:730px){
- .js #hashirai .dv-tx{max-height:calc(var(--vh)*.61)}
- #ledger #entries{max-height:calc(var(--vh)*.25);overflow:auto}
- #integrity{font-weight:700}
+@media((max-width:899px) or (orientation:portrait)){
+ .js:where(.low730) #hashirai .dv-tx{max-height:calc(var(--vh)*.61)}
+ :where(.low730) #ledger #entries{max-height:calc(var(--vh)*.25);overflow:auto}
+ :where(.low730) #integrity{font-weight:700}
 }
 @media(min-width:900px) and (orientation:landscape){
  .js .dv-fix button{min-height:42px}

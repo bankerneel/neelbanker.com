@@ -20,7 +20,7 @@
     return {link:a,kind:a.parentNode.dataset.kind,n:a.querySelector('b').textContent,line:a.querySelector('span').textContent};
   });
   var ID={hashirai:0,alchemy:1,solu:2,own:3,decision:4,reason:5,record:6,atlas:7,ember:8,herald:9,enclave:10,beacon:11,doc:12,keystone:13,sentinel:14,tokens:15,clean:16};
-  function World(measure) {
+  function World(measure, edges) {
     var city,failed=false,needsSize=true, cached=null, lastStudy,lastGate,lastSkill,lastVersion,lastC,lastAngle,lastTilt,lastDark,lastN,lastF1,lastF2,lastF3;
     var W = 1290, H = 900, bleed = 0, phone = false, tablet = false, geo = null, theme = THEMES.light, dark = false, ctx = null, dpr = 1;
 
@@ -35,6 +35,13 @@
         var top = Math.min(280, H * .34);
         art = { x: W * .06, y: top, w: W * .88, h: H - top - 16 };
       }
+      // Words come first. The picture takes what is left below them.
+      function below(a, words) {
+        var e = phone && edges(words);if (!e) return a;
+        var y = Math.max(a.y, e.bottom + 10);return { x: a.x, y: y, w: a.w, h: a.y + a.h - y };
+      }
+      var steps = below(art, '#system .dv-tx');
+      art = below(art, '#work .dv-tx');
       var S = Math.min(art.w, art.h), mx = art.x + (art.w - S) / 2, my = art.y + (art.h - S) / 2;
       geo = { art: art, map: { x: mx, y: my, s: S }, tiles: tiles(mx, my, S) };
       geo.ccs = geo_ccs; geo.solu = geo_solu;
@@ -44,7 +51,9 @@
       var cw = W > H ? side * W / H : side; geo.c0 = { x: geo.stop.cx - cw / 2, y: geo.stop.cy - cw * H / W / 2, w: cw };
       var t = geo.ccs, iw = Math.min(t.w * .86, t.w * .74 * W / H); geo.c1 = { x: t.x + (t.w - iw) / 2, y: t.y + t.w * .97 - iw * H / W, w: iw, z: t.z1 };
       var s = geo.solu, sw = Math.min(s.w * .9, s.w * .8 * W / H); geo.cOut = { x: s.x + (s.w - sw) / 2, y: s.y + s.w * .96 - sw * H / W, w: sw };
-      geo.flow = flow(art);
+      geo.flow = flow(steps);
+      var head = phone && edges('#sentence h1'), lead = phone && edges('.dv-lead');
+      geo.lens = head && lead ? { top: head.bottom + 18, bottom: lead.top - 12 } : null;
       var d = measure('door') || { x: W * .74, y: H * .5, w: 44 }; geo.c3 = { x: d.x, y: d.y, w: d.w };
       geo.c2 = { x: geo.flow.door.x, y: geo.flow.door.y, w: geo.flow.door.w };
       /* the giant yes: JetBrains Mono, advance .6em, five characters with the quotes. The eye of the e is known from the font. */
@@ -651,7 +660,7 @@ view.lift=-(phone?Math.max(0,h-w*.84)*.28:h*.05)*full;
       return st.mats;
     }
     function lens(m, st) { /* the enlarged look into the full stop, folds back into it when the zoom starts */
-      var v = ease(st.lens), s = phone ? Math.min(W - 32,Math.max(236,H*.32)) : Math.min(W * .30, H * .42), X = phone ? (W - s) / 2 : W * .93 - s, Y = phone ? H * .36 : H * .90 - s, st0 = geo.stop, r = m[0], sx = r * (st0.cx - st0.side / 2) + m[4], sy = r * (st0.cy - st0.side / 2) + m[5], ss = r * st0.side;
+      var v = ease(st.lens), s = phone ? Math.min(W - 32,Math.max(236,H*.32),geo.lens ? Math.max(120,geo.lens.bottom-geo.lens.top) : W) : Math.min(W * .30, H * .42), X = phone ? (W - s) / 2 : W * .93 - s, Y = phone ? (geo.lens ? clamp(H*.36,geo.lens.top,Math.max(geo.lens.top,geo.lens.bottom-s)) : H * .36) : H * .90 - s, st0 = geo.stop, r = m[0], sx = r * (st0.cx - st0.side / 2) + m[4], sy = r * (st0.cy - st0.side / 2) + m[5], ss = r * st0.side;
       var x = lerp(sx, X, v), y = lerp(sy, Y, v), w = lerp(ss, s, v); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = dark ? 'rgba(127,149,255,.16)' : '#e4ebff'; ctx.strokeStyle = dark ? '#7f95ff' : C.blue; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(sx, sy + ss); ctx.lineTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(sx + ss, sy + ss); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, w); ctx.clip(); var k = w / (geo.map.s * 1.03), mm = T(x + w / 2 - (geo.map.x + geo.map.s / 2) * k, y + w / 2 - (geo.map.y + geo.map.s / 2) * k, k), keep = st.mats, tl = st.tilt; st.mats = {}; st.tilt = { a: 0 }; M(mm); box(theme.g[1], -W, -H, W * 3, H * 3); drawMap(mm, st);  st.mats = keep; st.tilt = tl; ctx.restore();
