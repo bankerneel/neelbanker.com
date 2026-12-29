@@ -163,6 +163,8 @@
 .fan a:focus-visible{outline:none}
 .fan a:focus-visible :is(.face,.reverse){outline:3px solid currentColor;outline-offset:-7px}
 @media(min-width:900px){
+  /* Room for the lowest corners of the outer, tilted cards. */
+  #move{padding-bottom:max(34px,3vw)}
   .fan{height:calc(max(334px,26vw) + 6vw)}
   .fan li{position:absolute;left:var(--left);width:var(--slot);inset-block:0}
   .fan a{height:100%;position:relative;transform-style:preserve-3d}

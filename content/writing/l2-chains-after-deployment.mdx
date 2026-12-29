@@ -62,7 +62,7 @@ Many L2 applications need price feeds: DEXes, lending protocols, any protocol wi
 Your options:
 1. **Build a custom oracle**: relay prices from a trusted off-chain source. You’re back to the oracle trust problem.
 2. **Wait for Chainlink**: Chainlink does deploy to production L2s once they see sufficient activity. This is the best long-term answer, but may not be available at launch.
-3. **Use cross-chain prices via the bridge**: bridge Chainlink price data from L1. Adds latency (the L2 gets L1 prices that are 1-2 blocks old) but inherits Chainlink’s security model.
+3. **Use cross-chain prices via the bridge**: bridge Chainlink price data from L1. Adds latency (the L2 gets L1 prices that are 1 to 2 blocks old) but inherits Chainlink’s security model.
 
 On the chain I worked on, we used a custom oracle with a signed price feed from two independent price providers. Prices are considered valid only if both providers agree within a threshold. It’s not as good as Chainlink but it’s better than a single price source.
 

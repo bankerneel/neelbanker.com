@@ -19,7 +19,10 @@
 .rm-description{font-size:clamp(24px,2.7vw,42px);line-height:1.12;margin:24px 0 20px;font-weight:700;letter-spacing:-.035em}
 .rm-facts,.rm-stack{display:flex;gap:8px;flex-wrap:wrap}
 .rm-facts{border-block:2px solid;padding:14px 0;margin:28px 0 16px;font-weight:700;font-size:16px}
-.rm-facts li+li{padding-left:10px;border-left:2px solid}
+/* Each rule sits before its item and is cut off at the start of a row. */
+.rm-facts{overflow:hidden;gap:8px 18px}
+.rm-facts li{position:relative}
+.rm-facts li:before{content:"";position:absolute;left:-10px;top:0;bottom:0;border-left:2px solid}
 .rm-stack li{background:var(--ct-paper);font:600 14px/1.2 JbmS,monospace;border:1px solid;padding:6px 9px}
 .rm-title .btn{margin:24px 12px 0 0}
 .rm-sign,.rm-directory{transform-origin:bottom;position:relative;width:100%;max-width:490px;justify-self:center}

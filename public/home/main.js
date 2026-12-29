@@ -223,7 +223,7 @@
       s.ground=colors[era];s.before=colors[era-1]||world.themes[th].g[5];s.fore=era>=3&&!dark?'#101116':'#ffffff';
       s.wipe=calm.matches?1:ease(seg(s.p,0,.19));
       if(phone&&s.career>4.73&&s.career<6.23){
-        var bottom=54+($('#hashirai .dv-tx').offsetHeight||H*.47);
+        var words=$('#hashirai .dv-tx'),bottom=words.offsetHeight?words.offsetTop+words.offsetHeight:54+H*.47;
         s.ledgerBottom=lerp(H*(H<680?.44:.32),bottom+4,ease(seg(s.career,4.73,5))*(1-ease(seg(s.career,6,6.23))));
       }
     }
