@@ -13,7 +13,7 @@ html:not(.js) .dv-stop{background:var(--acc)}html:not(.js) .dv-code{overflow:aut
 .js canvas#world{display:block;position:absolute;left:0;top:0;cursor:crosshair}
 .js .dv-view{position:absolute;left:0;top:0;width:var(--vw);height:var(--vh);overflow:hidden}
 .js .lv{position:absolute;left:0;top:0;width:var(--vw);height:var(--vh);padding:0;transform-origin:0 0;visibility:hidden;pointer-events:none}.js .lv.dv-live a,.js .lv.dv-live button,.js .lv.dv-live input,.js .lv.dv-live label,.js .lv.dv-live p,.js .lv.dv-live h1,.js .lv.dv-live h2,.js .lv.dv-live pre{pointer-events:auto}
-.js header{position:absolute;z-index:8;left:0;top:0;width:100%;color:var(--hc);background:var(--hg);pointer-events:none}.js header a{pointer-events:auto}
+.js header{position:absolute;z-index:5;left:0;top:0;width:var(--vw);color:var(--hc);pointer-events:none}.js header a{pointer-events:auto}
 #sentence{color:#101116}#work{color:#101116}#system{color:#101116}#function{color:#fff}#line{color:#fff}#people{color:#101116}
 [data-theme=dark] #sentence{color:#f5f4ee}[data-theme=dark] #work{color:#ffe98a}[data-theme=dark] #system{color:#ffcabd}[data-theme=dark] #function{color:#d9fff0}[data-theme=dark] #line{color:#fff}[data-theme=dark] #people{color:#fbdcf7}
 html:not(.js) .lv{color:inherit!important}
@@ -478,7 +478,7 @@ html:not(.js) #cases .cs li:first-child:before{content:"40+";position:absolute;r
 .wr+p{margin-top:28px}
 [data-theme=dark] :is(#choices,#cable) button{background:var(--ink);color:var(--bg)}
 
-@media(max-width:640px){
+@media((max-width:899px) or (height > width)){
  .js .dv-tx0{padding-top:calc(var(--header-height) + 8px)}
  .js #hashirai .dv-tx{top:calc(var(--header-height) + 6px)}
  .js .lv .dv-tx,.js #function .dv-tx{top:calc(var(--header-height) + 6px)}
@@ -494,3 +494,18 @@ html:not(.js) #cases .cs li:first-child:before{content:"40+";position:absolute;r
 
 /* Products and Experience jump inside this page; they show where the row has room. */
 @media(max-width:1179px),(height > width){.site-head nav .wide{display:none}}
+/* The scenes' text starts on the page edge, under the name in the header. */
+@media(min-width:900px) and (width >= height){
+ .js .dv-tx,.js .dv-tx0{left:0;padding-left:var(--page-edge)}
+ .js .dv-tx{max-width:calc(430px + var(--page-edge));width:calc(var(--vw)*.32 + 48px)}
+ .js #function .dv-tx{width:calc(var(--vw)*.255 + 48px)}
+ .js #hashirai .dv-tx{width:calc(var(--vw)*.325 + 48px)}
+ .js #tower .dv-tx{width:calc(var(--vw)*.346 + 48px);max-width:520px}
+}
+@media(min-width:900px) and (width >= height) and (max-width:1200px){
+ .js .dv-tx,.js #hashirai .dv-tx,.js #tower .dv-tx{width:calc(var(--vw)*.33 + 24px)}
+ .js #function .dv-tx{width:calc(var(--vw)*.28 + 24px)}
+}
+@media((max-width:899px) or (height > width)){
+ .js .lv .dv-tx,.js .dv-tx0,.js #function .dv-tx{left:0;width:var(--vw);max-width:none;padding-inline:var(--page-edge)}
+}

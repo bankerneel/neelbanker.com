@@ -19,7 +19,7 @@ h1,h2,h3,p,ul,ol,pre{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{letter-sp
 .site-head nav{display:flex;gap:28px;margin-left:auto}
 .site-head a{text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap;text-underline-offset:6px}
 .site-head a:hover,.site-head a:focus-visible,.site-head a[aria-current]{text-decoration:underline;text-decoration-thickness:4px}
-.site-head .site-me{font-size:21px;letter-spacing:-.03em}
+.site-head .site-me{font-size:21px;letter-spacing:-.03em}.site-head .site-me[aria-current]:not(:hover,:focus-visible){text-decoration:none}
 /* The theme button is one more word in the header: same type as the links, and it scrolls away with them. */
 #theme{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;background:none;color:inherit;font:700 16px/1.2 HostS,sans-serif;cursor:pointer;pointer-events:auto}
 #theme i{flex:none;width:.85em;height:.85em;border-radius:50%;box-shadow:inset .28em -.18em 0 0 currentColor;transition:transform .35s cubic-bezier(.7,0,.3,1)}
@@ -49,7 +49,7 @@ html[data-flip]::view-transition-new(root){animation-name:page-in;animation-dela
 @keyframes page-out{to{transform:perspective(1800px) rotateY(-90deg)}}
 @keyframes page-in{from{transform:perspective(1800px) rotateY(90deg)}}
 @media screen{
-  .site-head a,footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  .site-head a,footer a{display:inline-flex;align-items:center;min-height:44px}
   body>footer{margin:40px var(--page-edge);padding-bottom:16px}
 }
 @media(max-width:640px){
