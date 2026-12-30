@@ -332,7 +332,7 @@
   $('a[href="#jobs"]').onclick=function(e){if(!calm.matches){e.preventDefault();jumpToStart();}};
   $('#watch').onclick=function(){D=TOTAL;jumpToStart();};
   var timer,hideTimer,prompt=$('#idle'),attempt=0,started=false,first=$('#hint'),holding=false;
-  var next=['the city','the system','one real function','the word yes','2019, one developer','the first ten desks','2021, the team grows','two awards','40+ projects','2024, Tech Alchemy','2026, your record','my own tools','the whole city','the full stop'];
+  var next=['the city','the system','one real function','the word yes','2019, one developer','the first ten desks','2021, the team grows','two awards','40+ projects','2024, Tech Alchemy','2026, your record','my independent work','the whole city','the full stop'];
   function inUse(){ /* a field, or something reached with the keyboard; a button that was only clicked keeps focus and must not silence the hint */
     var e=document.activeElement;if(!e||e===document.body)return false;if(e.matches('input'))return true;
     try{return e.matches(':focus-visible');}catch{return false;}

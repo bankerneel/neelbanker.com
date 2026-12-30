@@ -15,7 +15,7 @@
 [data-theme=dark] :is(.ct-city,.rm-house) [data-company],[data-theme=dark] .rm-house {
   --wall:#272e40; --rim:#a6b0c8
 }
-:is(.ct-city,.rm-house) [data-company=personal],.rm-house[data-company=personal] {
+:is(.ct-city,.rm-house) :is([data-company=personal],[data-company=freelance]),.rm-house:is([data-company=personal],[data-company=freelance]) {
   --wall:var(--ct-gold); --paint:#101116; --district:var(--ct-right)
 }
 :is(.ct-city,.rm-house) [data-company=solulab],.rm-house[data-company=solulab] {
@@ -46,11 +46,11 @@
 #ct-options strong{width:85px}
 .ct-object{display:block;width:100%;height:auto;overflow:visible}
 :is(.ct-city,.rm-house) [data-company]{--top:#747a8c;--side:#3b4051;--edge:#101116;--post:#101116;--glass:#70f1bf;--lit:#ffe98a}
-:is(.ct-city,.rm-house) [data-company=personal]{--top:#ffeb93;--side:#b48c10;--lit:#fff}
+:is(.ct-city,.rm-house) :is([data-company=personal],[data-company=freelance]){--top:#ffeb93;--side:#b48c10;--lit:#fff}
 :is(.ct-city,.rm-house) [data-company=solulab]{--top:#5a9c8b;--side:#00342a}
 :is(.ct-city,.rm-house) [data-company=hashirai]{--top:#8197ff;--side:#1029ab}
 [data-theme=dark] :is(.ct-city,.rm-house) [data-company]{--top:#465069;--side:#191e2b;--edge:#a6b0c8;--post:#a6b0c8}
-[data-theme=dark] :is(.ct-city,.rm-house) [data-company=personal]{--top:#665a2b;--side:#221d0e;--edge:#f0d050;--post:#f0d050}
+[data-theme=dark] :is(.ct-city,.rm-house) :is([data-company=personal],[data-company=freelance]){--top:#665a2b;--side:#221d0e;--edge:#f0d050;--post:#f0d050}
 [data-theme=dark] :is(.ct-city,.rm-house) [data-company=solulab]{--top:#1f5b4c;--side:#07231c;--edge:#3f8f78;--post:#3f8f78}
 [data-theme=dark] :is(.ct-city,.rm-house) [data-company=hashirai]{--top:#5064c8;--side:#1f2d75;--edge:#8f9ee8;--post:#8f9ee8}
 
@@ -69,8 +69,8 @@
 .ct-windows{color:var(--paint);fill:currentColor}
 [data-theme=dark] .ct-windows{color:var(--ct-light)}
 [data-shape=ai] .ct-windows{color:var(--glass)}
-[data-company=personal] [data-shape=ai] .ct-windows{color:#101116}
-[data-theme=dark] [data-company=personal] [data-shape=ai] .ct-windows{color:var(--glass)}
+:is([data-company=personal],[data-company=freelance]) [data-shape=ai] .ct-windows{color:#101116}
+[data-theme=dark] :is([data-company=personal],[data-company=freelance]) [data-shape=ai] .ct-windows{color:var(--glass)}
 .ct-link{stroke:currentColor;stroke-width:3}
 .ct-slats{stroke:var(--wall);stroke-width:3;fill:none}
 .ct-pillar{fill:var(--paint);stroke:none}
@@ -100,7 +100,7 @@
 .ct-road{fill:var(--ct-road)}
 .ct-lane,.ct-plotland{stroke:var(--ct-line);stroke-width:2}
 .ct-plotland{fill:var(--ct-left)}
-.ct-plotland[data-plot=personal]{fill:var(--ct-right)}
+.ct-plotland:is([data-plot=personal],[data-plot=freelance]){fill:var(--ct-right)}
 .ct-plotland[data-plot=solulab]{fill:var(--ct-green)}
 .ct-plotland[data-plot=hashirai]{fill:#cedfff}
 [data-theme=dark] .ct-plotland[data-plot=hashirai]{fill:#151e31}
@@ -180,7 +180,7 @@
   .ct-street{display:flex;flex-direction:column}
   .ct-street h2{order:-1;padding:12px;border-block:2px solid var(--ct-line);font-size:21px}
   .ct-district{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 6px;padding:12px 4px 20px;background:var(--ct-left)}
-  .ct-district[data-plot=personal]{background:var(--ct-right)}
+  .ct-district:is([data-plot=personal],[data-plot=freelance]){background:var(--ct-right)}
   .ct-district[data-plot=solulab]{background:var(--ct-green)}
   .ct-district[data-plot=hashirai]{background:#cedfff}
   [data-theme=dark] .ct-district[data-plot=hashirai]{background:#151e31}
@@ -214,7 +214,7 @@
 .ct-camera{position:fixed;inset:0;z-index:24;overflow:clip;pointer-events:none}
 .ct-camera .ct-front{position:absolute}
 .ct-camera .ct-door text{visibility:hidden}
-[data-theme=dark] :is(.ct-city,.rm-house) [data-company=personal],[data-theme=dark] .rm-house[data-company=personal]{--wall:#3a3218;--rim:#f0d050;--paint:#f0d050}
+[data-theme=dark] :is(.ct-city,.rm-house) :is([data-company=personal],[data-company=freelance]),[data-theme=dark] .rm-house:is([data-company=personal],[data-company=freelance]){--wall:#3a3218;--rim:#f0d050;--paint:#f0d050}
 [data-theme=dark] :is(.ct-city,.rm-house) [data-company=solulab],[data-theme=dark] .rm-house[data-company=solulab]{--wall:#0d3a30;--rim:#3f8f78;--paint:#70f1bf}
 [data-theme=dark] :is(.ct-city,.rm-house) [data-company=hashirai]{--wall:#2f41a0;--rim:#7485d8}
 @media(min-width:900px){

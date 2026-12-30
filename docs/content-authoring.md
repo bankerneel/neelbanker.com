@@ -115,7 +115,7 @@ title: "Your Project Title"
 excerpt: "Short summary used on the projects page."
 stack: ["Solidity", "Node.js"]
 date: "2026-04-01"
-employer: "Tech Alchemy"   # or "SoluLab" or "Personal"
+employer: "Tech Alchemy"   # or "SoluLab", "Personal" or "Freelance"
 ---
 ```
 
@@ -146,9 +146,9 @@ The roof shows the links and the project sign. Cover fields are optional for old
   the description. Never derive the codename from the real name. The filename is the slug, and slugs are sent to the
   browser (page data and the client JS on `/projects`), so **the filename must not contain the real name either**
   (`atlas-multichain-wallet.mdx`, not the product's name).
-- **Personal:** a pseudonym product name, never the original (in the title or the filename), e.g. "CredSeal —
+- **Personal and Freelance:** a pseudonym product name, never the original (in the title or the filename), e.g. "CredSeal —
   Blockchain Credential Verification".
-- For Tech Alchemy and Personal projects, keep real names out of the excerpt and the `## Outcome` bullets too — both render on the card.
+- For Tech Alchemy, Personal and Freelance projects, keep real names out of the excerpt and the `## Outcome` bullets too — both render on the card.
 - `/resume` is exempt: it is Neel's CV and stays as written.
 
 Example:

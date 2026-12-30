@@ -46,7 +46,7 @@ The public site uses `app/(site)` and the static `public/home`. The Bazaar route
 - Content authoring instructions live in `docs/content-authoring.md` and are indexed from `docs/README.md`
 - Article slugs are filename-based and resolve under `/writing/[slug]`
 - Standalone pages and article pages include local navigation CTAs; preserve that flow when adding new pages
-- **Project naming** (Neel, 2026-09-27, revised same day): **SoluLab** projects use their real names (no NDA with SoluLab). **Tech Alchemy** projects stay `Project <Codename> — <description>`; the codename, filename/slug, excerpt and Outcome bullets must not reveal the real name (slugs ship to the browser). **Personal** projects use a pseudonym product name (`<Pseudonym> — <description>`), never the original. Unmapped projects stay codenamed. `/resume` follows the same naming rules. The group is the `employer` frontmatter (`Tech Alchemy` | `SoluLab` | `Personal`). See `docs/content-authoring.md`
+- **Project naming** (Neel, 2026-09-27, revised same day): **SoluLab** projects use their real names (no NDA with SoluLab). **Tech Alchemy** projects stay `Project <Codename> — <description>`; the codename, filename/slug, excerpt and Outcome bullets must not reveal the real name (slugs ship to the browser). **Personal** and **Freelance** projects use a pseudonym product name (`<Pseudonym> — <description>`), never the original. Unmapped projects stay codenamed. `/resume` follows the same naming rules. The group is the `employer` frontmatter (`Tech Alchemy` | `SoluLab` | `Personal` | `Freelance`). See `docs/content-authoring.md`
 
 ## Project Tracking Docs
 

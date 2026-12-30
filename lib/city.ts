@@ -7,10 +7,10 @@ export const kinds = {
   wallets: 'Wallets', chains: 'Chains', contracts: 'Contracts and tokens', ai: 'AI',
   platforms: 'Platforms', tools: 'Developer tools', leadership: 'Leadership',
 }
-export const companies = { hashirai: 'Hashirai', 'tech-alchemy': 'Tech Alchemy', solulab: 'SoluLab', personal: 'My own' }
+export const companies = { hashirai: 'Hashirai', 'tech-alchemy': 'Tech Alchemy', solulab: 'SoluLab', personal: 'My own', freelance: 'Freelance' }
 export const roles = {
   hashirai: 'Technical Architect', 'tech-alchemy': ROLE_BY_EMPLOYER['Tech Alchemy'],
-  solulab: ROLE_BY_EMPLOYER.SoluLab, personal: ROLE_BY_EMPLOYER.Personal,
+  solulab: ROLE_BY_EMPLOYER.SoluLab, personal: ROLE_BY_EMPLOYER.Personal, freelance: ROLE_BY_EMPLOYER.Freelance,
 }
 type Kind = keyof typeof kinds
 type Company = keyof typeof companies
@@ -28,8 +28,8 @@ export const stories = [
   ['Harbor','harbor-embedded-wallet',['wallets','leadership'],'A wallet inside another app, built on Fireblocks'],
   ['StayWise','staywise-hotel-recommendations',['ai'],'Finds a hotel from a sentence'],
   ['CredSeal','credseal-credential-verification',['chains','leadership'],'Checks a certificate without storing it on the chain'],
-  ['Keystone Bridge','keystone-fabric-polygon-bridge',['chains','contracts'],'Links a private chain to a public one'],
   ['Sentinel Audit','sentinel-contract-audit',['contracts','leadership'],'Four critical bugs found before launch'],
+  ['Keystone Bridge','keystone-fabric-polygon-bridge',['chains','contracts'],'Links a private chain to a public one'],
   ['Vector','vector-presale-dapps',['platforms','contracts'],'Token sales and apps around a wallet'],
   ['Orbit','orbit-presale-crm-dapps',['platforms','contracts','leadership'],'A token sale, its customer system and apps'],
   ['Pulse','pulse-move-to-earn',['contracts','platforms','leadership'],'A fitness app that rewards movement'],
@@ -55,7 +55,7 @@ export function city(): Place[] {
   const places = stories.map(([name,slug,kinds,description], i): Place => {
     const { employer, date, content, stack } = getProjectBySlug(slug)
     if (!employer) throw new Error('Missing project employer for '+slug)
-    const company = employer === 'Tech Alchemy' ? 'tech-alchemy' : employer === 'Personal' ? 'personal' : 'solulab'
+    const company = employer === 'Tech Alchemy' ? 'tech-alchemy' : employer === 'Personal' ? 'personal' : employer === 'Freelance' ? 'freelance' : 'solulab'
     const year = date.slice(0,4)
     return {
       name, slug, kinds, description, company, year, stack, sign: name, number: i+2,
