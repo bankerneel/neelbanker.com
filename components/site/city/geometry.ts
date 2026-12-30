@@ -139,6 +139,7 @@ export function ground(streets:string[]){
 
 const shares:Record<string,[number,number][]>={
   '2026':[[0,.19],[.19,.59],[.61,1]],
+  '2025':[[0,.59],[.61,.9],[.9,1]],
   other:[[0,.59],[.61,1]],
 }
 export const districtShares=(street:string,count:number):[number,number][]=>count===1?[[0,1]]:shares[street]??shares.other
@@ -164,7 +165,7 @@ export function stand(places:Place[], p:Place, at:(share:number,down:number)=>nu
     const [from,to]=districtShares(p.street,companies.length)[companies.indexOf(p.company)]
     const mates=row.filter(o=>o.company===p.company)
     // Canopy Chain shares its half of the block with a small park.
-    const slots=mates.length===1 && p.company==='personal'?2:mates.length
+    const slots=mates.length===1 && p.street==='2024'?2:mates.length
     const down=bandOf(p.street)-13
     return {x:at(from+(to-from)*(.01+.98*(mates.indexOf(p)+.5)/slots),down),up:road+13}
   }

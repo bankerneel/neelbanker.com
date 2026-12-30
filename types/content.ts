@@ -49,7 +49,7 @@ export interface ProjectLink {
   href: string
 }
 
-export type Employer = 'Tech Alchemy' | 'SoluLab' | 'Personal'
+export type Employer = 'Tech Alchemy' | 'SoluLab' | 'Personal' | 'Freelance'
 
 export interface Project extends ProjectMeta {
   content: string
