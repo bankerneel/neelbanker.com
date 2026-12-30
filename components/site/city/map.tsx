@@ -81,7 +81,7 @@ export function CityMap({places}:{places:Place[]}) {
         const line=bandOf(street)+road/2
         const heading={x:section.at(.02,line),width:street.length*14}
         const names=terrace?[]:districts.map((company,i)=>({
-          x:section.at(street==='2026'?[.105,.35,.74][i]:street==='2025'?[.15,.74,.895][i]:shares[i][0]+.15,line),width:companies[company].length*14,
+          x:section.at(street==='2026'?[.105,.35,.74][i]:street==='2025'?[.15,.675,.853][i]:shares[i][0]+.15,line),width:companies[company].length*14,
         }))
         return <section key={street} className={'ct-street'+(terrace?' ct-quarter':'')} aria-label={street} style={{'--h':section.height} as CSSProperties}>
           <Ground section={section} districts={districts} labels={[heading,...names]}/>

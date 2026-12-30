@@ -139,7 +139,7 @@ export function ground(streets:string[]){
 
 const shares:Record<string,[number,number][]>={
   '2026':[[0,.19],[.19,.59],[.61,1]],
-  '2025':[[0,.59],[.61,.9],[.9,1]],
+  '2025':[[0,.59],[.61,.805],[.805,1]],
   other:[[0,.59],[.61,1]],
 }
 export const districtShares=(street:string,count:number):[number,number][]=>count===1?[[0,1]]:shares[street]??shares.other
