@@ -1,6 +1,10 @@
 # States
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
+
+## Resume
+
+One new line each under Hashirai (the data pipeline) and Tech Alchemy (skill matching with RAG), plus Google Vertex AI and RAG under Skills. The print layout still fits one page on A4 and Letter, and Everything two.
 
 ## Contact email
 
