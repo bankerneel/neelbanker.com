@@ -4,7 +4,7 @@ Last updated: 2026-12-29
 
 ## Freelance projects
 
-Canopy Chain and Keystone Bridge are labelled Freelance (Neel, 2026-12-29), with their own filter and plots on the Projects map. The landing page calls the group that also holds his own tools "Independent".
+Canopy Chain, Keystone Bridge and Sentinel Audit are labelled Freelance (Neel, 2026-12-29 and 30), with their own filter and plots on the Projects map. The landing page calls the group that also holds his own tools "Independent".
 
 ## Phone round 1
 
