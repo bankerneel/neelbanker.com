@@ -8,6 +8,22 @@
 
 ## Now
 
+- Owner preview of portrait landing scenes, the shared frame, deck, printing and both themes. Confirm whether the existing Cal event is configured for 45 minutes.
+
+- Review the Zoom resume on phones and desktop, including keyboard navigation and print preview on A4 and Letter.
+
+- Review Writing in both themes, including mobile width, zoom restoration, Back, reduced motion, print and scripts disabled.
+
+
+- Check Projects in Safari, on real phones and with reduced motion.
+
+- **Zoom redesign (2026-12-27):** Neel picked the Zoom direction for the whole site and approved the homepage,
+  which is on `dev`. Next, one page at a time after his OK on each, in this order: `/about` (career deal and closing hand rebuilt
+  2026-12-28, approved by Neel), `/projects` (on `dev`, Neel reviewing), `/writing` (implemented, awaiting review),
+  `/work-with-me` (implemented, review the dial and badge on phones and desktop), `/resume` (implemented, awaiting browser review), `/speaking` (approved, check the fourth spotlight in preview), `/resources` (approved, keep both guides closed until publication), `/newsletter` (implemented, review the letter and confirm weekly cadence), and the 404 (implemented, review zoom stops and map on phones and short laptops).
+  `main` stays on Dream Bazaar until he approves. Open before release: confirm the SoluLab team size, a new
+  Open Graph image and site title, and a decision on the newsletter form the old homepage carried.
+
 - **Folded Scrap brand refresh (2026-11-20):** Implementation and local review captured in [brand evidence](design/brand-refresh/README.md). PR targets `main` for Neel's review and merge.
 
 - **Homepage hero systems and 404 Glyph Drift (2026-11-22):** PR 21 is open into `dev` and now carries the
@@ -31,7 +47,7 @@ Bazaar** was selected by Neel and his wife.
   preview deployments (a draft PR is fine for the link). **Don't merge `dev` → `main` until
   every page below is done**, so production never shows a half-migrated site. Unrelated hotfixes during the
   redesign must branch from `main`, not `dev`.
-- **Light/dark ships.** Default follows the OS; the nav toggle overrides and is remembered.
+- **Light/dark ships.** Light by default for everyone (Neel, 2026-12-27); the nav toggle overrides and is remembered.
 - **Fonts site-wide: Archivo + Caveat** (replaced Syne + JetBrains Mono).
 
 | Page | Status / notes |

@@ -30,7 +30,7 @@ Required frontmatter:
 title: "Your Article Title"
 date: "2026-04-01"
 pillar: "blockchain"
-excerpt: "One sentence summary shown on the writing page."
+excerpt: "Summary for search and social previews."
 ---
 ```
 
@@ -55,15 +55,17 @@ Notes:
 - Reading time is computed automatically from the body content.
 - Articles are sorted by `date` descending.
 
-Add the optional `cover` field to show editorial art at the top of the article.
+### Add the reading zooms and picture
 
-```mdx
-cover: "/images/writing/your-slug.webp"
-```
+In `content/writing-zooms.md`, add `## your-slug` followed by one sentence for the archive and article.
+If `computeReadingTime` gives more than two minutes, add short parts under `###` headings that exactly match
+the article’s `##` headings. Use `### Start` for opening text before the first heading. Omit a heading to skip
+that section at short zoom. Only inline code is supported. Aim for one minute for a three minute article
+and at most two minutes for longer articles. Shorter articles need just the sentence.
 
-- Save the file in `public/images/writing/` and reference it as a local path starting with `/images/writing/`.
-- Use a 1200 by 630 pixel WebP under about 120 KB. The page scales it to fit and reserves space at that aspect ratio.
-- Covers use empty alt text. Keep information readers need in the article itself.
+Draw one SVG scene in `components/site/writing/scenes/` and register it by slug in `index.tsx`.
+Keep the detail inside the middle view and both inside the 600 unit square. Use the palette in `art.tsx`.
+Writing ignores legacy covers. Drafts can use the excerpt and fallback drawing until publication.
 
 ## Add A Resource
 
@@ -93,7 +95,7 @@ fileUrl: "/resources/smart-contract-launch-checklist.pdf"
 Add the resource overview here.
 ```
 
-Also add the downloadable file to `public/resources/`.
+For an unfinished guide set `comingSoon: true` and keep the PDF in `content/resources/`. To publish, move the PDF to `public/resources/` and remove the flag.
 
 Notes:
 
@@ -113,6 +115,7 @@ title: "Your Project Title"
 excerpt: "Short summary used on the projects page."
 stack: ["Solidity", "Node.js"]
 date: "2026-04-01"
+employer: "Tech Alchemy"   # or "SoluLab", "Personal" or "Freelance"
 ---
 ```
 
@@ -120,10 +123,9 @@ Optional frontmatter:
 
 ```mdx
 chain: "Ethereum mainnet"
-employer: "Tech Alchemy"   # or "SoluLab" or "Personal" — the group; shows Neel's role for it (lib/roles.ts)
 caseStudy: "https://www.solulab.com/case-study/…"   # official external case study, shown as a link
-highlight: true   # pins the project first on /projects with a handwritten "a favourite" note
-links:            # optional extra labelled links, rendered as chips on the card
+highlight: true   # optional for the earlier homepage preview
+links:            # optional extra buttons on the roof
   - label: "Repo"
     href: "https://github.com/bankerneel/wamt"
   - label: "Live demo"
@@ -135,10 +137,7 @@ coverHeight: 480
 ```
 
 `links` entries must be `{ label, href }` pairs with non-empty strings; anything else is ignored.
-Each chip gets a visible arrow and a screen-reader-only project title, wraps on narrow cards and
-keeps the site's focus ring. `cover` and `coverDark` are local WebP files kept small on purpose:
-the card uses pre-sized plain `img` elements (not `next/image`) and swaps them with `dark:` utilities,
-which follow `[data-theme="dark"]` rather than only the OS. Set the intrinsic width and height.
+The roof shows the links and the project sign. Cover fields are optional for older project cards.
 
 **Naming rule (2026-09-27): the name depends on the group** (`employer`).
 - **SoluLab:** the real product name (Neel is not under NDA with SoluLab), e.g. "DocTrace — File-less Records on
@@ -147,16 +146,17 @@ which follow `[data-theme="dark"]` rather than only the OS. Set the intrinsic wi
   the description. Never derive the codename from the real name. The filename is the slug, and slugs are sent to the
   browser (page data and the client JS on `/projects`), so **the filename must not contain the real name either**
   (`atlas-multichain-wallet.mdx`, not the product's name).
-- **Personal:** a pseudonym product name, never the original (in the title or the filename), e.g. "CredSeal —
+- **Personal and Freelance:** a pseudonym product name, never the original (in the title or the filename), e.g. "CredSeal —
   Blockchain Credential Verification".
-- For Tech Alchemy and Personal projects, keep real names out of the excerpt and the `## Outcome` bullets too — both render on the card.
+- For Tech Alchemy, Personal and Freelance projects, keep real names out of the excerpt and the `## Outcome` bullets too — both render on the card.
 - `/resume` is exempt: it is Neel's CV and stays as written.
 
 Example:
 
 ```mdx
 ---
-title: "Custody Platform Evaluation"
+title: "Project Scales — Custody Platform Evaluation"
+employer: "Tech Alchemy"
 excerpt: "A side-by-side architecture and cost review of two custody providers."
 chain: "Ethereum, Bitcoin, Polygon"
 stack: ["Fireblocks SDK", "BitGo SDK", "Node.js", "PostgreSQL"]
@@ -175,17 +175,17 @@ Explain the architecture and decisions.
 Notes:
 
 - The slug comes from the filename.
-- Projects are list-only right now; there is no individual project page helper.
-- Projects are sorted by `date` descending.
-- Write a `## Outcome` section as a bullet list of concrete results (numbers beat adjectives). The first two
-  bullets show on the project card as "what shipped" (three on the homepage). Projects without one simply
-  show no outcome block.
-- Add the new slug to `PROJECT_CATEGORIES` in `components/project-browser.tsx`, or it only appears under "All work".
+- Add one line to `stories` in `lib/city.ts` with the public sign name, slug, kinds and short description.
+  Keep street order. The line sets the house number and creates a static page at `/projects/<slug>`.
+  Set `employer` and `date` in the file. Add a matching drawing in `components/site/city/objects.tsx`.
+- Start the story with a `##` heading. Each level two heading outside code fences starts a floor.
+  Put the title description after an em dash or colon. Write Markdown with GFM tables.
+  Keep outcomes concrete. Run the city tests to check the street layout and directory.
 
 ## Drafts
 
 Put unreviewed articles in `content/drafts/` (same frontmatter as `content/writing/`). The folder is gitignored
-and only `next dev` reads it: drafts appear in the archive and at `/writing/<slug>` with a "Draft — not published"
+and only `next dev` reads it: drafts appear in the archive and at `/writing/<slug>` with a "Draft"
 marker, and never reach a production build. To publish, move the file to `content/writing/`, set the real
 `date`, and delete the review-notes callout at the top.
 
@@ -199,7 +199,7 @@ Articles can pin a note with the `<Callout>` component — no import needed:
 </Callout>
 ```
 
-- `type`: `note` (sky), `tip` (sage) or `warning` (rose). `title` is optional.
+- `type`: `note`, `tip` or `warning`. `title` is optional.
 - Keep callouts to one or two sentences; they are for the thing a reader must not miss.
 - Fenced code blocks get a copy button automatically. Add a language (```` ```solidity ````) to show a label.
 - GitHub-style tables work (`remark-gfm`); wide tables scroll inside the article instead of overflowing.
@@ -217,8 +217,8 @@ Before committing content:
 
 1. Confirm the frontmatter keys match the examples above.
 2. Confirm the pillar is one of `blockchain`, `ai`, or `leadership` when required.
-3. Confirm any `fileUrl` points to a file that exists in `public/resources/`.
-4. Confirm any `cover` path points to a WebP in `public/images/writing/`.
+3. Confirm each published `fileUrl` points to a file that exists in `public/resources/`.
+4. Run `npx vitest run __tests__/lib/writing-zooms.test.ts __tests__/writing-scenes.test.tsx` for articles.
 5. Run `npm run lint`.
 
 ## UI notes for future components
@@ -228,4 +228,4 @@ If you add new article/resource/project cards or list components, follow these c
 - `ArticleCard` is a **full-width row** component. Never place it inside a multi-column grid (`sm:grid-cols-2`). Wrap a list of `ArticleCard`s in a plain `<div>` with no grid classes.
 - `ResourceCard` and `ProjectCard` are grid-safe (designed for `sm:grid-cols-2`).
 - All interactive elements (buttons, form inputs) must have visible focus indicators: `focus-visible:ring-2 focus-visible:ring-primary`. Never use `focus:ring-0`.
-- New animations must be wrapped in `@media (prefers-reduced-motion: no-preference)` or guarded by the reduce block in `app/globals.css`.
+- New animations must be wrapped in `@media (prefers-reduced-motion: no-preference)` or guarded by the reduce block in `app/(bazaar)/globals.css`.

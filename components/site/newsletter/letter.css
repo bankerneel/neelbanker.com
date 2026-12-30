@@ -1,0 +1,90 @@
+.nl {
+  --paper:#fff9e9; --sky:#92ceff; --sun:#ffda29; --mint:#98e7c4; --rose:#ffae99;
+  --red:#ef503e; --edge:var(--ink); --shade:var(--ink);
+  --lift:clamp(24px,calc(42svh - 19vw),130px);
+  display:grid; grid-template-columns: 1fr 1fr; gap:5%;
+  padding:var(--lift) var(--page-edge) 0; margin:auto;
+}
+[data-theme=dark] .nl {
+  --paper:oklch(27% .034 270); --sky:oklch(32% .075 248); --sun:oklch(41% .082 80);
+  --mint:oklch(38% .07 170); --rose:oklch(30% .065 23); --red:#ff9182; --shade:#05060a;
+}
+.nl-intro {position:sticky;top:8svh;align-self:start;min-width:0}
+.nl-label,.nl form label {font:600 14px/1.4 JbmS,monospace;text-transform:uppercase;letter-spacing:.08em}
+.nl-label {display:flex;align-items:center;gap:12px}
+.nl-label:before {content:"";width:38px;height:12px;background:repeating-linear-gradient(115deg,var(--red) 0 6px,transparent 6px 10px,var(--acc) 10px 16px,transparent 16px 20px)}
+.nl .big {white-space:pre-line;font-size:min(8.35vw,136px);line-height:.9;letter-spacing:-.028em;margin:20px 0 24px}
+.nl-intro>p:not(.nl-label){font-size:clamp(19px,1.65vw,26px);line-height:1.36;max-width:35ch}
+.nl nav {display:flex;align-items:center;gap:24px;margin-top:28px}
+.nl nav a {display:inline-flex;align-items:center;min-height:44px}
+.nl .btn {border:2px solid var(--ink);box-shadow:4px 4px var(--shade)}
+.nl-paper {min-width:0;position:relative;margin-top:min(4vw,60px);align-self:start}
+.nl-cover {position:relative;display:block;background:var(--paper);transform-origin:50% 50%;z-index:2}
+.nl-cover span {display:none}
+@media(prefers-reduced-motion:no-preference){
+  .nl-cover[style] span {display:block;position:absolute;top:calc(100% + 18px);right:8px;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;opacity:var(--hint,0)}
+}
+.nl-mail,.nl-fold {border:3px solid var(--edge);background:var(--paper);box-shadow:7px 7px var(--shade)}
+.nl-mail {position:relative;aspect-ratio:1.5}
+.nl-face {position:absolute;width:100%;height:100%;inset:0;z-index:1}
+.nl-stamp {position:absolute;width:24%;right:6%;top:8%;transform:rotate(7deg)}
+.nl-fold {position:relative;transform-origin:top center;border-top:2px dashed var(--edge);border-bottom:none;padding:clamp(24px,3.4vw,58px);scroll-margin-top:36px}
+.nl-fit {background:var(--sun)}
+.nl-inside {background:var(--paper)}
+.nl-fold h2,.nl-fold [role=status] h3 {font-size:clamp(32px,3.6vw,60px);text-wrap:balance}
+.nl-fold p {margin-top:14px;line-height:1.45}
+.nl li {position:relative;padding:24px 0 0 44px;margin-top:24px;border-top:2px solid}
+.nl li:before {content:"";position:absolute;left:0;top:24px;width:22px;height:22px;border:2px solid;box-shadow:3px 3px var(--shade);background:var(--mint);transform:rotate(-6deg)}
+.nl li:nth-child(2):before {background:var(--sky);transform:rotate(6deg);border-radius:50%}
+.nl li:nth-child(3):before {background:var(--rose);transform:rotate(45deg) scale(.85)}
+.nl li h3 {font-size:clamp(23px,2vw,34px)}
+.nl li p {margin-top:8px}
+.nl-join {background:var(--mint);border-bottom:3px solid;scroll-margin-top:10svh}
+.nl-join .nl-stamp {position:relative;float:right;width:21%;right:auto;top:auto;margin:0 0 12px 14px}
+.nl form,.nl [role=status]:not(:empty){clear:both;padding-top:26px}
+.nl form>div {display:flex;gap:12px;margin-top:8px}
+.nl input {min-width:0;flex:1;background:var(--bg);border:2px solid;padding:10px}
+.nl form button:disabled {cursor:wait}
+.nl small {display:block;margin-top:18px;font-size:15px}
+.nl [role=alert] {font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.nl [role=status] i {display:inline-block;width:.16em;height:.16em;margin-left:.06em;background:var(--acc)}
+@media(max-width:1100px){.nl form>div{flex-direction:column}}
+@media(max-height:650px),(min-width:1400px) and (max-height:800px){.nl-intro{position:static}}
+@media(max-width:850px){
+  .nl {display:block;padding:32px var(--page-edge) 0}
+  .nl-intro {position:static}
+  .nl .big {font-size:min(15.5vw,100px);margin:14px 0 18px}
+  .nl nav {margin-top:20px;gap:18px}
+  .nl-paper {margin-top:48px}
+  .nl li {padding-left:34px}
+  .nl li:before {width:17px;height:17px}
+  .nl-join .nl-stamp {width:23%}
+}
+@media(max-width:540px){
+  .nl {padding-top:14px}
+  .nl-label {font-size:12px}
+  .nl-fold {padding:22px 18px}
+  .nl li h3 {font-size:21px}
+  .nl nav .btn {padding-inline:12px}
+}
+
+.nl-paper[data-closed] {align-self:center;margin:0}
+.nl-paper[data-closed] > :not(.nl-join),.nl-paper[data-closed] .nl-join > :is(h2,p) {display:none}
+.nl-paper[data-closed] .nl-join {border-top:3px solid;opacity:1!important;transform:none!important}
+.nl-paper[data-closed] .nl-stamp {width:20%}
+.nl:has([role=status] h3) a[href="#join"] {display:none}
+.nl-paper[data-closed] [role=status] {padding-top:0;clear:none}
+.nl [role=status] h3 {margin-bottom:12px}
+.nl [role=status] button {display:block;margin-top:16px;min-height:44px;cursor:pointer}
+@media(max-width:850px){.nl-paper[data-closed]{margin-top:40px}}
+@media(max-width:400px){
+  .nl-intro>p:not(.nl-label){font-size:17px}
+  .nl nav{margin-top:14px}
+  .nl-paper{margin-top:38px}
+}
+.nl-paper:not([data-closed]) [role=status] button {display:none}
+
+.nl [role=status]:focus-visible {outline-offset:6px}
+/* Small objects keep their bright colours in the dark, so the letter stays as lively as in the light. */
+[data-theme=dark] .nl-stamp {color:#15151a;--paper:#f6efda;--sky:#83bdea;--sun:#f5cf3a;--mint:#7fd6b2;--rose:#f59f8a;--acc:#4a63d8}
+[data-theme=dark] .nl li:before {--mint:#7fd6b2;--sky:#83bdea;--rose:#f59f8a}

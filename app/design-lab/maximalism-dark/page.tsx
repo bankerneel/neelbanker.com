@@ -1,5 +1,0 @@
-import { Maximalism } from '@/app/design-lab/_components/maximalism'
-
-export default function MaximalismDarkPrototype() {
-  return <Maximalism variant="lab-max-dark" label="Direction N · Maximalism (Dark)" />
-}

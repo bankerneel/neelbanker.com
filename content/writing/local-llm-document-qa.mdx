@@ -1,15 +1,16 @@
 ---
 title: "Running a Local LLM for Document Q&A: A Zero-Trust Privacy Setup"
+seoTitle: "Offline document Q&A with a local LLM"
 date: "2026-06-04"
 pillar: "ai"
-excerpt: "Some documents can't go to an API — contracts, audit reports, HR records. Here is the fully offline retrieval pipeline I use, what it costs in latency on ordinary hardware, and why chunking matters more than the model."
+excerpt: "I explain how to query sensitive documents offline, what it costs in latency and why chunking matters more than the model."
 ---
 
-## Why "Private AI" Usually Isn't
+## Why “Private AI” Usually Isn’t
 
-Legal contracts, audit reports, HR records — a lot of useful documents can't be sent to a hosted model. Not for performance reasons, for the simple reason that the data isn't allowed to leave the building.
+Legal contracts, audit reports, HR records: a lot of useful documents can’t be sent to a hosted model. Not for performance reasons, for the simple reason that the data isn’t allowed to leave the building.
 
-Most "private AI" products still phone home somewhere: embeddings are computed by an API, or the model is hosted, or telemetry sneaks out. The only setup I trust for this class of document is one where **nothing makes a network call after the models are downloaded**.
+Most “private AI” products still phone home somewhere: embeddings are computed by an API, or the model is hosted, or telemetry sneaks out. The only setup I trust for this class of document is one where **nothing makes a network call after the models are downloaded**.
 
 ## The Pipeline
 
@@ -46,9 +47,9 @@ for doc in load_documents("./source_docs"):
 db.persist()
 ```
 
-I settled on **500-token chunks with a 50-token overlap**. Smaller chunks make retrieval more precise for specific facts; the overlap stops a key sentence being cut in half at a chunk boundary.
+I settled on **500-character chunks with a 50-character overlap**. Smaller chunks make retrieval more precise for specific facts; the overlap stops a key sentence being cut in half at a chunk boundary.
 
-This is the part to obsess over. **RAG quality is dominated by chunking, not by the model.** Chunks that are too large, no overlap, or sloppy document parsing produce worse answers than a smaller model fed good chunks. If I had to split tuning time, I'd spend 80% of it on ingestion.
+This is the part to obsess over. **RAG quality is dominated by chunking, not by the model.** Chunks that are too large, no overlap, or sloppy document parsing produce worse answers than a smaller model fed good chunks. If I had to split tuning time, I’d spend 80% of it on ingestion.
 
 ## Inference on the CPU
 
@@ -70,15 +71,15 @@ def answer(query: str, context_chunks: list[str]) -> str:
 
 Mistral 7B at Q4_K_M quantisation gave me the best quality-to-speed ratio for CPU-only inference: it fits in 8 GB of RAM and runs roughly four times faster than full precision, for about a 1% accuracy cost.
 
-The prompt matters too. "Answer based only on the context below" is doing real work: it keeps the model from filling gaps with confident guesses.
+The prompt matters too. “Answer based only on the context below” is doing real work: it keeps the model from filling gaps with confident guesses.
 
 ## What It Costs in Latency
 
 | Hardware | Ingestion (100 pages) | Query latency |
 |---|---|---|
-| MacBook M1 (CPU) | ~45s | ~8s |
-| 8-core Intel (CPU) | ~90s | ~18s |
-| RTX 3080 (GPU) | ~12s | ~2s |
+| MacBook M1 (CPU) | about 45s | about 8s |
+| 8-core Intel (CPU) | about 90s | about 18s |
+| RTX 3080 (GPU) | about 12s | about 2s |
 
 CPU-only is fine for occasional questions. If a team is going to query all day, put it on a GPU.
 
@@ -91,6 +92,6 @@ CPU-only is fine for occasional questions. If a team is going to query all day, 
 
 ## When to Outgrow It
 
-Chroma's local SQLite backend is comfortable up to around ten million chunks. Beyond that, move to a dedicated vector database such as Qdrant or Milvus — and accept that you lose the zero-dependency simplicity that made this setup attractive in the first place.
+Chroma’s local SQLite backend is comfortable up to around ten million chunks. Beyond that, move to a dedicated vector database such as Qdrant or Milvus, and accept that you lose the zero-dependency simplicity that made this setup attractive in the first place.
 
-The broader point: for sensitive documents, "private" should be a property you can verify by unplugging the network cable. If the pipeline still works, it's private.
+The broader point: for sensitive documents, “private” should be a property you can verify by unplugging the network cable. If the pipeline still works, it’s private.

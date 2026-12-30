@@ -1,0 +1,234 @@
+.ct-city,.rm-house {
+  --ct-loose:#101116; --ct-gold:#ffda29; --ct-blue:#193fff; --ct-dark:#101116; --ct-paper:white;
+  --ct-left:#e3e7f1; --ct-right:#fff4ce; --ct-green:#d4f7ea; --ct-road:#fff;
+  --ct-shade:#10111638; --ct-line:#101116; --ct-light:#70f1bf;
+  --ct-pad:var(--page-edge);
+}
+[data-theme=dark] :is(.ct-city,.rm-house) {
+  --ct-loose:#a6b0c8; --ct-gold:#f0d050; --ct-blue:#2f41a0; --ct-paper:#171a24;
+  --ct-left:#171a24; --ct-right:#1d1c20; --ct-green:#111e1c; --ct-road:#101219;
+  --ct-shade:#0009; --ct-line:#929bad; --ct-light:#f0d050;
+}
+:is(.ct-city,.rm-house) [data-company],.rm-house {
+  --wall:#101116; --paint:white; --rim:var(--ct-line); --district:var(--ct-left);
+}
+[data-theme=dark] :is(.ct-city,.rm-house) [data-company],[data-theme=dark] .rm-house {
+  --wall:#272e40; --rim:#a6b0c8
+}
+:is(.ct-city,.rm-house) :is([data-company=personal],[data-company=freelance]),.rm-house:is([data-company=personal],[data-company=freelance]) {
+  --wall:var(--ct-gold); --paint:#101116; --district:var(--ct-right)
+}
+:is(.ct-city,.rm-house) [data-company=solulab],.rm-house[data-company=solulab] {
+  --wall:#004d3c; --paint:#70f1bf; --district:var(--ct-green)
+}
+.ct-city [data-company=hashirai],.rm-house [data-company=hashirai]{--wall:var(--ct-blue);--paint:white}
+[data-theme=dark] .ct-city [data-company=hashirai]{--rim:#7485d8}
+.ct-city{overflow-x:clip}
+.ct-intro{padding:3vw var(--ct-pad) 36px}
+.ct-intro .big{font-size:clamp(60px,16vw,232px);letter-spacing:-.075em;margin-bottom:20px}
+.ct-intro p{font-size:clamp(20px,2.2vw,34px);line-height:1.22;max-width:60ch;letter-spacing:-.025em}
+.ct-intro small{display:block;margin-top:16px}
+.ct-find:not([hidden]){
+  position:sticky;top:0;z-index:10;display:grid;align-items:center;
+  grid-template-columns:minmax(180px,1fr) auto auto;gap:6px 20px;
+  padding:10px var(--ct-pad);background:var(--bg);border-block:2px solid;font-size:15px
+}
+.ct-find input{width:100%;min-height:44px;padding:8px 12px;background:var(--a);border:2px solid;border-radius:0;min-width:0;font-size:16px}
+.ct-find input::placeholder{color:var(--ink);opacity:.8}
+.ct-find button{min-height:44px;background:transparent;border:0;padding:6px 9px;cursor:pointer;line-height:1.2;font-weight:700}
+.ct-find button:is(:hover,[aria-pressed=true],[aria-expanded=true]){background:var(--ink);color:var(--bg)}
+.ct-find button[aria-controls]{display:none}
+.ct-find .ct-clear{color:var(--acc);text-decoration:underline}
+.ct-find output{min-width:116px;white-space:nowrap;font-size:14px}
+.ct-find p{grid-column:1/-1}
+#ct-options{grid-row:span 2}
+#ct-options div{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+#ct-options strong{width:85px}
+.ct-object{display:block;width:100%;height:auto;overflow:visible}
+:is(.ct-city,.rm-house) [data-company]{--top:#747a8c;--side:#3b4051;--edge:#101116;--post:#101116;--glass:#70f1bf;--lit:#ffe98a}
+:is(.ct-city,.rm-house) :is([data-company=personal],[data-company=freelance]){--top:#ffeb93;--side:#b48c10;--lit:#fff}
+:is(.ct-city,.rm-house) [data-company=solulab]{--top:#5a9c8b;--side:#00342a}
+:is(.ct-city,.rm-house) [data-company=hashirai]{--top:#8197ff;--side:#1029ab}
+[data-theme=dark] :is(.ct-city,.rm-house) [data-company]{--top:#465069;--side:#191e2b;--edge:#a6b0c8;--post:#a6b0c8}
+[data-theme=dark] :is(.ct-city,.rm-house) :is([data-company=personal],[data-company=freelance]){--top:#665a2b;--side:#221d0e;--edge:#f0d050;--post:#f0d050}
+[data-theme=dark] :is(.ct-city,.rm-house) [data-company=solulab]{--top:#1f5b4c;--side:#07231c;--edge:#3f8f78;--post:#3f8f78}
+[data-theme=dark] :is(.ct-city,.rm-house) [data-company=hashirai]{--top:#5064c8;--side:#1f2d75;--edge:#8f9ee8;--post:#8f9ee8}
+
+/* THE BUILDINGS: one upright drawing each. Nothing here may tilt, skew or stretch them. */
+.ct-drawing{display:block;width:100%;height:auto;overflow:visible;stroke-linejoin:round}
+.ct-drawing :is(.ct-plane,.ct-wall){stroke:var(--edge);stroke-width:2}
+.ct-wall{fill:var(--wall)}
+.ct-plane{fill:var(--top)}
+.ct-plane[data-face=side]{fill:var(--side)}
+.ct-plane[data-face=slope]{fill:color-mix(in srgb,var(--top),var(--side) 45%)}
+[data-shape=ai] .ct-plane:not([data-face=side]){fill:color-mix(in srgb,var(--glass),var(--wall) 22%)}
+.ct-cornice{fill:none;stroke:var(--edge);stroke-width:2}
+:is(.ct-city,.rm-house) [data-company=tech-alchemy] .ct-cornice{stroke:var(--top)}
+.ct-shadow{fill:var(--ct-shade)}
+.ct-name{fill:var(--paint);font-family:HostS,sans-serif;font-weight:800;letter-spacing:-.035em;text-anchor:middle}
+.ct-windows{color:var(--paint);fill:currentColor}
+[data-theme=dark] .ct-windows{color:var(--ct-light)}
+[data-shape=ai] .ct-windows{color:var(--glass)}
+:is([data-company=personal],[data-company=freelance]) [data-shape=ai] .ct-windows{color:#101116}
+[data-theme=dark] :is([data-company=personal],[data-company=freelance]) [data-shape=ai] .ct-windows{color:var(--glass)}
+.ct-link{stroke:currentColor;stroke-width:3}
+.ct-slats{stroke:var(--wall);stroke-width:3;fill:none}
+.ct-pillar{fill:var(--paint);stroke:none}
+.ct-pillar{stroke:var(--paint);stroke-width:2}
+.ct-clock circle{fill:white;stroke:#101116;stroke-width:2}
+.ct-clock path{fill:none;stroke:#101116;stroke-width:2}
+.ct-awning path{fill:#fff;stroke:#101116;stroke-width:1.4}
+.ct-awning path[data-odd]{fill:#ff7a5c}
+.ct-seal circle{fill:#ff7a5c;stroke:#101116;stroke-width:1.5}
+.ct-barrier path{fill:#ffda29;stroke:#101116;stroke-width:1.5}
+.ct-barrier path[data-odd]{fill:#101116;stroke:none}
+.ct-door rect{fill:var(--ct-paper);stroke:var(--edge);stroke-width:2}
+.ct-door text{fill:var(--ink);font-family:JbmS,monospace;font-weight:600;text-anchor:middle}
+.ct-post,.ct-rail{fill:none;stroke:var(--post);stroke-width:4}
+.ct-scaffold path{fill:none;stroke:var(--edge);stroke-width:3}
+.ct-scaffold path[data-back]{opacity:.45;stroke-width:2}
+.ct-scaffold .ct-plank{fill:#ffda29;stroke-width:2}
+.ct-focus{fill:none;stroke:none}
+.ct-house:is(:hover,:focus-visible,[data-mark]) .ct-windows{color:var(--lit)}
+.ct-house:focus-visible{outline:0}
+.ct-house:focus-visible .ct-focus{stroke:var(--acc);stroke-width:5}
+[data-company=hashirai]:focus-visible .ct-focus{stroke:var(--ct-gold)}
+
+/* THE GROUND */
+.ct-ground{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ct-ground path{vector-effect:non-scaling-stroke}
+.ct-road{fill:var(--ct-road)}
+.ct-lane,.ct-plotland{stroke:var(--ct-line);stroke-width:2}
+.ct-plotland{fill:var(--ct-left)}
+.ct-plotland:is([data-plot=personal],[data-plot=freelance]){fill:var(--ct-right)}
+.ct-plotland[data-plot=solulab]{fill:var(--ct-green)}
+.ct-plotland[data-plot=hashirai]{fill:#cedfff}
+[data-theme=dark] .ct-plotland[data-plot=hashirai]{fill:#151e31}
+.ct-under{fill:var(--ct-shade)}
+.ct-dashes{fill:none;stroke:var(--ct-line);stroke-width:3}
+.ct-edge{fill:none;stroke:var(--ct-line);stroke-width:4;stroke-linecap:square}
+.ct-traffic{stroke:#101116;stroke-width:2.5;stroke-linejoin:round}
+.ct-traffic circle{fill:#101116}
+[data-theme=dark] .ct-traffic circle{fill:#a6b0c8}
+.ct-bike{fill:none;stroke:var(--ink)}
+.ct-traffic.ct-bike circle{fill:none}
+.ct-park{stroke:#101116;stroke-width:2.5;stroke-linecap:round}
+.ct-park circle{fill:#70f1bf}
+[data-theme=dark] .ct-park{stroke:#8d94a5}
+[data-theme=dark] .ct-park circle{fill:#1f5b4c}
+.ct-trunk,.ct-bench{fill:none}
+.ct-trunk{stroke-width:4}
+
+.ct-street{position:relative}
+.ct-street h2{font:600 26px/1 JbmS,monospace;letter-spacing:-.04em}
+.ct-street strong{font-weight:800;letter-spacing:-.035em}
+.ct-house{display:block;min-width:0;text-decoration:none;scroll-margin-block:230px}
+.ct-lot,.ct-front{display:block;position:relative}
+.ct-front{transform-origin:50% 100%}
+.ct-plot{display:none}
+.ct-house[inert]{pointer-events:none}
+.ct-note{display:block;font-size:15px;line-height:1.25}
+.ct-note strong{display:block;margin-top:6px}
+@media(min-width:900px){
+  /* Title and summary side by side, so the newest street already stands on the first screen. */
+  .ct-intro{display:grid;grid-template:1fr auto/auto minmax(0,1fr);column-gap:clamp(28px,4vw,76px);align-items:end;padding-block:clamp(14px,2.4svh,34px) clamp(16px,2.6svh,30px)}
+  .ct-intro .big{grid-row:span 2;font-size:clamp(96px,min(13vw,21svh),216px);margin:0}
+  .ct-intro p{font-size:clamp(18px,1.75vw,30px);max-width:44ch}
+  .ct-intro small{margin-top:10px;align-self:end}
+  .ct-frame{padding:clamp(20px,3svh,40px) 0 70px}
+  .ct-sheet{width:calc(100% - 2 * var(--ct-pad));margin:auto;container-type:inline-size;display:flex;flex-direction:column}
+  /* One unit of the drawing. The whole map grows and shrinks together. */
+  .ct-street{--u:calc(100cqw / 1290);height:calc(var(--h) * var(--u))}
+  .ct-street>h2,.ct-district>strong{position:absolute;left:calc(var(--x) * var(--u));bottom:0;margin:0;line-height:calc(46 * var(--u));height:calc(46 * var(--u));display:flex;align-items:center;white-space:nowrap}
+  .ct-street>h2{font-size:calc(24 * var(--u))}
+  .ct-district>strong{font-size:calc(27 * var(--u))}
+  .ct-house{position:absolute;left:calc(var(--x) * var(--u));bottom:calc(var(--up) * var(--u));width:calc(var(--w) * var(--u))}
+  .ct-plot{display:block;position:absolute;left:0;bottom:0;width:100%;opacity:0;overflow:visible}
+  .ct-plot path{fill:var(--ct-shade);stroke:var(--ct-line);stroke-width:1.5;stroke-dasharray:5 4}
+  .ct-house[inert] .ct-plot{opacity:.8}
+  .ct-house[inert] .ct-front{transform:scaleY(0);visibility:hidden}
+  .ct-note{display:none}
+  .ct-tip{pointer-events:none;position:fixed;z-index:15;width:265px;padding:15px;background:var(--ct-paper);border:2px solid;box-shadow:5px 5px var(--ink);font-size:17px;line-height:1.28}
+  .ct-tip strong{display:block;font-size:14px;margin-top:8px}
+}
+@media(min-width:900px) and (max-width:1199px){
+  .ct-drawing:not([data-wide]) .ct-name{font-size:17.5px}
+  .ct-find:not([hidden]){font-size:13px;column-gap:8px;padding-inline:var(--ct-pad);grid-template-columns:minmax(140px,1fr) auto auto}
+  .ct-find button{padding-inline:4px}
+  #ct-options div{gap:0}
+  .ct-find output{min-width:0;font-size:13px}
+}
+@media(max-width:899px){
+  .ct-find:not([hidden]){grid-template-columns:1fr auto auto;padding:8px var(--ct-pad);column-gap:10px;max-height:55svh;overflow:auto}
+  .ct-find button[aria-controls]{display:block}
+  .ct-find output{min-width:0;font-size:12px;grid-row:1;grid-column:3}
+  .ct-find input,.ct-find button[aria-controls]{grid-row:1}
+  .ct-find button[aria-controls]{grid-column:2}
+  .ct-find input{grid-column:1;padding-inline:5px}
+  .ct-find:not([hidden]){row-gap:0;grid-template-columns:minmax(0,1fr) auto max-content}
+  .ct-find .ct-clear[hidden]{display:none}
+  .ct-find button[aria-controls]{padding-inline:5px}
+  .ct-find:has(.ct-clear:not([hidden])){grid-template-columns:minmax(0,1fr) auto max-content auto}
+  .ct-find .ct-clear{grid-column:4;grid-row:1;padding-inline:0;font-size:14px}
+  #ct-options div{margin-top:12px;gap:4px}
+  #ct-options{grid-column:1/-1;grid-row:3}
+  [aria-expanded=false]+#ct-options{display:none}
+  #ct-options strong{width:100%}
+  .ct-frame{padding:26px var(--ct-pad)}
+  .ct-ground{display:none}
+  .ct-sheet{border:3px solid var(--ct-line);box-shadow:3px 4px var(--ct-shade);background:var(--ct-road)}
+  .ct-street{display:flex;flex-direction:column}
+  .ct-street h2{order:-1;padding:12px;border-block:2px solid var(--ct-line);font-size:21px}
+  .ct-district{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 6px;padding:12px 4px 20px;background:var(--ct-left)}
+  .ct-district:is([data-plot=personal],[data-plot=freelance]){background:var(--ct-right)}
+  .ct-district[data-plot=solulab]{background:var(--ct-green)}
+  .ct-district[data-plot=hashirai]{background:#cedfff}
+  [data-theme=dark] .ct-district[data-plot=hashirai]{background:#151e31}
+  .ct-district>strong{grid-column:1/-1;padding-left:6px;font-size:24px}
+  .ct-house{display:flex;flex-direction:column}
+  .ct-lot{margin-top:auto;padding:0 6px}
+  .ct-front{width:min(100%,calc(var(--w) * 1.2px));margin:auto}
+  .ct-note{padding:10px 8px 0;min-height:92px;font-size:14px}
+  .ct-note strong,.ct-tip{display:none}
+  .ct-quarter .ct-note{min-height:64px}
+  .ct-sheet .ct-house[inert],.ct-district:not(:has(.ct-house:not([inert]))),.ct-street:not(:has(.ct-house:not([inert]))){display:none}
+  [data-plot=hashirai] .ct-house{grid-column:1/-1;max-width:230px;justify-self:center;width:100%}
+}
+#index{padding:50px var(--ct-pad);scroll-margin-top:150px}
+#index h2{font-size:clamp(50px,7vw,112px);margin-bottom:32px;font-weight:800}
+#index li:not([hidden]){display:grid;align-items:center;grid-template-columns:3ch 1.2fr 2fr .85fr 1fr;gap:18px;padding:18px 8px;border-top:2px solid;line-height:1.22;scroll-margin-block:180px}
+#index a{font-size:clamp(19px,1.7vw,30px);font-weight:700;letter-spacing:-.035em;text-underline-offset:4px;overflow-wrap:anywhere}
+#index li span:first-child{font:600 16px JbmS,monospace}
+#index li span:nth-last-child(-n+2){font-size:15px}
+#index li:is(:hover,:focus-within,[data-mark]){background:var(--wall);color:var(--paint)}
+#index li a:focus-visible{outline-color:currentColor}
+@media(max-width:899px){
+  #index li:not([hidden]){display:flex;flex-wrap:wrap;gap:7px 10px;padding:14px 2px}
+  #index li span:nth-child(3){order:3;width:100%}
+  #index li span:nth-last-child(-n+2){font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ct-ready .ct-front{transition:transform .36s cubic-bezier(.22,.75,.26,1),visibility .36s}
+  .ct-ready .ct-plot{transition:opacity .3s}
+}
+.ct-camera{position:fixed;inset:0;z-index:24;overflow:clip;pointer-events:none}
+.ct-camera .ct-front{position:absolute}
+.ct-camera .ct-door text{visibility:hidden}
+[data-theme=dark] :is(.ct-city,.rm-house) :is([data-company=personal],[data-company=freelance]),[data-theme=dark] .rm-house:is([data-company=personal],[data-company=freelance]){--wall:#3a3218;--rim:#f0d050;--paint:#f0d050}
+[data-theme=dark] :is(.ct-city,.rm-house) [data-company=solulab],[data-theme=dark] .rm-house[data-company=solulab]{--wall:#0d3a30;--rim:#3f8f78;--paint:#70f1bf}
+[data-theme=dark] :is(.ct-city,.rm-house) [data-company=hashirai]{--wall:#2f41a0;--rim:#7485d8}
+@media(min-width:900px){
+  /* Clear keeps its place in the row. Phones have no room to spare, so there it appears when it is needed. */
+  .ct-find .ct-clear[hidden]{display:block;visibility:hidden}
+  .ct-find input{grid-row:1/3}
+  .ct-find output,.ct-clear{grid-column:3;justify-self:center}
+  .ct-clear{grid-row:2}
+}
+@media(prefers-reduced-motion:no-preference){
+  script[data-fold]+.ct-frame .ct-street{transform-origin:top;transform:scaleY(.02)}
+  script[data-fold]+.ct-frame .ct-front{transform:scaleY(0)}
+}
+
+/* A search with no result leaves no empty list, and on a phone no empty map. */
+#index:not(:has(li:not([hidden]))){display:none}
+@media(max-width:899px){.ct-frame:not(:has(a:not([inert]))){display:none}}

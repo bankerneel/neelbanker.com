@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { getAllResourceMeta } from '../lib/mdx'
 import { gotoHydrated } from './helpers'
 
 // The API routes send real email through Resend, so every submission here is
@@ -8,11 +9,15 @@ import { gotoHydrated } from './helpers'
 // role="status" spinner.
 
 test.describe('contact form', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('https://**cal.com/**', route => route.abort())
+    await page.route('**/api/contact', route => route.abort())
+  })
   test('flags every invalid field on an empty submit', async ({ page }) => {
     await gotoHydrated(page, '/work-with-me')
     await page.getByRole('button', { name: /send message/i }).click()
     for (const label of ['Name', 'Email', 'Which service interests you?', /Brief description/]) {
-      await expect(page.getByLabel(label)).toHaveAttribute('aria-invalid', 'true')
+      await expect(page.getByLabel(label, { exact: typeof label === "string" })).toHaveAttribute('aria-invalid', 'true')
     }
     await expect(page.getByText('Name is required')).toBeVisible()
   })
@@ -63,14 +68,19 @@ test.describe('newsletter', () => {
 
 test.describe('resource download', () => {
   test('opens the file and leaves a fallback link', async ({ page, context }) => {
+    test.skip(getAllResourceMeta().find(book => book.slug === 'blockchain-custody-guide')?.comingSoon === true,'Custody guide is closed')
     await page.route('**/api/download', (route) =>
       route.fulfill({ json: { url: '/resources/blockchain-custody-guide.pdf' } }),
     )
-    // The card opens the file in a new tab; close it so it can't interfere.
+    // The slip opens the file in a new tab; close it so it can't interfere.
     context.on('page', (popup) => popup.close())
     await gotoHydrated(page, '/resources')
     const card = page.locator('article').filter({ hasText: 'Blockchain Custody Architecture Guide' })
-    await card.getByLabel('Work email').fill('team@example.com')
+    await page.locator('.bk-desk[data-ready] .bk-book').first().click()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowRight')
+    await expect(card.getByRole('checkbox')).not.toBeChecked()
+    await card.getByLabel('Email').fill('team@example.com')
     await card.getByRole('button', { name: /download guide/i }).click()
     await expect(card.getByRole('status')).toContainText('Download started')
     await expect(card.getByRole('link', { name: /open the file/i })).toHaveAttribute(

@@ -1,6 +1,38 @@
 # States
 
-Last updated: 2026-11-22
+Last updated: 2026-12-29
+
+## Contact email
+
+The thank-you email no longer says "about Not sure yet" when no service was picked. Dev has no `CONTACT_EMAIL` set, so enquiries from preview builds go to the fallback address.
+
+## Freelance projects
+
+Canopy Chain, Keystone Bridge and Sentinel Audit are labelled Freelance (Neel, 2026-12-29 and 30), with their own filter and plots on the Projects map. The landing page calls the group that also holds his own tools "Independent".
+
+## Phone round 1
+
+The landing zoom keeps every name inside its tile, places each picture below its words and hides the next scene until the code has gone. The stage uses the tallest browser height, so nothing jumps or shows a pale strip when the address bar hides. The scroll prompt keeps clear of words and pictures. Projects and Resume lost two empty strips on phones. Checked in Chrome frames at 384 wide in light and dark, then 360 and 412, plus the landing page at 820 and 1440. Not yet checked: the fixes on a real phone, Safari.
+
+## Inspection round 1
+
+All public routes now share the Zoom frame. The static landing page has portrait scene adjustments. Resume spacing, reading surfaces, project summaries, metadata, links and contact errors have been reviewed. Old preview routes and their components are removed. The server-rendering tests cover all 49 sitemap destinations and the missing-page preview. All ten pages were then checked in Chrome at phone, tablet, laptop and 1920 widths, in light and dark. Article share pictures now live at `/writing/<slug>/share.png`, a fixed address. Not yet checked: Safari, real phones, sending the forms, booking, the print window and the landing page's 3D on a real graphics card.
+
+## 404 in Zoom
+
+- The global 404 zooms from a halftone to a site map. Missing pages, articles and projects serve the map in the 404 HTML. The particle version is retired. Reviewed in Chrome.
+
+## Newsletter in Zoom
+
+- The blue full stop opens into a stamped letter at `/newsletter`. The sign-up fold posts JSON or a native form to the same route. Tests mock subscriptions and delivery.
+
+## Resources in Zoom
+
+- Both guides are tagged Coming soon. Their PDFs are under `content/resources/` and the download API refuses requests before contacting Resend.
+
+## Speaking in Zoom
+
+- The fourth spotlight is for NIT Jamshedpur at `/speaking#consensus`. About and the résumé link there while the recording is unavailable.
 
 ## File Purpose
 
@@ -10,12 +42,53 @@ Last updated: 2026-11-22
 
 ## Status
 
+- The Zoom resume has three views, topic markers and generated LaTeX. Offline PDF checks passed on A4 and Letter. Browser review remains open.
+
+- Work with me now uses Zoom with a six-layer machine, badge, lazy calendar and enquiry sheet. The stage fits between its label and dial, with projection tests at five laptop sizes. Night sections have distinct tints and Cal uses blue-grey tiles in both themes. Visual and live booking checks remain open.
+
+- Writing now uses Zoom for the archive and 18 articles, with section search and illustrated lenses. Reviewed in Chrome from phone to 1920 wide, light and dark. Not yet checked: Safari, real phones, reduced motion in a browser. The short texts in `content/writing-zooms.md` wait for Neel's read.
+- Five articles corrected with Neel's OK (Dec 28): local LLM chunk size (and the same line on the Enclave project page), deployment tier costs, the public nonce in cross-chain credentials, ERC-4337 wallet support, and the SoluLab team lead dates.
+- Every promise of a reply time is gone from the pages, the contact form and its confirmation email (Dec 28).
+- Writing colours follow the topic in both themes, and every footer ends with "Go to top".
+
+- Projects draws each of its 38 buildings as one upright picture on a flat, receding ground, newest street at the top, checked in Chrome at 1920, 1440, 1280, 1024 and phone width in both themes. Safari, real phones and reduced motion are still unchecked.
+
+- The Projects map and 22 static stories now use Zoom. The map has 38 places including Hashirai and 15 external studies.
+
 The main site surfaces have gone through a broad UX/content refinement pass.
 Core routes now feel substantially more consistent, lighter, and more editorial than the earlier baseline.
 
 ## Completed
 
-- **Folded Scrap brand refresh (2026-11-20):** A hand-cut N on butter paper now appears in the favicon, app icons, nav, footer, and both social cards. The [brand evidence](design/brand-refresh/README.md) includes the 16 px colour comparison and both site themes.
+- **Zoom homepage (2026-12-27, into `dev`, not on `main`):** `/` is now one continuous zoom. Scrolling in shows
+  Neel's work down to one line of Clean Code Shit; scrolling on pulls the camera back out through his career,
+  2019 to today, in a 3D city that is built as time runs. It is a self-contained static page in `public/home/`,
+  served at `/` by a rewrite in `next.config.ts`. The other pages keep Dream Bazaar for now.
+  - The previous homepage (the film, burning paper, pinned eras) moved to `/home-film-preview` (noindex). Its
+    e2e specs point there.
+  - New `e2e/home-zoom.spec.ts`.
+  - Fourth round (2026-12-27, from Neel's second review): light by default on every page, a labelled theme button, his
+    full range named from the first screen, all 16 SoluLab case studies in the city and as links, Project Enclave in
+    place of Keystone Bridge, ways to work with him, his photo, and an ending that zooms back to the top by day or night.
+    The Playwright specs for it have not been run yet (no browser in the workspace that built it).
+  - Approved by Neel on 2026-12-27. Fifth round: both tools follow their own redesigns (Who Ate My Tokens' striped sky,
+    the ring of the Clean Code Shit 2.0 app), with pictures copied from the two repositories, and the quoted function
+    now points at Clean Code Shit v1.5.0, lines 2025 to 2038.
+    The theme button is a word in the header now and scrolls away with it (Neel's phone review).
+- **About page in the new design (2026-12-27, into `dev`):** `/about` is one playing card that turns: the ace, the architect
+  (a seesaw of trade-offs), the builder (a hand of seven skills), the team lead (a deal of fifty). The 2026-12-28 revision
+  ends on the ace and deals the career, awards, education, talks and contact cards below it. A hand of six
+  links and a day/night card precede the footer. The table has server HTML, SVG posters, a narrow-screen
+  stack and reduced-motion and print layouts. It is the first page of `app/(site)/`; the old pages moved to `app/(bazaar)/` unchanged.
+  Three lines of Neel's own story, approved by him the same day, follow Work inside the facts (`STORY` in `lib/about.ts`).
+  Its night grounds are near-black with off-white text (Neel's review: the plum team side was hard on the eyes); colour stays on
+  the cards, the count and the pressed buttons. The big blue is softer at night (`--blue` in `ace.css`); light keeps the bright one. The homepage's one plum scene changed to match. Icon links carry `?v=2`.
+  Header, footer, colours and type now come from `public/site/site.css` for the homepage and the new pages alike.
+  TypeScript, ESLint and Vitest pass. Offline canvas projections covered four widths in both themes.
+  Checked in Chromium at 1440 and 500 wide, light and dark, with the YouTube stills. Safari, real phones and printing remain unverified.
+- **Site icon (2026-12-27):** the N with a yellow full stop, picked by Neel, replaces the Folded Scrap on every page.
+
+- **Folded Scrap brand refresh (2026-11-20, its mark replaced on 2026-12-27):** A hand-cut N on butter paper now appears in the favicon, app icons, nav, footer, and both social cards. The [brand evidence](design/brand-refresh/README.md) includes the 16 px colour comparison and both site themes.
 
 - **Homepage hero systems and 404 Glyph Drift (2026-11-22, PR 21 into `dev`, head `1f5feb7`):**
   - Burning paper loads through a tiny client slot at `components/hero-systems/hero-burn-slot.tsx`. The engine
@@ -76,7 +149,7 @@ Core routes now feel substantially more consistent, lighter, and more editorial 
 - **Dream Bazaar redesign — live in production** (PR #10 merged 2026-09-26 19:38 UTC, merge `273162a`; Vercel production deploy succeeded):
   - Foundation: `--dm-*` palette with light + dark values (contrast measured and corrected), `tone-*` surfaces, `.ticket`, `.torn` / `.torn-sheet`, `page-wrap`, `.prose-bazaar`, fixed dream-sky layer; shadcn tokens mapped onto the palette.
   - Fonts: Archivo (variable) + Caveat (static 500) site-wide; Syne + JetBrains Mono now load only inside `/design-lab`.
-  - Light/dark follows the OS; the nav toggle overrides and persists (`nb-theme`); set before paint via `next/script`, with a toggle-side fallback for `notFound()` pages.
+  - Light by default, whatever the OS says; the nav toggle overrides and persists (`nb-theme`); set before paint via `next/script`, with a toggle-side fallback for `notFound()` pages.
   - Shared building blocks: `components/bazaar/` (`Scrap`, `PageIntro`, `styles.ts`), `ThemeToggle`, `lib/use-theme.ts`, `components/mdx-components.tsx`, `lib/og.tsx`.
   - Every page rebuilt: homepage (the approved lab wall on real content), `/writing`, `/writing/[slug]`, `/projects`, `/work-with-me`, `/about`, `/resources`, `/newsletter`, `/speaking`, `/resume` (chrome only — the print sheet is unchanged), a new 404, nav, footer, and both OG images.
   - Bugs fixed on the way: markdown tables never rendered (added `remark-gfm`); five projects never appeared under a category filter; contact-form labels not linked to inputs; newsletter input unlabelled; resource download popup could be blocked with no fallback; Cal embed hard-coded dark; nav overflowed at 800px; missing articles titled with the site default.

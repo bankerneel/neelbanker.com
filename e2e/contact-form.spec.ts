@@ -1,23 +1,42 @@
 import { test, expect } from '@playwright/test'
+import { gotoHydrated, waitForHydration } from './helpers'
 
-test.describe('Work with me page', () => {
-  test('services section is visible', async ({ page }) => {
-    await page.goto('/work-with-me')
-    // At least one service card should be visible
-    const heading = page.getByRole('heading', { level: 1 })
-    await expect(heading).toBeVisible()
-  })
+test.beforeEach(async ({ page }) => {
+  await page.route('https://**cal.com/**', route => route.abort())
+  await page.route('**/api/contact', route => route.abort())
+})
 
-  test('contact form requires valid email', async ({ page }) => {
-    await page.goto('/work-with-me')
-    // Find email input in the contact form
-    const emailInput = page.locator('input[type="email"]').first()
-    await expect(emailInput).toBeVisible()
-    // HTML5 native validation — fill an invalid email and attempt submit
-    await emailInput.fill('not-an-email')
-    const submitBtn = page.getByRole('button', { name: /send/i })
-    await submitBtn.click()
-    // Page should NOT navigate away (form validation blocked submission)
-    await expect(page).toHaveURL(/work-with-me/)
-  })
+test('the dial follows anchors and the keyboard selects a distance', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:'reduce' })
+  await gotoHydrated(page, '/work-with-me#audit')
+  const dial = page.getByRole('slider', { name:'How closely should we work?' })
+  await expect(dial).toHaveAttribute('aria-valuetext','One contract')
+  await dial.press('ArrowRight')
+  await expect(dial).toHaveAttribute('aria-valuetext','One system')
+  await expect(page.locator('#review h2')).toBeInViewport()
+  await page.getByRole('link',{name:'Every month'}).click()
+  await expect(dial).toHaveAttribute('aria-valuetext','Every month')
+})
+
+test('mobile stops clear the pinned stage and links preselect the sheet', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844})
+  await gotoHydrated(page, '/work-with-me?service=role')
+  const service = page.getByRole('combobox')
+  await expect(service).toHaveValue('Leadership / Recruiter Enquiry')
+  await page.getByRole('link',{name:'One contract'}).click()
+  await expect(page.locator('#wk-dial')).toHaveAttribute('aria-valuetext','One contract')
+  expect(await page.locator('#audit').evaluate(el =>
+    el.getBoundingClientRect().top - document.querySelector('.wk-stage')!.getBoundingClientRect().bottom
+  )).toBeGreaterThanOrEqual(-1)
+  await page.getByRole('link',{name:'Write to me about an audit'}).click()
+  await expect(service).toHaveValue('Smart Contract Audit')
+})
+
+test('contact form requires valid email', async ({ page }) => {
+  await gotoHydrated(page, '/work-with-me#enquire')
+  const email = page.getByLabel('Email',{exact:true})
+  await waitForHydration(email)
+  await email.fill('not-an-email')
+  await page.getByRole('button',{name:/send message/i}).click()
+  await expect(email).toHaveAccessibleDescription('Enter a valid email address')
 })

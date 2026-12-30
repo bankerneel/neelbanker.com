@@ -1,13 +1,43 @@
 # Memory
 
+## Inspection decisions
+
+The page edge is 4vw bounded by 16 and 76 pixels. Header height is 68 pixels and becomes 96 through 640px. The separate static header follows the four site links. Keep published heading IDs stable when changing prose. Service options retain API values independently of their visible labels. Keep the calendar event slug until the owner confirms its configured duration.
+
+## 404 in Zoom
+
+With two root layouts, the old catch-all returned 404 but left the map out of the initial HTML. Use the global fallback and restrict slug routes to generated paths. Suggestions compare the pathname with server links locally. This replaces the earlier Glyph Drift guidance.
+
+## Newsletter
+
+The Brief uses single opt-in with a welcome email. There is no confirmation link or separate confirmation page. The prior page described weekly delivery and linked to Writing without listing past articles.
+
+## Resources
+
+A guide marked `comingSoon: true` has a closed cover, no reader or slip, and a 409 from the download API. Published guides are open to read. Email is for PDF delivery only, with separate newsletter consent. The provider comparison describes one workload. Check with the author before updating any figures.
+
 ## File Role
 
 - Use this file for durable project memory, not turn-by-turn status updates.
 - Use `STATES.md` for current progress and `ROADMAP.md` for prioritized next work.
 
+## Speaking
+
+- Camera distance follows the server programme. Use the talk hash for unrecorded links. Keep recording links direct and load no YouTube assets on Speaking.
+
 ## Product / Brand
 
-- The Folded Scrap mark uses a fixed butter face (`#f2dca8`) with a heavy hand-cut N, a folded corner, a torn edge, and a hard shadow. At 16 px the letter had higher contrast on butter than on sky or lilac. `public/favicon.svg` is the editable source for the site and social lockups. The 512 px app icon adds a paper background and maskable padding.
+- The resume shares one document across zooms. Preserve Projects codenames and the short print layout for both shorter views. Regenerate both sources with `npm run resume:tex`.
+
+- On Work with me, scroll sets the distance and the dial navigates to service anchors. The badge company stays separate from the enquiry and is never persisted.
+
+- Writing pairs one nested SVG with the sentence, optional short parts and full article. Preserve section IDs, the native radio fallback and the quiet reading column.
+
+- Neel found the Projects buildings distorted and the road crossing unclear (2026-12-28). The facades had been drawn on a tilted 3D sheet. They are now upright drawings on a flat ground that recedes, the crossing is gone, and roof objects stand on short posts. Keep it that way. He then asked for newest first, with number 1 at the top. The first kind still chooses the architecture.
+
+- Neel approved a paper city for Projects. Preserve street order in `lib/city.ts`, use the same sign on the map and in the rooms, and keep client names private. The directory follows the original section order down to Ground.
+
+- The site icon is a white N with a yellow full stop on blue (`#193fff`, `#ffda29`), picked by Neel on 2026-12-27. The full stop is the one the homepage zooms into. `public/favicon.svg` is the only editable source: every page, the nav, the footer and the social cards use it. The 512 px icon has extra room so a round mask doesn't cut it.
 - Personal brand site for Neel Banker.
 - **2026-09: the whole site is being redesigned in Dream Bazaar (Direction P)** — muted pastel collage on a
   dream-sky gradient, light + dark. The old dark + lime editorial look and Syne/JetBrains Mono are retired;
@@ -16,6 +46,11 @@
   maximalism prototype was rejected as garish ("dhinchak") and the same layout in muted tones was approved.
 
 ## Technical
+
+- The homepage is static on purpose: a scroll-driven canvas and WebGL page with classic scripts would fight
+  React hydration and inherit Tailwind's reset. `public/home/` also ships to Neel as a zip that opens from
+  `file://`, so keep it free of modules, fetches and image textures. Asset paths in `index.html` are absolute
+  (`/home/...`) because the page is served at `/`. It shares only `localStorage['nb-theme']` with the site.
 
 - Next.js 16 async request APIs must be respected.
 - Tailwind v4 is CSS-first; do not create `tailwind.config.ts`.
@@ -32,7 +67,8 @@
 - Playwright: `test.use({ reducedMotion })` is ignored here; use `page.emulateMedia`. Playwright video needs ffmpeg (not installed); films were made from CDP screencast frames + Pillow.
 - Motion scope (Neel, 2026-09-27): light film on all pages except articles, `/resume` and anything next to a form; the footer end card is site chrome and plays everywhere.
 - Rolling counters caused CLS (centred digits slide as they grow): reserve the final width (`--w` in `ch`, tabular digits), grow from a fixed start, keep suffixes like "+" outside the rolling box.
-- One small photo does not justify `next/image` (~6 KB gz client JS on /about); a pre-sized WebP in a plain `img` is lighter.
+- Neel’s 2026-12-28 About review keeps the portrait on the homepage only. Keep the last ace and let the table
+  enter during the gather. Keep colour on the cards and use the softer night blue on neutral grounds.
 - A client component can hydrate after the header: e2e clicks on it need `waitForHydration(locator)` (e2e/helpers.ts), or they are lost.
 
 ## Hero systems (2026-11-22, PR 21)

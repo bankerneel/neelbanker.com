@@ -1,6 +1,6 @@
 ---
-title: "Project Enclave — 100% Offline Document Q&A"
-excerpt: "Local LLM pipeline for querying documents without any internet connection. GPT4All + LlamaCpp + Chroma vector DB. No data leaves the machine — built for sensitive enterprise and legal document use cases."
+title: "Project Enclave: Offline document Q&A"
+excerpt: "I used GPT4All, LlamaCpp and Chroma to answer questions about sensitive business and legal documents offline. No data leaves the machine."
 chain: ""
 stack: ["Python", "GPT4All", "LlamaCpp", "Chroma (Vector DB)", "LangChain", "Sentence Transformers"]
 date: "2025-07-01"
@@ -9,7 +9,7 @@ employer: "Tech Alchemy"
 
 ## Problem
 
-Enterprises with sensitive documents — legal contracts, audit reports, HR records — cannot send data to OpenAI's API or any external service. They need document Q&A with the privacy guarantee that nothing leaves the air-gapped machine. Most "private AI" solutions still phone home for embeddings or model inference.
+Enterprises with sensitive documents (legal contracts, audit reports, HR records) cannot send data to OpenAI’s API or any external service. They need document Q&A with the privacy guarantee that nothing leaves the air-gapped machine. Most “private AI” solutions still phone home for embeddings or model inference.
 
 ## Approach
 
@@ -48,7 +48,7 @@ for doc in load_documents("./source_docs"):
 db.persist()
 ```
 
-**Chunk size decision:** 500 tokens with 50-token overlap. Smaller chunks improve retrieval precision for specific facts; the overlap prevents splitting mid-sentence on key information.
+**Chunk size decision:** 500 characters with a 50-character overlap. Smaller chunks improve retrieval precision for specific facts; the overlap prevents splitting mid-sentence on key information.
 
 ## Inference with LlamaCpp
 
@@ -68,15 +68,15 @@ def answer(query: str, context_chunks: list[str]) -> str:
     return llm(prompt, max_tokens=512)["choices"][0]["text"]
 ```
 
-**Model choice:** Mistral 7B Q4_K_M quantisation — best quality/speed ratio for CPU-only inference. Q4 loses ~1% accuracy vs full precision but runs 4x faster and fits in 8GB RAM.
+**Model choice:** Mistral 7B Q4_K_M quantisation: best quality/speed ratio for CPU-only inference. Q4 loses about 1% accuracy vs full precision but runs four times faster and fits in 8GB RAM.
 
 ## Performance on Commodity Hardware
 
 | Hardware | Ingestion (100 pages) | Query latency |
 |----------|----------------------|---------------|
-| MacBook M1 (CPU) | ~45s | ~8s |
-| 8-core Intel (CPU) | ~90s | ~18s |
-| RTX 3080 (GPU) | ~12s | ~2s |
+| MacBook M1 (CPU) | about 45 seconds | about 8 seconds |
+| 8-core Intel (CPU) | about 90 seconds | about 18 seconds |
+| RTX 3080 (GPU) | about 12 seconds | about 2 seconds |
 
 CPU-only performance is adequate for occasional Q&A use cases. For high-frequency enterprise deployment, GPU inference is strongly recommended.
 
@@ -91,4 +91,4 @@ CPU-only performance is adequate for occasional Q&A use cases. For high-frequenc
 
 RAG quality is dominated by chunking strategy, not model quality. Bad chunking (chunks too large, no overlap, poor document parsing) produces worse answers than a smaller model with good chunking. Spend 80% of tuning time on the ingestion pipeline.
 
-For enterprise deployment: Chroma's local SQLite backend is fine for <10M chunks. Beyond that, switch to a proper vector database (Qdrant, Milvus) — but you lose the zero-dependency simplicity.
+For enterprise deployment: Chroma’s local SQLite backend is fine for <10M chunks. Beyond that, switch to a proper vector database (Qdrant, Milvus), but you lose the zero-dependency simplicity.

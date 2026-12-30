@@ -1,6 +1,6 @@
 ---
-title: "Project Atlas — Multi-Chain Non-Custodial Wallet"
-excerpt: "Production non-custodial wallet platform supporting Bitcoin (BDK/UTXO), Ethereum, and EVM chains. Flutter frontend, Django backend, encrypted WebSocket sync, and CloudFront-backed delivery."
+title: "Project Atlas: Multi-chain non-custodial wallet"
+excerpt: "I worked on a Bitcoin, Ethereum and EVM wallet with BDK, Flutter, Django, encrypted WebSocket sync and CloudFront delivery."
 chain: "Bitcoin, Ethereum, EVM chains"
 stack: ["Flutter (Dart)", "Django", "Python", "Bitcoin Dev Kit (BDK)", "Noise Protocol", "WebSocket", "AWS CloudFront", "MongoDB"]
 date: "2024-09-01"
@@ -9,25 +9,25 @@ employer: "Tech Alchemy"
 
 ## Problem
 
-Build a non-custodial wallet that handles Bitcoin and EVM chains with the same user experience. The challenge: Bitcoin's UTXO model is fundamentally different from Ethereum's account model, and most wallets handle one or the other well — not both. Add a secure real-time sync layer and production-grade key management.
+Build a non-custodial wallet that handles Bitcoin and EVM chains with the same user experience. The challenge: Bitcoin’s UTXO model is fundamentally different from Ethereum’s account model, and most wallets handle one or the other well, not both. Add a secure real-time sync layer and production-grade key management.
 
 ## Approach
 
-Use Bitcoin Dev Kit (BDK) for all Bitcoin operations — UTXO selection, PSBT construction, change address strategy. Use standard ethers.js-equivalent libraries for EVM. Build a unified abstraction layer in the Flutter client that presents a consistent UX regardless of underlying chain.
+Use Bitcoin Dev Kit (BDK) for all Bitcoin operations: UTXO selection, PSBT construction, change address strategy. Use standard ethers.js-equivalent libraries for EVM. Build a unified abstraction layer in the Flutter client that presents a consistent UX regardless of underlying chain.
 
 ## Architecture
 
 **Frontend (Flutter/Dart):**
 - Unified wallet interface across BTC, ETH, and EVM chains
-- BDK integration for Bitcoin — UTXO management, descriptor wallets, coin selection
+- BDK integration for Bitcoin: UTXO management, descriptor wallets, coin selection
 - In-memory key storage with encrypted local persistence
 - Biometric authentication gate
 
 **Backend (Django + Python):**
 - WebSocket server using Noise protocol for encrypted communication
-- Noise_XX handshake — mutual authentication, forward secrecy, no certificate authority
+- Noise_XX handshake: mutual authentication, forward secrecy, no certificate authority
 - UTXO consolidation scheduler for Bitcoin (reduces future transaction fees)
-- Chain sync service — monitors mempool and confirmed transactions
+- Chain sync service: monitors mempool and confirmed transactions
 
 **Infrastructure:**
 - AWS CloudFront + S3 for static assets and firmware updates
@@ -36,7 +36,7 @@ Use Bitcoin Dev Kit (BDK) for all Bitcoin operations — UTXO selection, PSBT co
 
 ## Bitcoin UTXO Handling
 
-BDK's descriptor wallets made UTXO management tractable:
+BDK’s descriptor wallets made UTXO management tractable:
 
 ```python
 # UTXO selection strategy
@@ -54,10 +54,10 @@ The key insight: UTXO consolidation at low-fee periods significantly reduces fut
 
 ## Noise Protocol Choice
 
-Standard TLS was rejected — it requires a certificate authority and has a larger attack surface for a wallet product. Noise_XX provides:
+Standard TLS was rejected: it requires a certificate authority and has a larger attack surface for a wallet product. Noise_XX provides:
 - Mutual authentication (server and client verify each other)
-- Forward secrecy (compromised long-term key doesn't expose past sessions)
-- No CA dependency — key fingerprints are baked into the app
+- Forward secrecy (compromised long-term key doesn’t expose past sessions)
+- No CA dependency: key fingerprints are baked into the app
 
 ## Outcome
 
@@ -68,6 +68,6 @@ Standard TLS was rejected — it requires a certificate authority and has a larg
 
 ## Lessons
 
-Bitcoin and Ethereum require genuinely different mental models, not just different API calls. Developers who understand Ethereum accounts often underestimate how much UTXO selection strategy affects both fees and privacy. BDK abstracts the mechanics well but you still need to understand what you're asking it to do.
+Bitcoin and Ethereum require genuinely different mental models, not just different API calls. Developers who understand Ethereum accounts often underestimate how much UTXO selection strategy affects both fees and privacy. BDK abstracts the mechanics well but you still need to understand what you’re asking it to do.
 
-The Noise protocol is excellent — but documentation is sparse. Budget time for handshake debugging if you haven't used it before.
+The Noise protocol is excellent, but documentation is sparse. Budget time for handshake debugging if you haven’t used it before.

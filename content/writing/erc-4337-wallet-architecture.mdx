@@ -2,22 +2,22 @@
 title: "How ERC-4337 Changes Wallet Architecture Forever"
 date: "2026-03-20"
 pillar: "blockchain"
-excerpt: "Account Abstraction removes the EOA bottleneck. Here's what that means for wallet architecture, custody design, and the dApps built on top."
+excerpt: "Account Abstraction removes the EOA bottleneck. Here’s what that means for wallet architecture, custody design, and the dApps built on top."
 ---
 
 ## The Problem With EOAs
 
-Every Ethereum wallet today is an Externally Owned Account (EOA) — a private key that signs transactions. This creates a hard UX ceiling: no gas abstraction, no batched transactions, no social recovery.
+The classic Ethereum wallet is an Externally Owned Account (EOA): a private key that signs transactions. On its own, that creates a hard UX ceiling: no gas abstraction, no batched transactions, no social recovery. Since May 2025, EIP-7702 lets an EOA take on contract code, which lifts part of that ceiling.
 
 ## What ERC-4337 Actually Does
 
-ERC-4337 introduces `UserOperation` — a pseudo-transaction signed by a smart contract wallet, bundled by a Bundler, and validated on-chain by the EntryPoint contract.
+ERC-4337 introduces `UserOperation`: a pseudo-transaction signed by a smart contract wallet, bundled by a Bundler, and validated on-chain by the EntryPoint contract.
 
 Key components:
-- **EntryPoint** (`0x0000000071727De22E5E9d8BAf0edAc6f37da032`) — singleton validation contract
-- **Smart Contract Wallet** — your wallet is now a contract with programmable validation
-- **Bundler** — collects UserOps off-chain and submits batched transactions
-- **Paymaster** — optional contract that sponsors gas
+- **EntryPoint** (`0x0000000071727De22E5E9d8BAf0edAc6f37da032`): singleton validation contract
+- **Smart Contract Wallet**: your wallet is now a contract with programmable validation
+- **Bundler**: collects UserOps off-chain and submits batched transactions
+- **Paymaster**: optional contract that sponsors gas
 
 ## Architecture Implications
 
@@ -29,6 +29,6 @@ When building custody infrastructure for AA wallets, you must:
 
 ## What This Means For Your Stack
 
-If you're building on Fireblocks or BitGo today, neither natively supports ERC-4337 UserOps yet. You'll need a proxy layer that translates UserOps into standard transactions the custody provider can sign.
+If you’re building on a custody provider such as Fireblocks or BitGo, check what it supports today. Fireblocks, for example, offers gasless transactions through EIP-7702, which isn’t the same as signing ERC-4337 UserOps. If your provider doesn’t sign UserOps, you’ll need a proxy layer that translates them into standard transactions it can sign.
 
-This is solvable — but plan for it before you're mid-deployment.
+This is solvable, but plan for it before you’re mid-deployment.

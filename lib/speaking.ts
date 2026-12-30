@@ -1,0 +1,17 @@
+export const speaking = {
+  title: 'Speaking',
+  description: 'I spoke about blockchain, NFTs and Docker at GDG Ahmedabad, the ICAI Centre of Excellence in Jaipur, SoluLab and NIT Jamshedpur.',
+  intro: 'I talk about the choices behind software, from who owns a digital asset to how a team ships an app.',
+  guide: 'Pick a talk or scroll down.',
+  programme: 'Talks',
+  pending: 'Recording not out yet',
+  invite: 'Invite me to speak',
+  formats: 'I give conference talks, lead workshops and internal engineering sessions, and join roundtables with founders and leaders. I can join remotely or in person, depending on the event.',
+  audience: 'I work with engineering teams, developer groups, Web3 builders, founders, operators and product leaders.',
+  topics: 'As a Technical Architect, I work across frontend, backend, mobile, DevOps, AI and blockchain. I speak about software architecture, developer tools and leading teams under delivery pressure. I also cover AI agents, using AI in engineering and Web3, blockchain architecture, wallets and custody.',
+  ask: 'Tell me about your audience, the format and the decision you want people to understand.',
+  contact: 'Discuss a session',
+  profile: 'View profile',
+  watch: 'Watch on YouTube',
+  event: 'Event page',
+}
