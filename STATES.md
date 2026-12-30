@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-29
 
+## Contact email
+
+The thank-you email no longer says "about Not sure yet" when no service was picked. Dev has no `CONTACT_EMAIL` set, so enquiries from preview builds go to the fallback address.
+
 ## Freelance projects
 
 Canopy Chain, Keystone Bridge and Sentinel Audit are labelled Freelance (Neel, 2026-12-29 and 30), with their own filter and plots on the Projects map. The landing page calls the group that also holds his own tools "Independent".

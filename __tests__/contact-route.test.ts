@@ -26,3 +26,13 @@ it('rejects the trap, handles provider errors and accepts a native POST without 
   expect(send).toHaveBeenCalledTimes(3)
   expect(send.mock.calls[1][0].html).toContain('&lt;Test&gt;')
 })
+
+it('names the service in the thank-you, except when none was picked',async()=>{
+  send.mockReset().mockResolvedValue({data:{id:'mock'}})
+  await POST(request(JSON.stringify(fields)))
+  expect(send.mock.calls[1][0].html).toContain('your message about <strong>Architecture Review</strong>.')
+  await POST(request(JSON.stringify({...fields,service:'Not sure yet'})))
+  expect(send.mock.calls[2][0].subject).toContain('Not sure yet')
+  expect(send.mock.calls[3][0].html).toContain('received your message.')
+  expect(send.mock.calls[3][0].html).not.toContain('Not sure yet')
+})
