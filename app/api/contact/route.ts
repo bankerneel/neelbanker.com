@@ -51,13 +51,15 @@ export async function POST(req: NextRequest) {
 
     if (delivery.error || !delivery.data) return reply(502, 'Your message could not be sent. Please try again.')
 
+    // "Not sure yet" is an answer, not a subject, so it isn't named back to the visitor.
+    const about = service === 'Not sure yet' ? '' : ` about <strong>${escapeHtml(service)}</strong>`
     const firstName = escapeHtml(name.split(' ')[0] ?? 'there')
     await resend.emails.send({
       from: ENQUIRY_FROM_EMAIL,
       to: email,
       subject: `Got your message, ${firstName}`,
       html: `<p>Hi ${firstName},</p>
-             <p>Thanks for reaching out. I’ve received your message about <strong>${escapeHtml(service)}</strong>.</p>
+             <p>Thanks for reaching out. I’ve received your message${about}.</p>
              <p>Neel</p>`,
     }).catch(() => null)
 
