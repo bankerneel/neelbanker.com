@@ -66,7 +66,7 @@
       function add(o) { L.push(o); return o; }
       var d = [
         { n: 'Hashirai', x: x, y: y, c: C.blue, t: C.white }, { n: 'Tech Alchemy', x: x + q + g, y: y, c: C.ink, t: C.white },
-        { n: 'SoluLab', x: x, y: y + q + g, c: C.green, t: C.mint }, { n: 'My own', x: x + q + g, y: y + q + g, c: 'own', t: 'ownT' }];
+        { n: 'SoluLab', x: x, y: y + q + g, c: C.green, t: C.mint }, { n: 'Independent', x: x + q + g, y: y + q + g, c: 'own', t: 'ownT' }];
       d.forEach(function (o) { add({ n: o.n, x: o.x, y: o.y, w: q, h: q, c: o.c, t: o.t, z0: 0, z1: S * .02, base: true }); });
       function p(k, n, u, v, w, c, t, yr, art) { var b = d[k]; return add({ district:k, n: n, x: b.x + q * u, y: b.y + q * v, w: q * w, h: q * w, c: c, t: t, yr: yr, art: art, z0: S * .02, z1: yr ? S * (.02 + .062 * (yr - 2021)) : 0, }); }
       p(0, 'Decision', .05, .18, .39, C.mint, C.ink, 2026, 'fork'); p(0, 'Reason', .56, .18, .39, C.pink, C.ink, 2026, 'talk'); p(0, 'Record', .305, .59, .38, C.white, C.blue, 2026, 'rec');
