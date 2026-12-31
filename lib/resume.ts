@@ -53,6 +53,7 @@ export const resume = {
         title: JOBS[0].title, start: JOBS[0].start, end: JOBS[0].end,
         lines: [
           { text: 'I own system design and technical direction for a tamper-evident record of what AI agents did and why, made for regulated companies.', topics: ['architecture', 'ai', 'leading'], page: true },
+          { text: 'I designed the data pipeline that turns raw, unstructured AI activity from an SDK and a desktop app into one standard record.', topics: ['architecture', 'ai', 'product'], page: true },
           { text: 'I design for privacy and security first, across AI models and vendors, backend services and SDKs.', topics: ['architecture', 'ai', 'product'], page: true },
         ],
       }],
@@ -66,6 +67,7 @@ export const resume = {
           { text: 'I led an OP Stack Layer 2 with its bridge and the oracle between the two chains, for a live token launch (Project Ember).', topics: ['architecture', 'leading', 'blockchain'], page: true },
           { text: 'I delivered a production wallet on Fireblocks where users hold their own keys (Project Harbor).', topics: ['product', 'blockchain'], page: true },
           { text: 'I built AI products: mentor matching that explains each pick (Project Beacon), an agent that drafts posts and waits for a yes (Project Herald) and document answers with no internet (Project Enclave).', topics: ['ai', 'product'], page: true },
+          { text: 'I built pipelines that extract mentors’ skills and match them to mentees, with RAG on Google Vertex AI and Weaviate, for a platform used by 50+ schools and colleges.', topics: ['ai', 'product', 'architecture'], page: true },
           { text: 'I compared two custody providers on the same workload. Security was equal, so I recommended the one at about $23,000 a year instead of $52,000 (Project Scales).', topics: ['architecture', 'blockchain'] },
           { text: 'I connected Solana apps to Node.js backends, AWS and EVM contracts in six weeks.', topics: ['product', 'devops', 'blockchain'] },
           { text: 'I set the engineering standards for security, compliance and reliability, mentor engineers and take part in senior hiring.', topics: ['leading'], page: true },
@@ -114,7 +116,7 @@ export const resume = {
   ] as { name: string; href: string; stack: string; topics: Topic[]; page?: boolean; text: string }[],
 
   skills: [
-    { label: 'AI', topics: ['ai'], items: 'Claude API, LangChain, Ollama, Llama.cpp, GPT4All, Weaviate, Chroma, multi-model workflows' },
+    { label: 'AI', topics: ['ai'], items: 'Claude API, Google Vertex AI, RAG, LangChain, Ollama, Llama.cpp, GPT4All, Weaviate, Chroma, multi-model workflows' },
     { label: 'Backend', topics: ['product'], items: 'Node.js, NestJS, TypeScript, Python (Django, FastAPI, Flask), Go, Rust, REST, WebSocket, microservices' },
     { label: 'Frontend and mobile', topics: ['product'], items: 'React, Next.js, Angular, Flutter, Tailwind CSS' },
     { label: 'DevOps and cloud', topics: ['devops'], items: 'AWS (EKS, S3, CloudFront, CloudHSM, IAM), GCP, Azure, Docker, Kubernetes' },
